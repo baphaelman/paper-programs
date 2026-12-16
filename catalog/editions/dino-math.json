@@ -31,5 +31,6 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "000000aa057144494e4f2e4d81000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "review": "A disk copy confirms the BASIC file. We still need to check how the program loads and draws the dinosaurs.",
+  "question": "Which exercise shows a dinosaur first, and how many appear?"
 }

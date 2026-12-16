@@ -31,5 +31,6 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "000000650d544150504c452e81000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "review": "The game reads two paddle controllers. We need to check how their positions and buttons affect the rally.",
+  "question": "Which paddle controls each player, and how do you serve?"
 }

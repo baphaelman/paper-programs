@@ -31,5 +31,6 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "0000007106304c4f414e2e5281000000",
-  "review": "Check how the program uses the computer’s memory and hardware."
+  "review": "The barcode contains a program and accompanying text. We need to check both files and the input prompts.",
+  "question": "Does the printed example give a first payment we can compare against the program?"
 }

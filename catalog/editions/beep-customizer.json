@@ -31,5 +31,6 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "000000cd076c424545502e4301000000",
-  "review": "Check the files and disk commands that this program needs."
+  "review": "This program changes the computer’s beep. Saving the change depends on the Apple II’s disk system.",
+  "question": "What does the original program call the saved sound?"
 }

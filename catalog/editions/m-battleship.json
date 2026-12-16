@@ -31,5 +31,6 @@
   },
   "dateNote": "The page cites the May 1985 issue of inCider.",
   "stripHeader": "0000000c0c854d2e4241545481000000",
-  "review": "Check the files and disk commands that this program needs."
+  "review": "The game expects two computers connected by modem. A single screen cannot confirm whether the turns stay in sync.",
+  "question": "What information did each player see when the computers first connected?"
 }

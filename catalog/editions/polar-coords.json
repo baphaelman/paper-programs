@@ -13,7 +13,7 @@
   ],
   "edition": "b45135060420b1d8a2ae60b7bedcde20cd61b623e3f86a77f81d7222b6700ac4",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Turn trigonometry into drawings of hearts, roses and four-leaf clovers.",
   "printings": [
@@ -31,5 +31,7 @@
   },
   "dateNote": "The BASIC Apple IIc, by Gary Cornell and William Abikoff is the source credited in the sampler.",
   "stripHeader": "0000001c064e504f4c41522e01000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "hint": "Press any key, then answer Y or N. Choose a pattern with one digit.",
+  "player": "graphics",
+  "trial": "We chose a pattern and followed the drawing to the next key prompt."
 }

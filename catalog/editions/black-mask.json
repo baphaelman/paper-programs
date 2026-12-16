@@ -13,7 +13,7 @@
   ],
   "edition": "08fff8901308f101a2adf0478adf1fe4da76fec1ce962684558563fa32aaa55f",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "A black mask fills the screen with eyes that dart back and forth and sometimes cross.",
   "printings": [
@@ -31,5 +31,7 @@
   },
   "dateNote": "The program names the October 1984 issue of Family Computing. The page also cites its 1985 anthology.",
   "stripHeader": "000000650438424c41434b2e01000000",
-  "review": "Check how the program uses the computer’s memory and hardware."
+  "hint": "Watch the eyes. Pause the image or change the speed at any time.",
+  "player": "graphics",
+  "trial": "We compared the face with the Apple II display and checked that the eyes moved."
 }

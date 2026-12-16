@@ -14,6 +14,7 @@
   "edition": "c21b70a2bf52919707ae2bda29db7ea9f0a2e9686d6bebc93b9947c9ca55d729",
   "permission": "catalog",
   "status": "trial",
+  "player": "text",
   "diskMatch": false,
   "author": "Philip Coates",
   "credit": "Tim Hartnell’s Second Giant Book of Computer Games · Ballantine Books",

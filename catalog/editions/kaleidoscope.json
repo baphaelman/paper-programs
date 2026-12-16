@@ -50,5 +50,7 @@
     "label": "Earlier publication"
   },
   "dateNote": "Credited to the March 1985 issue of Enter.",
-  "stripHeader": "0000005901634b414c45494401000000"
+  "stripHeader": "0000005901634b414c45494401000000",
+  "hint": "Watch the colored squares change. Pause to hold a pattern.",
+  "player": "graphics"
 }

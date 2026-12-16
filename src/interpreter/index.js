@@ -1,5 +1,8 @@
-// A small text-only interpreter for length-prefixed Applesoft files.
+// A small interpreter for length-prefixed Applesoft files.
 // Commands come from a closed token table. Guest strings never become JS.
+import {Graphics} from './graphics.js';
+import {routeOutput} from '../printer/index.js';
+
 const keywords = (
   'END FOR NEXT DATA INPUT DEL DIM READ GR TEXT PR# IN# CALL PLOT HLIN VLIN ' +
   'HGR2 HGR HCOLOR= HPLOT DRAW XDRAW HTAB HOME ROT= SCALE= SHLOAD TRACE ' +
@@ -114,6 +117,10 @@ function parse(bytes) {
           }
           if (/[A-Za-z]/.test(simple[0]) && (body[pos] === 36 || body[pos] === 37)) {
             simple += String.fromCharCode(body[pos++]);
+          } else if (/^[\d.]/.test(simple) && body[pos] === 69) {
+            simple += 'E';pos++;
+            if (body[pos] === 0xc8 || body[pos] === 0xc9) simple += keywords[body[pos++]-128];
+            while (body[pos] >= 48 && body[pos] <= 57) simple += String.fromCharCode(body[pos++]);
           }
         }
         part.push(simple.toUpperCase());
@@ -166,55 +173,96 @@ function format(v) {
   return typeof v === 'string' ? v : String(Number(v.toPrecision(9))).replace(/^(-?)0\./, '$1.');
 }
 
+// A stored Applesoft float has 32 significant binary digits. Keeping a
+// fractional FOR counter in JS precision can add or lose the last stroke.
+function loopNumber(value) {
+  const size = Math.abs(asNumber(value));
+  if (size < 2 ** -128) return 0;
+  if (Number.isInteger(value) && size < 2 ** 32) return value;
+  const scale = 2 ** (31 - Math.floor(Math.log2(size)));
+  return Math.sign(value) * Math.round(size * scale) / scale;
+}
+
 function terminal() {
-  let x = 0, y = 0;
-  const row = () => Array(40).fill(' ');
-  let page = Array.from({length:24}, row);
+  let x = 0, y = 0, top = 0, bottom = 24, left = 0, width = 40, reverse = false;
+  const page = Array.from({length:24}, () => new Uint8Array(40).fill(32));
+  const wipe = (row, at=0) => page[row].fill(32,left+at,left+width);
   function newline() {
     x = 0;
-    if (++y >= 24) {page.shift();page.push(row());y = 23;}
+    if (++y >= bottom) {
+      for (let j=top; j<bottom-1; ++j) page[j].set(page[j+1].subarray(left,left+width),left);
+      y = bottom-1;
+      wipe(y);
+    }
   }
   function write(raw) {
     for (const c of raw) {
       if (c === '\r' || c === '\n') newline();
       else if (c === '\b') {
         if (x > 0) x--;
-        else if (y > 0) {y--;x = 39;}
-        page[y][x] = ' ';
+        else if (y > top) {y--;x = width-1;}
       } else if (c >= ' ' && c <= '~') {
-        page[y][x++] = c;
-        if (x === 40) newline();
+        page[y][left+x++] = c.charCodeAt(0) + (reverse ? 128 : 0);
+        if (x >= width) newline();
       }
     }
   }
   return {
     write, newline,
-    clear(){ x = y = 0;page = Array.from({length:24},row); },
-    horizontal(col){x = Math.max(0,Math.min(39,Math.trunc(col) - 1));},
+    inverse(value){ reverse = value; },
+    window(first){top = first;bottom = 24;left = x = 0;width = 40;y = 23;},
+    margin(at,n){
+      switch(at){
+        case 32: check(n >= 0 && n < 40);left = n;width = Math.min(width,40-left);x = Math.min(x,width-1);break;
+        case 33: check(n > 0 && n + left <= 40);width = n;x = Math.min(x,width-1);break;
+        case 34: check(n >= 0 && n < bottom);top = n;break;
+        case 35: check(n > top && n <= 24);bottom = n;break;
+        default: throw Error('Invalid text window');
+      }
+    },
+    clear(){x = 0;y = top;for (let i=top;i<bottom;i++) wipe(i);},
+    clearEnd(){wipe(y,x);for (let i=y+1;i<bottom;i++) wipe(i);},
+    horizontal(col){x = Math.max(0,Math.min(width-1,Math.trunc(col) - 1));},
     vertical(line){y = Math.max(0,Math.min(23,Math.trunc(line) - 1));},
     column(){return x;},
+    width(){return width;},
     render(cursor) {
-      return page.map((line,idx) => {
-        const view = line.slice();
-        if (cursor && idx === y) view[x] = '█';
-        return view.join('');
-      }).join('\n');
+      let text = '', inverse = '';
+      for (let i=0;i<24;i++) {
+        if (i) {text += '\n';inverse += '0';}
+        for (let j=0;j<40;j++) {
+          const cell = page[i][j], caret = cursor && i === y && j === left+x;
+          text += caret ? '█' : String.fromCharCode(cell & 127);
+          inverse += !caret && cell >= 128 ? '1' : '0';
+        }
+      }
+      return {text,inverse};
     }
   };
 }
 
-function createMachine(bytes) {
+function createMachine(bytes, devices) {
   const {code, labels, data} = parse(bytes);
-  const mem = new Map(), bounds = new Map(), stack = [], tty = terminal();
+  const mem = new Map(), bounds = new Map(), stack = [], tty = routeOutput(terminal(),devices);
+  const graphics = new Graphics(), definitions = new Map();
   let index = 0, dataIndex = 0, tokens = [], pos = 0, waiting = null, typed = '';
+  // In a polling lesson suspend before a keyboard read instead of burning
+  // CPU while the latch is empty. Keep a pressed key until GET or C010.
+  const polled = new Set();
+  let slow = 1, tone = null;
   let seed = Math.floor(Math.random() * 2147483647) || 1;
-  let cells = 0, depth = 0;
+  let cells = 0, depth = 0, calls = 0, keyLatch = 0, breakTarget = null;
   const peek = () => tokens[pos];
   const take = () => tokens[pos++];
   const match = t => peek() === t && !!take();
   const requireToken = t => check(match(t));
   const numeric = () => asNumber(expression());
   const count = () => Math.trunc(numeric());
+  function address() {
+    const n = count();
+    check(n >= -32768 && n < 65536, 'Invalid address');
+    return n < 0 ? n + 65536 : n;
+  }
   const go = line => {
     check(labels.has(line), 'Unknown line ' + line);
     index = labels.get(line);
@@ -287,13 +335,42 @@ function createMachine(bytes) {
       }
     }
   }
+  function symbol() {
+    const raw = take();
+    check(/^[A-Z][A-Z0-9]*$/.test(raw), 'Expected a numeric name');
+    return raw.slice(0,2);
+  }
+  function userFunction() {
+    check(++calls <= 128, 'Function call limit exceeded');
+    const def = definitions.get(symbol());
+    check(def, 'Undefined function');
+    requireToken('(');const arg = numeric();requireToken(')');
+    const outer = tokens, next = pos, old = mem.get(def.param);
+    save(def.param,arg);
+    tokens = def.body;pos = 0;
+    const result = numeric();
+    check(pos === tokens.length);
+    tokens = outer;pos = next;
+    if (old === undefined) mem.delete(def.param);
+    else mem.set(def.param,old);
+    return result;
+  }
   function expression(rank=0) {
     check(++depth < 48, 'Expression too deep');
     let v;
     if (match('(')) {v = expression();requireToken(')');}
     else if (match('-')) v = -asNumber(expression(7));
-    else if (match('+')) v = asNumber(expression(7));
+    else if (match('+')) v = expression(7);
     else if (match('NOT')) v = +!asNumber(expression(3));
+    else if (match('FN')) v = userFunction();
+    else if (match('SCRN(')) {
+      const x = count();requireToken(',');v = graphics.scrn(x,count());requireToken(')');
+    }
+    else if (match('PEEK')) {
+      requireToken('(');const port = address();requireToken(')');
+      check(port === 0xc000 || devices.pollKeys && port === 0xc010, 'Unsupported PEEK');
+      v = keyLatch;
+    }
     else if (funcs.has(peek())) {const f = take();requireToken('(');v = fn(f,args());}
     else if (peek()?.startsWith('"')) v = take().slice(1);
     else if (/^[.0-9]/.test(peek())) v = Number(take());
@@ -313,7 +390,7 @@ function createMachine(bytes) {
       if (match(';')) continue;
       if (match(',')) {
         const n = 16 - tty.column()%16;
-        if (tty.column()+n >= 40) tty.newline();
+        if (tty.column()+n >= tty.width()) tty.newline();
         else tty.write(' '.repeat(n));
         continue;
       }
@@ -340,9 +417,20 @@ function createMachine(bytes) {
     if (!key) tty.write(prompt);
     waiting = {refs,key};
     typed = '';
+    if (devices.pollKeys && key && keyLatch >= 128) {
+      keyLatch &= 127;
+      send(String.fromCharCode(keyLatch));
+    }
   }
   function send(ch) {
     if (!waiting) return;
+    if (waiting.poll) {
+      polled.clear();
+      if (ch === '\x03' && breakTarget !== null) go(breakTarget);
+      else keyLatch = ch.charCodeAt(0) | 128;
+      waiting = null;
+      return;
+    }
     if (waiting.key) {
       const ref = waiting.refs[0];
       const value = fromField(ref,ch);
@@ -351,7 +439,7 @@ function createMachine(bytes) {
       return;
     }
     if (ch === '\b') {
-      if (typed) {typed = typed.slice(0,-1);tty.write(ch);}
+      if (typed) {typed = typed.slice(0,-1);tty.write('\b \b');}
     } else if (ch === '\r') {
       tty.newline();
       const input = fields(typed);
@@ -369,20 +457,115 @@ function createMachine(bytes) {
   }
   function step() {
     if (index >= code.length) return;
-    const line = code[index++];
+    calls = 0;
+    const line = code[index];
+    if (devices.pollKeys && (line.part.includes('PEEK') || line.part[0] === 'WAIT')) {
+      if (keyLatch < 128 || polled.has(index)) {waiting = {key:true,poll:true};return;}
+      polled.add(index);
+    }
+    index++;
     tokens = line.part;pos = 0;
     while (match('IF')) {
+      const poll = peek() === 'PEEK';
       if (!numeric()) {index = line.next;return;}
       if (match('THEN')) {
-        if (/^\d+$/.test(peek())) {go(count());return;}
+        if (/^\d+$/.test(peek())) {
+          // A same-line keyboard poll can sleep until a key arrives. A
+          // one-off test during animation keeps running without blocking.
+          const checkingKey = poll && tokens[pos-3] === '<' && tokens[pos-2] === '128';
+          const target = count();
+          if (checkingKey && target === line.number) waiting = {key:true,poll:true};
+          go(target);return;
+        }
       } else check(peek() === 'GOTO');
     }
     const op = take();
     switch (op) {
       case 'END':case 'STOP':index = code.length;break;
-      case 'NORMAL':case 'INVERSE':case 'FLASH':break;
+      case 'NORMAL':case 'INVERSE':case 'FLASH':tty.inverse(op !== 'NORMAL');break;
+      case 'SPEED=':slow = 1 + (255 - Math.max(0,Math.min(count(),255)))/52;break;
+      case 'LIST': {
+        const first = count();requireToken(',');const last = count();
+        for (const line of detokenize(bytes).split('\n')) {
+          const n = parseInt(line,10);
+          if (n >= first && n <= last) {tty.write(line);tty.newline();}
+        }
+        break;
+      }
       case 'HOME':tty.clear();break;
-      case 'TEXT':tty.vertical(24);break;
+      case 'TEXT':graphics.select(op);tty.window(0);break;
+      case 'GR':graphics.select(op);tty.window(20);break;
+      case 'HGR':case 'HGR2':graphics.select(op);break;
+      case 'COLOR=':case 'HCOLOR=':graphics.setColor(count(),op === 'HCOLOR=');break;
+      case 'PLOT': {
+        const x = count();requireToken(',');graphics.line(x,count());break;
+      }
+      case 'HLIN':case 'VLIN': {
+        const a = count();requireToken(',');const b = count();requireToken('AT');const at = count();
+        if (op === 'HLIN') graphics.line(a,at,b,at);
+        else graphics.line(at,a,at,b);
+        break;
+      }
+      case 'HPLOT': {
+        let join = match('TO');
+        do {
+          const x = count();requireToken(',');graphics.hplot(x,count(),join);
+          join = true;
+        } while (match('TO'));
+        break;
+      }
+      case 'SCALE=':graphics.scale = count();break;
+      case 'ROT=':graphics.rotation = count();break;
+      case 'DRAW':case 'XDRAW': {
+        const n = count();requireToken('AT');const x = count();requireToken(',');
+        graphics.shape(n,x,count(),op === 'XDRAW');
+        break;
+      }
+      case 'CALL': {
+        // Known screen operations or the isolated tone circuit only.
+        const routine = address();
+        if ((routine === 770 || routine === 768) && devices.speaker) tone = devices.speaker.play(routine);
+        else if (routine === 65152 || routine === 65156) tty.inverse(routine === 65152);
+        else if (routine === 64600) tty.clear();
+        else if (routine === 64578) tty.clearEnd();
+        else if (routine === 62454) graphics.fill();
+        else {
+          check(routine === 63538 && graphics.mode === 'low');
+          graphics.low.fill(0);graphics.dirty = true;
+        }
+        break;
+      }
+      case 'ONERR':
+        // Recognize the break handler used with a keyboard poll. Bounds
+        // violations and unsupported operations always remain fatal.
+        requireToken('GOTO');breakTarget = count();
+        check(labels.has(breakTarget), 'Unknown break handler');
+        break;
+      case 'WAIT':
+        check(devices.pollKeys && address() === 0xc000, 'Unsupported WAIT');
+        requireToken(',');check(count() === 128, 'Unsupported keyboard mask');
+        break;
+      case 'POKE': {
+        const at = address();requireToken(',');const value = count();
+        if (at === 0xc010 || (devices.pollKeys && at === 0xc000)) keyLatch &= 127;
+        else if (at >= 32 && at <= 35) tty.margin(at,value);
+        else if (!devices.speaker?.write(at,value)) graphics.control(at,value);
+        break;
+      }
+      case 'RUN':
+        index = 0;
+        // RUN with no argument restarts only the current BASIC program.
+        // fall through
+      case 'CLEAR':
+        mem.clear();bounds.clear();definitions.clear();stack.length = cells = dataIndex = 0;
+        break;
+      case 'DEF': {
+        requireToken('FN');const name = symbol();
+        requireToken('(');const param = symbol();requireToken(')');requireToken('=');
+        definitions.set(name,{param,body:tokens.slice(pos)});
+        pos = tokens.length;
+        break;
+      }
       case 'HTAB':tty.horizontal(count());break;
       case 'VTAB':tty.vertical(count());break;
       case 'PRINT':print();break;
@@ -405,6 +588,10 @@ function createMachine(bytes) {
         }
         break;
       }
+      case 'POP':
+        while (stack.length && stack.at(-1).kind === 'for') stack.pop();
+        check(stack.pop()?.kind === 'sub', 'Missing subroutine for POP');
+        break;
       case 'RETURN': {
         while (stack.length && stack.at(-1).kind === 'for') stack.pop();
         check(stack.length, 'Return without a matching subroutine');
@@ -414,10 +601,10 @@ function createMachine(bytes) {
       case 'FOR': {
         const ref = reference();
         requireToken('=');
-        save(ref,numeric());
+        save(ref,loopNumber(numeric()));
         requireToken('TO');
-        const limit = numeric();
-        const stride = match('STEP') ? numeric() : 1;
+        const limit = loopNumber(numeric());
+        const stride = match('STEP') ? loopNumber(numeric()) : 1;
         for (let i = stack.length-1; i >= 0 && stack[i].kind === 'for'; i--) {
           if (stack[i].ref === ref) {stack.length = i;break;}
         }
@@ -431,7 +618,7 @@ function createMachine(bytes) {
         }
         const top = stack.at(-1);
         check(top?.kind === 'for', 'NEXT without a matching FOR');
-        const v = load(top.ref) + top.stride;
+        const v = loopNumber(load(top.ref) + top.stride);
         save(top.ref,v);
         if (top.stride >= 0 ? v <= top.limit : v >= top.limit) {
           index = top.index;
@@ -451,20 +638,24 @@ function createMachine(bytes) {
     check(pos === tokens.length, 'Unexpected BASIC expression');
   }
   return {
-    step,send,
+    step,send,graphics,flush:tty.flush,
+    tone:()=>tone,takeTone(){const pulse = tone;tone = null;return pulse;},
+    pace:()=>slow,
+    escape(){keyLatch = 155;},
     line:()=>code[index-1]?.number,
-    screen:()=>tty.render(!!waiting),
-    mode:()=>waiting ? (waiting.key ? 'key' : 'line') : index >= code.length ? 'done' : 'running'
+    screen:()=>tty.render(!!waiting && !waiting.poll),
+    mode:()=>tty.returning() ? 'done' : waiting ? (waiting.key ? 'key' : 'line') : index >= code.length ? 'done' : 'running'
   };
 }
 
 /**
- * Run a known text program. All interpretation is bounded and cooperative.
+ * Run a known program. All interpretation is bounded and cooperative.
  * No ROM, HTML injection, generated code, worker, disk or network interface.
  * Frames contain 24 lines of exactly 40 text cells with line separators.
  */
-export function runBasic(bytes,{onScreen,onError,delayScale=1}) {
+export function runBasic(bytes,{onScreen,onError,onGraphics,delayScale=1,printer=false,onPrint,onRun,pollKeys=false,speaker,onTone,onDelay}) {
   let m, timer, ended=false, pumping=false, queue='', remaining=450000, display='';
+  let paused=false, speed=1;
   function stop() { ended=true;clearTimeout(timer);queue=''; }
   function finishError(error) {
     stop();
@@ -472,12 +663,14 @@ export function runBasic(bytes,{onScreen,onError,delayScale=1}) {
     onError(String(error.message || error)+(n ? ' at BASIC line '+n : ''));
   }
   function pump() {
-    if (ended) return;
+    if (ended || paused) return;
     pumping=true;
     try {
-      const deadline=performance.now()+5;
+      const start=performance.now(), deadline=start+5;
+      const g=m.graphics;
+      g.cost=0;g.filled=false;
       let steps=0, waits=0;
-      while (++steps<1500 && waits<30 && performance.now()<deadline) {
+      while (++steps<1500 && performance.now()<deadline) {
         const status=m.mode();
         if (status==='done') break;
         if (status!=='running') {
@@ -485,30 +678,61 @@ export function runBasic(bytes,{onScreen,onError,delayScale=1}) {
           remaining=450000;
           m.send(queue[0]);queue=queue.slice(1);
         } else {
-          check(--remaining>0,'The program took too long without input');
+          check(--remaining>0,'The program took too long without input or a new picture');
           waits+=m.step()||0;
+          if (m.tone()) break;
+          // Pace actual drawing and empty delay loops independently of the
+          // host's CPU. Let text calculations run at the original fast rate.
+          if (delayScale > 0 && (waits >= 30*speed ||
+              (g.mode !== 'text' && (steps+g.cost)*m.pace() >= 48*speed))) break;
         }
       }
       const status=m.mode();
-      const next=m.screen();
-      if (next+status!==display) {
-        display=next+status;
-        onScreen(next,status);
+      if (g.dirty && onGraphics) {
+        const frame=g.frame();
+        if (frame) remaining=450000;
+        if (frame!==undefined) onGraphics(frame);
       }
-      if (ended || status==='done') return;
-      if (status==='running' || queue) timer=setTimeout(pump,Math.min(48,waits*1.4*Math.max(0,delayScale)));
+      if (ended) return;
+      const {text,inverse}=m.screen();
+      if (text+inverse+status!==display) {
+        display=text+inverse+status;
+        onScreen(text,status,inverse);
+      }
+      if (waits && onDelay) onDelay(waits);
+      const pulse=m.takeTone();
+      if (pulse && onTone) onTone(pulse,speed);
+      m.flush();
+      if (ended || paused || status==='done') return;
+      if (status==='running' || queue) {
+        // A single large vector can exceed the drawing budget. Account for
+        // that work and allow some dwell time for whole-screen color fills.
+        const drawMs=g.mode==='text' ? 0 : Math.max(16,(steps+g.cost)/(3*speed));
+        const ms=Math.max(pulse ? 1000*pulse.seconds/speed : 0,g.filled ? 350 : 0,Math.min(160,drawMs),Math.min(48,waits*1.4/speed));
+        timer=setTimeout(pump,Math.max(0,ms*delayScale-(performance.now()-start)));
+      }
     } catch (err) {finishError(err);} finally {pumping=false;}
   }
   const task={
     send(keys) {
       if (ended || !m || m.mode()==='done') return;
+      if (keys === '\x1b' && m.mode()==='running') {m.escape();return;}
       queue=(queue+String(keys).slice(0,256).toUpperCase().replace(/\r\n?|\n/g,'\r')
-        .replace(/[^\x20-\x7e\r\b]/g,'')).slice(0,256);
+        .replace(/[^\x20-\x7e\r\b\x03\x1b]/g,'')).slice(0,256);
       // Preserve the delay of runs already in progress.
-      if (!pumping && m.mode()!=='running') {clearTimeout(timer);timer=setTimeout(pump,0);}
+      if (!paused && !pumping && m.mode()!=='running') {clearTimeout(timer);timer=setTimeout(pump,0);}
+    },
+    pause() {paused=true;clearTimeout(timer);},
+    resume() {
+      if (ended || !paused) return;
+      paused=false;
+      if (!pumping && (m.mode()==='running' || queue)) timer=setTimeout(pump,0);
+    },
+    setSpeed(rate) {
+      if (Number.isFinite(rate)) speed=Math.min(16,Math.max(0.25,rate));
     },
     stop, dispose:stop
   };
-  try {m=createMachine(bytes);timer=setTimeout(pump,0);} catch(error){finishError(error);}
+  try {m=createMachine(bytes,{printer,onPrint,onRun,pollKeys,speaker});timer=setTimeout(pump,0);} catch(error){finishError(error);}
   return task;
 }

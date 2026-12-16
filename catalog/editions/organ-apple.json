@@ -31,5 +31,6 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "0000009606934f5247414e2e81000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "review": "The program draws the keys and plays sounds. We need to check how key releases and rests affect the tune.",
+  "question": "How does the space bar change a note that is already playing?"
 }

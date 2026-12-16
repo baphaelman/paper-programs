@@ -31,5 +31,6 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "0000005408a054494e592e5481000000",
-  "review": "Check the files and disk commands that this program needs."
+  "review": "The text editor uses disk commands as well as the printer. We need to check what survives a save and reload.",
+  "question": "Which commands does the printed guide give for saving and opening a document?"
 }

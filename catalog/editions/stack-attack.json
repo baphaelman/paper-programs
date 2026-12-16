@@ -32,5 +32,6 @@
   },
   "dateNote": "The program carries a 1984 inCider copyright. The June 1986 insert reprints it.",
   "stripHeader": "00000086080a535441434b2e81000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "review": "A disk copy confirms the BASIC file. We need to check the drawing and scoring across all four boards.",
+  "question": "How does the program indicate a winning line that crosses boards?"
 }

@@ -14,13 +14,14 @@
   "edition": "e9679a1ab04f5ccdace561b1d6beb5a84018ba73eee2453c8e573232cf403a35",
   "permission": "catalog",
   "status": "trial",
+  "player": "text",
   "diskMatch": false,
   "author": null,
   "credit": "Tim Hartnell’s Second Giant Book of Computer Games · Ballantine Books",
   "creditNote": "The program names a book and publisher, without identifying an individual game author.",
   "description": "Take turns picking horses at a text-based race meeting.",
   "hint": "Enter two names, each followed by Return. The game uses fictional money.",
-  "trial": "Two names produced a field of horses and the first choice.",
+  "trial": "We ran two races, checked the result and left the game.",
   "pageRefs": [
     {
       "publication": "inCider · May 1986",

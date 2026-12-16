@@ -38,5 +38,6 @@
   },
   "dateNote": "The program credits Chris Koeritz. The May inCider insert identifies UpTime and Viking Technologies, 1985.",
   "stripHeader": "000000df0982544f5745522e81000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "review": "Both strips yielded the program. It installs an additional Apple II command before the first move.",
+  "question": "How do you choose the starting post and destination with the keyboard?"
 }

@@ -13,7 +13,7 @@
   ],
   "edition": "ae986b8be1aadcfdf94d393a54bb205aa934eca9c9083b161cdc4e09c7dcdc10",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Enter a birthday to chart a month of supposed physical, emotional and mental cycles.",
   "printings": [
@@ -30,5 +30,7 @@
   },
   "dateNote": "Tim Hartnell’s Second Giant Book of Computer Games is the source credited in the sampler.",
   "stripHeader": "000000e40740474f4c44454e01000000",
-  "review": "Check the files and disk commands that this program needs."
+  "hint": "Try a fictional birthday. Enter each number separately. Press a key to see the chart on paper.",
+  "player": "printer",
+  "trial": "Two different dates produced charts in one run. The original program’s beliefs about biorhythms are part of its history."
 }

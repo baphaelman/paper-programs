@@ -13,7 +13,7 @@
   ],
   "edition": "ea30192e0bfde926a5f80001cab334ca5720dad0b9c82f983a285f38fd63abb2",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Choose a color and decide how tightly each new triangle spirals inside the last.",
   "printings": [
@@ -31,5 +31,7 @@
   },
   "dateNote": "The BASIC Apple IIc, by Gary Cornell and William Abikoff is the source credited in the sampler.",
   "stripHeader": "000000ac0378545249414e4701000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "hint": "Press a key. Choose spacing, color and size, pressing Return after each. Press a key to draw.",
+  "player": "graphics",
+  "trial": "We tried .15, 2 and 25. All 7,680 bytes of the finished picture matched an Apple II run."
 }

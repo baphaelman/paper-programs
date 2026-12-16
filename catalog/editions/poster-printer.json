@@ -14,7 +14,7 @@
   ],
   "edition": "6c793e538b1b6f21b97175032ca09a9f50ce6de086e9c0de64e1b3c59b55ec62",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": true,
   "description": "Turn a short message into a poster by stretching the letters taller or wider.",
   "printings": [
@@ -38,5 +38,7 @@
   },
   "dateNote": "The program carries a 1984 inCider copyright. The 1986 ad gives a separate 1985 reprint credit.",
   "stripHeader": "000000ae0787504f5354455281000000",
-  "review": "Check the files and disk commands that this program needs."
+  "hint": "Choose a printer slot, height and width. All slots lead to the paper preview. Type your message and press Return.",
+  "player": "printer",
+  "trial": "The two printed editions produced the same program. We made a normal poster and a wider inverse poster on different virtual printers."
 }

@@ -31,5 +31,6 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "0000008608a743494445522e81000000",
-  "review": "Check the files and disk commands that this program needs."
+  "review": "This utility expects a floppy drive and direct access to disk sectors. We need a disposable disk image for testing.",
+  "question": "Which disk formats does the printed manual say the utility can read?"
 }

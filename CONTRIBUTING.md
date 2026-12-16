@@ -43,6 +43,7 @@ Catalog contributors can send a pull request changing one JSON file under [catal
 | `source`, `url` | Publication, date or issue and page, with a public HTTPS link |
 | `description` | One plain sentence about the program or the missing evidence |
 | `status`, `permission` | For a new lead use `wait` and `catalog` |
+| `question` | An optional question a reader could answer using a printed page, a manual or a running copy |
 | `programHashes` | An empty list for a new lead, or unique lowercase SHA-256 fingerprints of the complete files |
 
 Leave unknown authors blank by omitting the field. A source without an online link is welcome through the find form. If your system is missing from the list, use that same form so its requirements can be considered.
@@ -50,6 +51,14 @@ Leave unknown authors blank by omitting the field. A source without an online li
 For a reprint with identical files, add the source to the existing record. Use separate entries if the files differ and the differences reflect distinct editions. If supplied, `edition` is the SHA-256 digest of the sorted file fingerprints joined with a single vertical bar. Keep the file’s original length prefix when hashing a recovered Applesoft file. [Hour Glass](catalog/editions/hour-glass.json) illustrates two source pages for one edition.
 
 Status describes evidence. `wait` means review is pending, `trial` records a short interaction, `tested` records a deeper check and `music` identifies a music study. All four use `catalog` permission. An `archive` record must have `public-domain` or `redistributable` permission, an original notice, an evidence link and a matching archive file. A distribution notice can allow copying without allowing changes. The project’s MIT license applies to its own code. Preserve third-party terms and credit.
+
+### When can someone run it?
+
+A known grid identifies where to look. Check the complete recovered file against its fingerprint, then try actual input or wait for a visible result. For a set, check every program and the order of the strips. Describe the behavior in `trial`, give visitors a first move in `hint`, and set `player` to `text`, `graphics`, `printer` or `music` only for a supported Apple II edition. Check the named primary scan separately. A file-only edition can work even if a browser can only display its scan.
+
+Think about what a visitor needs from the original machine. A printer might need a printable page. A music program needs audible notes and controls for the keys it reads. Keep the original choices and output accessible. New controls should send the program the same keys an original user could send. Keep firmware, original program data and test scans outside the repository.
+
+The [curated list](catalog/picks.json) contains only reviewed catalog IDs. To suggest a pick, use the contribution page and choose **A recommendation**. Explain what you tried and what stood out. Private hearts and notes remain on your own device.
 
 ## Dating a printing
 

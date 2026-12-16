@@ -11,10 +11,10 @@ const positive = n => Number.isSafeInteger(n) && n > 0;
 const digest = x => typeof x === 'string' && /^[a-f0-9]{64}$/.test(x);
 const object = x => x && typeof x === 'object' && !Array.isArray(x);
 const fields = new Set([
-  'id', 'title', 'printings', 'dated', 'dateNote', 'review', 'stripHeader', 'platform', 'category', 'source', 'url', 'sources', 'description',
+  'id', 'title', 'printings', 'dated', 'dateNote', 'review', 'question', 'stripHeader', 'platform', 'category', 'source', 'url', 'sources', 'description',
   'author', 'credit', 'creditNote', 'hint', 'trial', 'edition', 'diskMatch',
   'programHashes', 'permission', 'status', 'pageRefs', 'barcodeCount', 'notice',
-  'evidence', 'sourceCode'
+  'evidence', 'sourceCode', 'player'
 ]);
 
 function publicLink(value) {
@@ -62,7 +62,7 @@ export function checkRecords(entries) {
     for (const key of ['sourceCode','evidence']) {
       if (key in r && !publicLink(r[key])) fail('Invalid ' + key + ' URL.');
     }
-    for (const key of ['author','credit','creditNote','hint','trial','review','notice']) {
+    for (const key of ['author','credit','creditNote','hint','trial','review','question','notice']) {
       if (key in r && !(key === 'author' && r[key] === null) && !text(r[key])) fail('Expected text for ' + key);
     }
     if ('stripHeader' in r && !/^000000[0-9a-f]{18}(01|81)000000$/.test(r.stripHeader)){
@@ -83,6 +83,10 @@ export function checkRecords(entries) {
     }
     if ('diskMatch' in r && typeof r.diskMatch !== 'boolean') fail('diskMatch must be true or false.');
     if (r.status !== 'wait' && !text(r.trial)) fail('Describe the test or comparison in trial.');
+    if ('player' in r && (!['text','graphics','printer','music'].includes(r.player) ||
+        r.platform !== 'Apple II' || !['trial','tested'].includes(r.status) || !text(r.hint))) {
+      fail('A browser player needs a checked Apple II edition, screen type and controls.');
+    }
     if (r.status === 'trial' && !text(r.hint)) fail('Give the player a hint.');
 
     const fingerprints = 'programHashes' in r ? r.programHashes : [];
@@ -126,6 +130,13 @@ export function auditCatalog(root = repository) {
     catch (error) { errors.push(file.name + ' — ' + error.message); }
   }
   errors.push(...checkRecords(entries));
+  try {
+    const picks=JSON.parse(readFileSync(resolve(root,'catalog/picks.json'),'utf8'));
+    const ids=new Set(entries.map(([,r])=>r?.id));
+    if (!Array.isArray(picks) || picks.some(id=>!ids.has(id)) || new Set(picks).size!==picks.length) {
+      errors.push('Use unique catalog IDs in the curated list.');
+    }
+  } catch { errors.push('Missing or malformed curated list.'); }
   const linked = new Set();
   for (const [name, record] of entries) {
     if (record?.status !== 'archive' || !/^[a-z0-9-]+$/.test(record.id)) continue;

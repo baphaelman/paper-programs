@@ -13,7 +13,7 @@
   ],
   "edition": "2b8505fd6f192b4626616097a0147ce915a21d1c0615daae25e1ccdbbfc0d36d",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Watch beads move across an abacus as you add, subtract, multiply or divide.",
   "printings": [
@@ -31,5 +31,7 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "000000e20d54454c4543545201000000",
-  "review": "Check how the program uses the computer’s memory and hardware."
+  "hint": "Enter a number and press Return. Choose an operation with its letter and press Return again.",
+  "player": "graphics",
+  "trial": "We started at 12, added 3, subtracted 1, doubled the result and divided by 4. The abacus showed 7. Clear and quit also worked."
 }

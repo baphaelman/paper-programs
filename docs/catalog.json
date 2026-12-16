@@ -27,7 +27,8 @@
     ],
     "dateNote": "The update appears in the February 1987 Hints/Techniques column. A separate creation date is unconfirmed.",
     "stripHeader": "0000004d09a848494e54532f81000000",
-    "review": "Check how the program uses the computer’s memory and hardware."
+    "review": "This update depends on a separate BASIC extension. We need to test the two together.",
+    "question": "Which version of In & Out does the printed update expect?"
   },
   {
     "id": "addition",
@@ -45,7 +46,7 @@
     ],
     "edition": "10e3acfebadd14b8da9f70d7a39b3b5bf2e353383935a69bc5124a78b259cfd7",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Practice adding columns of digits, including the tricky business of carrying a one.",
     "printings": [
@@ -63,7 +64,9 @@
     },
     "dateNote": "The lesson credits CBS Software and displays a 1984 copyright notice.",
     "stripHeader": "000000e80f074144442e494e81000000",
-    "review": "Check the files and disk commands that this program needs."
+    "hint": "Type a name, then press Return. Choose Y for instructions or N to set up your own sums.",
+    "player": "text",
+    "trial": "The example accepted digits and a carry. In practice, the lesson responded to a wrong answer and showed the error report on request."
   },
   {
     "id": "albers",
@@ -86,7 +89,7 @@
     "credit": "Creative Computing · February 1985",
     "creditNote": "Apple Sampler Library, printed p. 63 and the program credit. Spelling as printed. No inference about the author’s identity beyond the credited name.",
     "description": "Watch a changing composition of nested colors.",
-    "hint": "No keys needed. Pause to stop on a pattern, or change the speed below the display.",
+    "hint": "No keys needed. Pause on a pattern or change the drawing speed.",
     "trial": "Three different frames appeared at three points in the run.",
     "pageRefs": [
       {
@@ -118,7 +121,8 @@
       "label": "Earlier publication"
     },
     "dateNote": "Credited to the February 1985 issue of Creative Computing.",
-    "stripHeader": "000000ed030f414c4245525301000000"
+    "stripHeader": "000000ed030f414c4245525301000000",
+    "player": "graphics"
   },
   {
     "id": "algebra",
@@ -191,7 +195,9 @@
       "label": "Program copyright"
     },
     "dateNote": "The title screen of the lesson credits Don Ross and shows a 1983 copyright.",
-    "stripHeader": "0000004012d34c494e45415281000000"
+    "stripHeader": "0000004012d34c494e45415281000000",
+    "hint": "Enter any name. Choose Y for the lesson’s own example or N to try problems. Use the number keys for choices.",
+    "player": "text"
   },
   {
     "id": "amazing",
@@ -209,12 +215,13 @@
     "edition": "fa00bf9ecbbb17b20f678b36238daeda18b5e00e2eb7cec1e244768ff6a3099b",
     "permission": "catalog",
     "status": "trial",
+    "player": "text",
     "diskMatch": false,
     "author": "Jack Hauber",
     "credit": "BASIC Computer Games · edited by David H. Ahl",
     "creditNote": "Apple Sampler Library, printed p. 48. The printed page distinguishes the program author from the book editor.",
     "description": "Generate a different maze from two dimensions.",
-    "hint": "Type two small dimensions such as 7,5 and press Return. Use Run again to make another maze.",
+    "hint": "Enter two small dimensions such as 7,5 and press Return. Use Restart to make another maze.",
     "trial": "The program drew a maze and returned to the Apple prompt.",
     "pageRefs": [
       {
@@ -281,7 +288,8 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "0000001f0c6f414e542e524181000000",
-    "review": "Check the files and disk commands that this program needs."
+    "review": "We need to check how the race reads its supporting files and handles the betting screen.",
+    "question": "What happens after you choose an ant and the race ends?"
   },
   {
     "id": "apple-badminton",
@@ -316,7 +324,8 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "000000650d544150504c452e81000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "review": "The game reads two paddle controllers. We need to check how their positions and buttons affect the rally.",
+    "question": "Which paddle controls each player, and how do you serve?"
   },
   {
     "id": "bar-graph",
@@ -370,7 +379,9 @@
       "label": "Source book"
     },
     "dateNote": "The BASIC Apple IIc, by Gary Cornell and William Abikoff is the source credited in the sampler.",
-    "stripHeader": "000000a804174241522e475201000000"
+    "stripHeader": "000000a804174241522e475201000000",
+    "hint": "Enter three whole numbers from 0 to 39 separated by commas, then press Return.",
+    "player": "graphics"
   },
   {
     "id": "beep-customizer",
@@ -405,7 +416,8 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "000000cd076c424545502e4301000000",
-    "review": "Check the files and disk commands that this program needs."
+    "review": "This program changes the computer’s beep. Saving the change depends on the Apple II’s disk system.",
+    "question": "What does the original program call the saved sound?"
   },
   {
     "id": "big-zeez",
@@ -422,7 +434,7 @@
     ],
     "edition": "846f0da730c1d3deef30a48fddb34e8b8d9c1d5ffc7455d711223443b661b893",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "One repeated shape creates the illusion of lines and flat surfaces floating in space.",
     "printings": [
@@ -440,7 +452,9 @@
     },
     "dateNote": "Art and Graphics on the Apple II/IIe is the source credited in the sampler.",
     "stripHeader": "000000a201454249472e5a4501000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "hint": "Watch the repeated shapes. Pause at any time to inspect the pattern.",
+    "player": "graphics",
+    "trial": "We checked that the shape pattern repeats and compared the drawing with an Apple II rendering."
   },
   {
     "id": "black-mask",
@@ -457,7 +471,7 @@
     ],
     "edition": "08fff8901308f101a2adf0478adf1fe4da76fec1ce962684558563fa32aaa55f",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "A black mask fills the screen with eyes that dart back and forth and sometimes cross.",
     "printings": [
@@ -475,7 +489,9 @@
     },
     "dateNote": "The program names the October 1984 issue of Family Computing. The page also cites its 1985 anthology.",
     "stripHeader": "000000650438424c41434b2e01000000",
-    "review": "Check how the program uses the computer’s memory and hardware."
+    "hint": "Watch the eyes. Pause the image or change the speed at any time.",
+    "player": "graphics",
+    "trial": "We compared the face with the Apple II display and checked that the eyes moved."
   },
   {
     "id": "bongo-bash",
@@ -510,7 +526,8 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "000000d006af424f4e474f2e81000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "review": "A disk copy confirms the BASIC file. We still need to check the maze, controls and movement.",
+    "question": "Which keys move Bongo, and what happens at the edge of the maze?"
   },
   {
     "id": "bubble-sort",
@@ -606,7 +623,7 @@
       }
     ],
     "barcodeCount": 4,
-    "trial": "It sorted 100 lists of numbers and 30 grids of colors.",
+    "trial": "The browser ran the three color directions and a number sort. In an Apple II emulator, we also checked 100 lists and 30 grids.",
     "printings": [
       {
         "publication": "A+",
@@ -626,7 +643,9 @@
       "label": "UpTime copyright"
     },
     "dateNote": "The program names UpTime volume 10, number 9. The inCider reprint credits the UpTime programs to Viking Technologies, 1985.",
-    "stripHeader": "000000490913425542424c4581000000"
+    "stripHeader": "000000490913425542424c4581000000",
+    "hint": "Press Return for the menu. Choose 3 for a color sort, or 5 for the second menu.",
+    "player": "graphics"
   },
   {
     "id": "car-cost",
@@ -644,6 +663,7 @@
     "edition": "ee894c666c1506173c5a353e40fa2eedd1d86e254f5c25d356dcf39e663bc01a",
     "permission": "catalog",
     "status": "trial",
+    "player": "text",
     "diskMatch": false,
     "author": null,
     "credit": "Home Applications and Games for the Apple II Computers · Timothy P. Banse",
@@ -724,7 +744,8 @@
     },
     "dateNote": "The ad credits Michael Kilpatrick’s 1985 Essential Programs for Small Business Planning. The A+ clippings duplicate the same page.",
     "stripHeader": "000000750c75434153482e4281000000",
-    "review": "Check the files and disk commands that this program needs."
+    "review": "The budget depends on how the program stores information between uses.",
+    "question": "Which prompts appear when you save a budget and reopen it?"
   },
   {
     "id": "castle-game",
@@ -759,7 +780,8 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "000000eb09ef434153544c4581000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "review": "The program reserves space in Apple II memory before drawing. We need to check the pictures and scoring together.",
+    "question": "What changes on the castle after one correct answer?"
   },
   {
     "id": "cauzin-demo",
@@ -797,7 +819,8 @@
     ],
     "dateNote": "The demo collects several short programs. The two February A+ clippings come from the same issue.",
     "stripHeader": "000000890bf64341555a494e01000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "review": "The store demo launches several small programs. We need to test how to enter and leave each one.",
+    "question": "Which choices return you to the original menu?"
   },
   {
     "id": "cider-zap",
@@ -832,7 +855,8 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "0000008608a743494445522e81000000",
-    "review": "Check the files and disk commands that this program needs."
+    "review": "This utility expects a floppy drive and direct access to disk sectors. We need a disposable disk image for testing.",
+    "question": "Which disk formats does the printed manual say the utility can read?"
   },
   {
     "id": "circle",
@@ -849,7 +873,7 @@
     ],
     "edition": "d14b884625431ec6cd2ea282f566ee3168f1378c16890a330f37f3d8a855c683",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Watch straight lines connecting points around a circle build a string-art pattern.",
     "printings": [
@@ -867,7 +891,9 @@
     },
     "dateNote": "Applesoft BASIC Subroutines & Secrets is the source credited in the sampler.",
     "stripHeader": "0000004e02ae434952434c4501000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "hint": "Let the lines build up. A key clears the finished picture.",
+    "player": "graphics",
+    "trial": "At the final prompt, the drawing matched all 7,680 bytes of the Apple II picture."
   },
   {
     "id": "codes-master",
@@ -885,6 +911,7 @@
     "edition": "105d45523158d2e7dfb19acdb330065ca88216df6765bbb964b049957554f598",
     "permission": "catalog",
     "status": "trial",
+    "player": "text",
     "diskMatch": false,
     "author": "Daniel E. Cohn",
     "credit": "Enter · June 1984",
@@ -956,7 +983,8 @@
     },
     "dateNote": "The inCider insert credits the UpTime programs to Viking Technologies, 1985.",
     "stripHeader": "0000002d0a7e434f4d45542e81000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "review": "The orbit drawing and sighting log need to work together, including the commands that use a disk.",
+    "question": "What information does the sighting log ask you to enter?"
   },
   {
     "id": "comet-quiz",
@@ -990,7 +1018,8 @@
     },
     "dateNote": "The inCider insert credits the UpTime programs to Viking Technologies, 1985.",
     "stripHeader": "0000005e09e2434f4d45542e81000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "review": "The quiz and the landing sequence use different controls. Both need to be checked in one run.",
+    "question": "What keys does the landing sequence accept after a correct answer?"
   },
   {
     "id": "compuglory",
@@ -1007,7 +1036,7 @@
     ],
     "edition": "d4102a5ef43a37bae255704d8b1e03698dc3ed6231f0d25dc090252113a72e5c",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "A field of stars and rows of stripes turn into a waving American flag.",
     "printings": [
@@ -1025,7 +1054,9 @@
     },
     "dateNote": "Art and Graphics on the Apple II/IIe is the source credited in the sampler.",
     "stripHeader": "000000240476434f4d50554701000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "hint": "Watch the changing shapes. Pause to stop on a pattern.",
+    "player": "graphics",
+    "trial": "We checked the changing shapes and compared the drawing with an Apple II rendering."
   },
   {
     "id": "concentration",
@@ -1067,7 +1098,8 @@
     },
     "dateNote": "The sampler cites the December 1984 issue of Nibble.",
     "stripHeader": "000000a30d11434f4e43454e81000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "review": "We recovered the lesson and a second file of shapes. The player still needs to draw those shapes and handle the matching rules.",
+    "question": "How does the game score a matched pair if the player misses the math question?"
   },
   {
     "id": "demo",
@@ -1097,7 +1129,8 @@
     ],
     "dateNote": "The ad describes a short demonstration of Michael Ackerman’s Hi-res Packer, published in October 1985. The demonstration itself is undated.",
     "stripHeader": "000000fd03d844454d4f2e7301000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "review": "Hi-Res Packer needs a picture and somewhere to store the compressed file. We need to compare the picture before and after.",
+    "question": "Does the article name a test picture or a companion disk?"
   },
   {
     "id": "digital-diamond",
@@ -1115,6 +1148,7 @@
     "edition": "6fc583124ec2b9033dcdcc3768605e6ee08905a6155b95aa2435ca200798db25",
     "permission": "catalog",
     "status": "trial",
+    "player": "text",
     "diskMatch": false,
     "author": "Richard Chevat",
     "credit": "Enter · May 1985",
@@ -1187,7 +1221,8 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "000000aa057144494e4f2e4d81000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "review": "A disk copy confirms the BASIC file. We still need to check how the program loads and draws the dinosaurs.",
+    "question": "Which exercise shows a dinosaur first, and how many appear?"
   },
   {
     "id": "disk-doctor",
@@ -1222,7 +1257,8 @@
     },
     "dateNote": "The program lists a 1981 copyright and January 1982 date. Its StripWare page credits Nibble volume III, 1983.",
     "stripHeader": "000000bd0aaa4449534b204481000000",
-    "review": "Check the files and disk commands that this program needs."
+    "review": "The utility expects access to a disk directory and individual sectors. It needs a separate test disk image.",
+    "question": "What does the original manual say about the disk formats it supports?"
   },
   {
     "id": "ecto-blaster",
@@ -1257,7 +1293,8 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "0000004c0dec4543544f2e4201000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "review": "The program reads game controls while it draws the ghosts. We need to compare keyboard and joystick behavior.",
+    "question": "What keys can you use in place of a joystick?"
   },
   {
     "id": "electric-abacus",
@@ -1274,7 +1311,7 @@
     ],
     "edition": "2b8505fd6f192b4626616097a0147ce915a21d1c0615daae25e1ccdbbfc0d36d",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Watch beads move across an abacus as you add, subtract, multiply or divide.",
     "printings": [
@@ -1292,7 +1329,9 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "000000e20d54454c4543545201000000",
-    "review": "Check how the program uses the computer’s memory and hardware."
+    "hint": "Enter a number and press Return. Choose an operation with its letter and press Return again.",
+    "player": "graphics",
+    "trial": "We started at 12, added 3, subtracted 1, doubled the result and divided by 4. The abacus showed 7. Clear and quit also worked."
   },
   {
     "id": "fastermind",
@@ -1310,9 +1349,9 @@
     ],
     "edition": "7bb2280c4198234476eb9ebb04025cf5f455296cd40ab938bdffd53ee0a8c04b",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
-    "description": "Crack a four-digit code in nine guesses, keeping an eye out for repeated digits.",
+    "description": "Crack a four-digit code in eight guesses, keeping an eye out for repeated digits.",
     "printings": [
       {
         "publication": "A+",
@@ -1334,7 +1373,9 @@
     },
     "dateNote": "Tim Hartnell’s Giant Book of Computer Games, first published in Britain in 1983 is the source credited in the sampler.",
     "stripHeader": "0000003a05e746415354455201000000",
-    "review": "Check how the program uses the computer’s memory and hardware."
+    "hint": "Press a key to begin, then enter four digits and press Return. You get eight guesses.",
+    "player": "text",
+    "trial": "The introduction promises nine tries. The actual loop ends at eight. We checked an incomplete guess and played to the end."
   },
   {
     "id": "flash-math",
@@ -1369,7 +1410,8 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "000000aa0a27424c4f434b2e81000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "review": "Different versions of Flash Math survive. We need to compare the pictures, prompts and scoring for this printing.",
+    "question": "What version or credit appears on the title screen of your copy?"
   },
   {
     "id": "golden-days",
@@ -1386,7 +1428,7 @@
     ],
     "edition": "ae986b8be1aadcfdf94d393a54bb205aa934eca9c9083b161cdc4e09c7dcdc10",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Enter a birthday to chart a month of supposed physical, emotional and mental cycles.",
     "printings": [
@@ -1403,7 +1445,9 @@
     },
     "dateNote": "Tim Hartnell’s Second Giant Book of Computer Games is the source credited in the sampler.",
     "stripHeader": "000000e40740474f4c44454e01000000",
-    "review": "Check the files and disk commands that this program needs."
+    "hint": "Try a fictional birthday. Enter each number separately. Press a key to see the chart on paper.",
+    "player": "printer",
+    "trial": "Two different dates produced charts in one run. The original program’s beliefs about biorhythms are part of its history."
   },
   {
     "id": "grand-prix",
@@ -1421,13 +1465,14 @@
     "edition": "a2b1b2f45bd174566fb8009fc481f3e3c1a5fbbf64aa2a80303f9fa95d5f686a",
     "permission": "catalog",
     "status": "trial",
+    "player": "text",
     "diskMatch": false,
     "author": null,
     "credit": "Tim Hartnell’s Second Giant Book of Computer Games · Ballantine Books",
     "creditNote": "The program names a book and publisher, without identifying an individual game author.",
     "description": "Race a car by choosing gears, acceleration and braking.",
     "hint": "Begin in first gear. Press Return after each number. You can change one gear at a time.",
-    "trial": "A test drive stalled the car. The game asked for a new gear.",
+    "trial": "We checked a rejected gear change, a stall, a crash and the next turn.",
     "pageRefs": [
       {
         "publication": "inCider · May 1986",
@@ -1482,6 +1527,7 @@
     "edition": "39ce68645b5cb9797f6cd17694291eb401d3f5d3cf19ffde362ffb1e8c5989ed",
     "permission": "catalog",
     "status": "trial",
+    "player": "text",
     "diskMatch": false,
     "author": "David H. Ahl",
     "credit": "Computers in Science and Social Studies · 1983",
@@ -1554,7 +1600,8 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "000000440a2a48415050592e01000000",
-    "review": "Check the files and disk commands that this program needs."
+    "review": "We need to check the pitch and timing against the moving letters on the screen.",
+    "question": "At what point in the tune does the name appear?"
   },
   {
     "id": "heading",
@@ -1589,13 +1636,14 @@
     },
     "dateNote": "Applesoft BASIC Subroutines & Secrets is the source credited in the sampler.",
     "stripHeader": "000000b3024b48454144494e01000000",
-    "review": "Check the files and disk commands that this program needs."
+    "review": "This utility changes the heading in an Apple DOS disk catalog. We need to reproduce the catalog display.",
+    "question": "How does the printed example show a heading shorter than twelve characters?"
   },
   {
     "id": "home-on-range",
-    "title": "Home On Range",
+    "title": "Home on the Range",
     "platform": "Apple II",
-    "category": "Other",
+    "category": "Sound",
     "source": "Apple Sampler Library p. 16",
     "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=16",
     "sources": [
@@ -1606,7 +1654,7 @@
     ],
     "edition": "90fe3ebe39d0f3ad81367e9ece8b0f1ae9101950308eead34842a8d3d442603f",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Hear the Apple II play Home on the Range, one note at a time.",
     "printings": [
@@ -1624,7 +1672,9 @@
     },
     "dateNote": "Credited to Family Computing, December 1984.",
     "stripHeader": "000000c80357484f4d452e4f01000000",
-    "review": "Check how the program uses the computer’s memory and hardware."
+    "player": "music",
+    "hint": "Press Play to hear the tune. Choose a point on the note display to listen from there.",
+    "trial": "All 74 notes matched a separate Apple II emulation, including the spacing of 32,511 speaker changes within the notes. The pauses between notes are approximate."
   },
   {
     "id": "hour-glass",
@@ -1685,7 +1735,7 @@
       }
     ],
     "barcodeCount": 1,
-    "trial": "The timer completed all eight tests. A minute took about 68 seconds at the original speed.",
+    "trial": "All four sands moved 97 grains in a one-minute run. A two-minute test moved 194. The browser speed control also changes how long a minute lasts.",
     "printings": [
       {
         "publication": "Nibble",
@@ -1705,7 +1755,9 @@
       "label": "Program copyright"
     },
     "dateNote": "The instruction file credits Nibble, volume 3, number 5. Both 1986 printings contain the same program.",
-    "stripHeader": "0000006407f1484f55522e4781000000"
+    "stripHeader": "0000006407f1484f55522e4781000000",
+    "hint": "Type a number of minutes and press Return. Choose a desert with M, N, G or S. Timing is approximate.",
+    "player": "graphics"
   },
   {
     "id": "i-ching",
@@ -1722,7 +1774,7 @@
     ],
     "edition": "91ac91507181bca475db99718fdfae747b9bb967658bcfc6b12ed407ceb9a213",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Each keypress simulates six coin tosses and displays the results as colored bars.",
     "printings": [
@@ -1739,7 +1791,9 @@
     },
     "dateNote": "Home Applications and Games for the Apple II Computers by Timothy P. Banse is the source credited in the sampler.",
     "stripHeader": "000000af0445492e4348494e01000000",
-    "review": "Check how the program uses the computer’s memory and hardware."
+    "hint": "Press a key for a new pattern. Ctrl+C ends the program.",
+    "player": "graphics",
+    "trial": "A key produced a new pattern. We also checked the exit control."
   },
   {
     "id": "jumble",
@@ -1757,6 +1811,7 @@
     "edition": "51cf35ad45159cf3a17f24d966d6fe1f4eb6bd284a8e2ceca6c36ad939c2a399",
     "permission": "catalog",
     "status": "trial",
+    "player": "text",
     "diskMatch": false,
     "author": "Gary Cornell and William Abikoff",
     "credit": "The BASIC Apple IIc · John Wiley & Sons",
@@ -1812,6 +1867,7 @@
     "edition": "d72e367cf63ca56a62a6ca1699f3485e1641e1595d455d25f717dcdd4f1bfe37",
     "permission": "catalog",
     "status": "trial",
+    "player": "text",
     "diskMatch": false,
     "author": "Neal Cavalier-Smith",
     "credit": "Tim Hartnell’s Second Giant Book of Computer Games · Ballantine Books",
@@ -1903,7 +1959,9 @@
       "label": "Earlier publication"
     },
     "dateNote": "Credited to the March 1985 issue of Enter.",
-    "stripHeader": "0000005901634b414c45494401000000"
+    "stripHeader": "0000005901634b414c45494401000000",
+    "hint": "Watch the colored squares change. Pause to hold a pattern.",
+    "player": "graphics"
   },
   {
     "id": "kentucky-derby",
@@ -1921,13 +1979,14 @@
     "edition": "e9679a1ab04f5ccdace561b1d6beb5a84018ba73eee2453c8e573232cf403a35",
     "permission": "catalog",
     "status": "trial",
+    "player": "text",
     "diskMatch": false,
     "author": null,
     "credit": "Tim Hartnell’s Second Giant Book of Computer Games · Ballantine Books",
     "creditNote": "The program names a book and publisher, without identifying an individual game author.",
     "description": "Take turns picking horses at a text-based race meeting.",
     "hint": "Enter two names, each followed by Return. The game uses fictional money.",
-    "trial": "Two names produced a field of horses and the first choice.",
+    "trial": "We ran two races, checked the result and left the game.",
     "pageRefs": [
       {
         "publication": "inCider · May 1986",
@@ -1993,7 +2052,8 @@
     },
     "dateNote": "The printed page credits Steve Koepke, abbreviated S. R. Koepke in the program.",
     "stripHeader": "000000a606e34c414459425501000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "review": "We need to test how the drawing follows the joystick and which keys can replace it.",
+    "question": "How do you change direction and stop drawing with the keyboard?"
   },
   {
     "id": "loan-reduction",
@@ -2028,7 +2088,8 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "0000007106304c4f414e2e5281000000",
-    "review": "Check how the program uses the computer’s memory and hardware."
+    "review": "The barcode contains a program and accompanying text. We need to check both files and the input prompts.",
+    "question": "Does the printed example give a first payment we can compare against the program?"
   },
   {
     "id": "love",
@@ -2045,7 +2106,7 @@
     ],
     "edition": "1c30958a74d6e8a1c1dee450326779ff7a9ea4863b7843fed64c4d9f2b5060ce",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Print a tribute to Robert Indiana’s LOVE design using a message of your own.",
     "printings": [
@@ -2063,7 +2124,9 @@
     },
     "dateNote": "The Best of Creative Computing, volume 1 is the source credited in the sampler.",
     "stripHeader": "000000b405384c4f56452e5301000000",
-    "review": "Check the files and disk commands that this program needs."
+    "hint": "Type a short message and press Return, then press any key. The printer here is a paper preview.",
+    "player": "printer",
+    "trial": "A six-letter message filled all 36 rows of the design on the simulated printer."
   },
   {
     "id": "lunatic",
@@ -2098,7 +2161,8 @@
     },
     "dateNote": "The program credits Apple Fun and Games by Clifford M. Wilcox.",
     "stripHeader": "000000bb10f14c554e41544901000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "review": "The lander reads the joystick, plays sounds and checks the terrain as it moves. These actions need to stay in time.",
+    "question": "Which joystick movements and buttons control the landing?"
   },
   {
     "id": "m-battleship",
@@ -2133,7 +2197,8 @@
     },
     "dateNote": "The page cites the May 1985 issue of inCider.",
     "stripHeader": "0000000c0c854d2e4241545481000000",
-    "review": "Check the files and disk commands that this program needs."
+    "review": "The game expects two computers connected by modem. A single screen cannot confirm whether the turns stay in sync.",
+    "question": "What information did each player see when the computers first connected?"
   },
   {
     "id": "mailing-list",
@@ -2168,7 +2233,8 @@
     },
     "dateNote": "The Envelope Addresser header is dated January 23, 1985.",
     "stripHeader": "000000e208844d41494c494e81000000",
-    "review": "Check the files and disk commands that this program needs."
+    "review": "A disk copy confirms the program. It still needs a test address book and a check of the printed envelopes.",
+    "question": "What fields does the program ask for when you create a fictional address?"
   },
   {
     "id": "marble-mania",
@@ -2203,7 +2269,8 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "0000006a0ae54d4152424c4581000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "review": "We need to check how the graphics follow a move and how the program decides whether a jump is legal.",
+    "question": "How do you select a marble and its destination?"
   },
   {
     "id": "masterguess",
@@ -2269,7 +2336,8 @@
     },
     "dateNote": "The page credits the Apple Puget Sound Program Library Exchange, 1985.",
     "stripHeader": "000000a505dd4d454e554d4181000000",
-    "review": "Check the files and disk commands that this program needs."
+    "review": "MenuMaker reads a disk directory and starts other programs. We need to test both actions with a sample disk.",
+    "question": "Does the menu show every file or only programs it can launch?"
   },
   {
     "id": "moire",
@@ -2286,7 +2354,7 @@
     ],
     "edition": "6e71b6b4422d230b4d5b157b5280ed700543b422ae3190cf750673954ff57d48",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Fans of colored lines overlap to create rippling patterns like watered silk.",
     "printings": [
@@ -2304,7 +2372,9 @@
     },
     "dateNote": "Microcomputer Graphics for the Apple Computer is the source credited in the sampler.",
     "stripHeader": "000000bc013a4d4f4952452e01000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "hint": "Watch the overlapping lines. Press Escape to exit.",
+    "player": "graphics",
+    "trial": "The drawing changed over time and Escape returned the program to text mode."
   },
   {
     "id": "mouse-busters",
@@ -2339,7 +2409,8 @@
     },
     "dateNote": "The program credits Apple Fun and Games by Clifford M. Wilcox.",
     "stripHeader": "000000040df44d4f5553452e01000000",
-    "review": "Check the files and disk commands that this program needs."
+    "review": "The program checks the keyboard repeatedly while objects move. We need to verify the speed and controls of both games.",
+    "question": "Can you change direction with one key, or do you hold it down?"
   },
   {
     "id": "mugwump",
@@ -2357,6 +2428,7 @@
     "edition": "b8ceb2c7b301a095b51be5bf661832fbb51172552d82f6b5ea8b76d4916e7dde",
     "permission": "catalog",
     "status": "trial",
+    "player": "text",
     "diskMatch": false,
     "author": null,
     "credit": "BASIC Computer Games · edited by David H. Ahl",
@@ -2411,7 +2483,7 @@
     ],
     "edition": "e11c9df2a08f75baf59d831663780bb25912ac969c30cd9b71625dff43c5bb05",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Play three octaves of music on three rows of the Apple II keyboard.",
     "printings": [
@@ -2428,7 +2500,9 @@
     },
     "dateNote": "Home Applications and Games for the Apple II Computers by Timothy P. Banse is the source credited in the sampler.",
     "stripHeader": "00000060067c4d555349432e01000000",
-    "review": "Check how the program uses the computer’s memory and hardware."
+    "player": "music",
+    "hint": "Use the on-screen keys or play the three rows of letters on your keyboard.",
+    "trial": "We compared all 24 keys with the same program on an emulated Apple II. All 11,056 speaker changes matched, including the timing within each note."
   },
   {
     "id": "one-liners",
@@ -2462,7 +2536,8 @@
     },
     "dateNote": "The sampler describes a selection from January through August 1985 issues of Nibble.",
     "stripHeader": "000000cb071c4f4e452e4c4901000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "review": "These eight programs use different combinations of graphics, keys, sound and timing. We need to check each choice.",
+    "question": "Which menu number did you try, and what did it do?"
   },
   {
     "id": "organ-apple",
@@ -2497,7 +2572,8 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "0000009606934f5247414e2e81000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "review": "The program draws the keys and plays sounds. We need to check how key releases and rests affect the tune.",
+    "question": "How does the space bar change a note that is already playing?"
   },
   {
     "id": "orrery",
@@ -2532,7 +2608,8 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "000000eb09ef434153544c4581000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "review": "The program draws planet positions with its own shapes. We need a reference picture for a known date.",
+    "question": "Can you point to a published example with a date and the planets it shows?"
   },
   {
     "id": "paint-brush",
@@ -2586,7 +2663,9 @@
       "label": "Source book"
     },
     "dateNote": "The BASIC Apple IIc, by Gary Cornell and William Abikoff is the source credited in the sampler.",
-    "stripHeader": "0000008a06835041494e544201000000"
+    "stripHeader": "0000008a06835041494e544201000000",
+    "hint": "Enter S and press Return to start. Move with U, D, L or R. Use P to paint, then enter a color number.",
+    "player": "graphics"
   },
   {
     "id": "perpetual-calendar",
@@ -2604,6 +2683,7 @@
     "edition": "671d08e0886393ca35aa9cbd81c078f6fd25094e57040ec21dc9d4ed29d1eb6b",
     "permission": "catalog",
     "status": "trial",
+    "player": "text",
     "diskMatch": false,
     "author": "Joey Latimer",
     "credit": "Family Computing · January 1985",
@@ -2658,7 +2738,7 @@
     ],
     "edition": "b45135060420b1d8a2ae60b7bedcde20cd61b623e3f86a77f81d7222b6700ac4",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Turn trigonometry into drawings of hearts, roses and four-leaf clovers.",
     "printings": [
@@ -2676,7 +2756,9 @@
     },
     "dateNote": "The BASIC Apple IIc, by Gary Cornell and William Abikoff is the source credited in the sampler.",
     "stripHeader": "0000001c064e504f4c41522e01000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "hint": "Press any key, then answer Y or N. Choose a pattern with one digit.",
+    "player": "graphics",
+    "trial": "We chose a pattern and followed the drawing to the next key prompt."
   },
   {
     "id": "polar-hex-sign",
@@ -2693,7 +2775,7 @@
     ],
     "edition": "af417fb3a1eaca42f5ec77844887d179fc1a4948868af5283e8f26470700f10a",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Circles and looping figure eights form a pattern inspired by Pennsylvania Dutch hex signs.",
     "printings": [
@@ -2711,7 +2793,9 @@
     },
     "dateNote": "Microcomputer Graphics for the Apple Computer is the source credited in the sampler.",
     "stripHeader": "000000a80222504f4c41522e01000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "hint": "Press any key to begin drawing.",
+    "player": "graphics",
+    "trial": "The finished picture matched the Apple II display data after we corrected the precision of a loop counter."
   },
   {
     "id": "poster-printer",
@@ -2729,7 +2813,7 @@
     ],
     "edition": "6c793e538b1b6f21b97175032ca09a9f50ce6de086e9c0de64e1b3c59b55ec62",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": true,
     "description": "Turn a short message into a poster by stretching the letters taller or wider.",
     "printings": [
@@ -2753,7 +2837,9 @@
     },
     "dateNote": "The program carries a 1984 inCider copyright. The 1986 ad gives a separate 1985 reprint credit.",
     "stripHeader": "000000ae0787504f5354455281000000",
-    "review": "Check the files and disk commands that this program needs."
+    "hint": "Choose a printer slot, height and width. All slots lead to the paper preview. Type your message and press Return.",
+    "player": "printer",
+    "trial": "The two printed editions produced the same program. We made a normal poster and a wider inverse poster on different virtual printers."
   },
   {
     "id": "pyramid",
@@ -2770,7 +2856,7 @@
     ],
     "edition": "fb14cd6d48feed4f457e08044e8ed94db47aaf1b3869dd2ece4271e72cf84630",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Watch a pyramid turn in three dimensions as the computer hides the edges at the back.",
     "printings": [
@@ -2788,7 +2874,9 @@
     },
     "dateNote": "Microcomputer Graphics for the Apple Computer is the source credited in the sampler.",
     "stripHeader": "000000ab0967505952414d4901000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "hint": "Let the computer calculate the angles, then press Return at READY to start the rotation.",
+    "player": "graphics",
+    "trial": "We compared the picture at the first page change with all 7,680 display bytes from the Apple II."
   },
   {
     "id": "r-for-red",
@@ -2805,7 +2893,7 @@
     ],
     "edition": "7d66dcf91c10a26ad37b5eb2a8532cd2cd5b16d2d566f16ce6ad12fe111a2566",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Repeat a growing sequence of colored flashes, each paired with its own musical note.",
     "printings": [
@@ -2822,7 +2910,9 @@
     },
     "dateNote": "Home Applications and Games for the Apple II Computers by Timothy P. Banse is the source credited in the sampler.",
     "stripHeader": "000000f30761522e464f522e01000000",
-    "review": "Check how the program uses the computer’s memory and hardware."
+    "hint": "Pick a skill level from 1 to 5. Repeat the colors with B, G, Y or R. Turn on sound to hear the tones.",
+    "player": "graphics",
+    "trial": "Two difficulty settings played different lengths of tone. A wrong key led back to the skill menu."
   },
   {
     "id": "red2blue",
@@ -2872,13 +2962,14 @@
     "edition": "7e50eb16b943c401da2ebd2e95ceea1f1a62d44ad1acfe1acc30fdb5e13bcca5",
     "permission": "catalog",
     "status": "trial",
+    "player": "text",
     "diskMatch": false,
     "author": null,
     "credit": "Tim Hartnell’s Giant Book of Computer Games · Ballantine Books",
     "creditNote": "The program names a book and publisher, without identifying an individual game author.",
     "description": "Move through a minefield while evading robots.",
-    "hint": "Use N, S, E or W. Each letter makes one move. No Return needed.",
-    "trial": "A single move in the test led to capture.",
+    "hint": "Move with N, S, E or W. The robots move first. If they catch you, press a key to continue.",
+    "trial": "We checked movement, capture and another round. Sometimes the robots caught us before the first move.",
     "pageRefs": [
       {
         "publication": "inCider · May 1986",
@@ -2926,7 +3017,7 @@
     ],
     "edition": "97c3f0bbd99718796179ccc676ba75973254d25d8f6ff94e639acb21dbf31837",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Lines sweep across the screen in a fan of randomly sized and colored segments.",
     "printings": [
@@ -2944,7 +3035,9 @@
     },
     "dateNote": "Computer Graphics Primer by Mitchell Waite is the source credited in the sampler.",
     "stripHeader": "000000890278524f5441544901000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "hint": "Watch the fan draw itself. Pause to hold a pattern.",
+    "player": "graphics",
+    "trial": "We compared the low-resolution colors with an Apple II run while the fan was drawing."
   },
   {
     "id": "scramble",
@@ -2986,7 +3079,8 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "000000ca0667534352414d4281000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "review": "The tiles use a table of shapes in Apple II memory. We need to check how they move and how the puzzle ends.",
+    "question": "Which key slides a tile next to the empty space?"
   },
   {
     "id": "scroll-demo",
@@ -3021,7 +3115,8 @@
     },
     "dateNote": "The instruction file credits Apple Scroller in Nibble, volume 3, number 7.",
     "stripHeader": "000000850a345343524f4c4c81000000",
-    "review": "Check the files and disk commands that this program needs."
+    "review": "This demonstration changes the contents of the text screen directly. We need to check the edges of each animation.",
+    "question": "What happens when a letter reaches the last column?"
   },
   {
     "id": "sheep-station",
@@ -3039,6 +3134,7 @@
     "edition": "c21b70a2bf52919707ae2bda29db7ea9f0a2e9686d6bebc93b9947c9ca55d729",
     "permission": "catalog",
     "status": "trial",
+    "player": "text",
     "diskMatch": false,
     "author": "Philip Coates",
     "credit": "Tim Hartnell’s Second Giant Book of Computer Games · Ballantine Books",
@@ -3093,7 +3189,7 @@
     ],
     "edition": "44660102c40b0301a3b7187cb70e18538816112f4683f9a1d3058d7e22af637e",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Lines join random dots, then pull them toward one point in a spring-like animation.",
     "printings": [
@@ -3111,7 +3207,9 @@
     },
     "dateNote": "Computer Graphics Primer by Mitchell Waite is the source credited in the sampler.",
     "stripHeader": "000000ba02b4534c494e4b5901000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "hint": "Watch the lines pull together. Pause on any frame.",
+    "player": "graphics",
+    "trial": "The program repeatedly drew and moved its lines. The starting points can vary."
   },
   {
     "id": "snowflake",
@@ -3128,7 +3226,7 @@
     ],
     "edition": "ce13884b83eee4a11134439d28cab2f6e7fc2872a40d7668ba5c408ce8f7439f",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "A single square spun at different sizes creates four colorful snowflake designs.",
     "printings": [
@@ -3146,7 +3244,9 @@
     },
     "dateNote": "Computer Graphics Primer by Mitchell Waite is the source credited in the sampler.",
     "stripHeader": "0000002303fd534e4f57464c01000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "hint": "Let the shapes build up. Press a key to clear the finished picture.",
+    "player": "graphics",
+    "trial": "The shape drawing reached its key prompt. We compared it with an Apple II rendering."
   },
   {
     "id": "softball-stats",
@@ -3181,7 +3281,8 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "00000049077f534f4654424181000000",
-    "review": "Check the files and disk commands that this program needs."
+    "review": "A disk copy confirms the program. The season file and the printed averages still need a combined test.",
+    "question": "What does the report show for a player who has no at-bats?"
   },
   {
     "id": "sound-of-pascal",
@@ -3318,7 +3419,8 @@
     },
     "dateNote": "The Apple Program Factory by George Stewart is the source credited in the sampler.",
     "stripHeader": "000000560d2753504545442e01000000",
-    "review": "Check the files and disk commands that this program needs."
+    "review": "The drill reads the keyboard against a timer. We need to compare the timing and how it accepts estimates.",
+    "question": "Does a late answer count as a miss or start another problem?"
   },
   {
     "id": "spinner-demo1",
@@ -3353,7 +3455,8 @@
     },
     "dateNote": "The program carries a 1985 copyright. The page cites an earlier Screen Spinner article from November 1984.",
     "stripHeader": "0000005d0b635350494e4e4501000000",
-    "review": "Check the files and disk commands that this program needs."
+    "review": "The marquee moves text along the edge of the Apple II screen. We need to check the corners and timing.",
+    "question": "Which direction does the message travel, and how do you stop it?"
   },
   {
     "id": "stack-attack",
@@ -3389,7 +3492,8 @@
     },
     "dateNote": "The program carries a 1984 inCider copyright. The June 1986 insert reprints it.",
     "stripHeader": "00000086080a535441434b2e81000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "review": "A disk copy confirms the BASIC file. We need to check the drawing and scoring across all four boards.",
+    "question": "How does the program indicate a winning line that crosses boards?"
   },
   {
     "id": "starwatch",
@@ -3430,7 +3534,8 @@
     },
     "dateNote": "The inCider insert credits the UpTime programs to Viking Technologies, 1985.",
     "stripHeader": "0000000a0c3a53544152574181000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "review": "The star chart and quiz depend on graphics and supporting files. Both need a trial on the same edition.",
+    "question": "Which constellation appears first for a date shown in the article?"
   },
   {
     "id": "sunrise",
@@ -3447,7 +3552,7 @@
     ],
     "edition": "7732740bf601bfc2083ccb219c83fea13af804c75720fc63f0d25c6b03ff06de",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Choose a location and starting date to make a table of sunrise and sunset times.",
     "printings": [
@@ -3465,7 +3570,9 @@
     },
     "dateNote": "Computer Programs for Amateur Radio is the source credited in the sampler.",
     "stripHeader": "00000030104f53554e52495301000000",
-    "review": "Check the files and disk commands that this program needs."
+    "hint": "Press Y for a paper copy or N for the screen. Enter each pair of numbers with a comma.",
+    "player": "printer",
+    "trial": "We compared the five-day table on screen with the printer output. The program labels its own times. Treat the results as a historical demonstration."
   },
   {
     "id": "surface-plane",
@@ -3482,7 +3589,7 @@
     ],
     "edition": "c2404972b78e4c6d2a4ab540414247c186cc5d1e8b9c4ba9dfce61d21bda3d27",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "A flat vertical sheet slices through a curved surface in a three-dimensional drawing.",
     "printings": [
@@ -3500,7 +3607,9 @@
     },
     "dateNote": "Microcomputer Graphics for the Apple Computer is the source credited in the sampler.",
     "stripHeader": "0000001f081953555246414301000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "hint": "Press any key to begin. The picture builds slowly. Choose a faster speed to finish sooner.",
+    "player": "graphics",
+    "trial": "We let the program finish and compared its picture with an Apple II run."
   },
   {
     "id": "switch",
@@ -3568,7 +3677,8 @@
     "author": "Abdulreza Maleki",
     "dateNote": "The six related files accompany The Automatic Dialer on printed page 62.",
     "stripHeader": "0000004d092d46454154555281000000",
-    "review": "Check the files and disk commands that this program needs."
+    "review": "The directory and dialing functions depend on extra software and telephone hardware. We need to establish the file set.",
+    "question": "Which files or accessories does the manual list? Please leave out real phone numbers."
   },
   {
     "id": "telephones",
@@ -3585,7 +3695,7 @@
     ],
     "edition": "844efb10cb2e46e686af5be8a86504482b7d2d779cbe6eebbce337ff1f30d197",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Find words hidden in a seven-digit phone number or turn a word into a number.",
     "printings": [
@@ -3603,7 +3713,9 @@
     },
     "dateNote": "The Apple Program Factory by George Stewart is the source credited in the sampler.",
     "stripHeader": "000000f407db54454c45504801000000",
-    "review": "Check the files and disk commands that this program needs."
+    "hint": "Choose 1 to turn a name into digits or 2 for the reverse. Use Return for the screen or slot 1 for paper. Start with a short number.",
+    "player": "printer",
+    "trial": "A name produced a number. Going the other way, two digits gave nine letter pairs on paper. Only the screen and the paper preview are connected."
   },
   {
     "id": "temperature",
@@ -3621,6 +3733,7 @@
     "edition": "2000bee85d600912e8b209c790d84f0037cbf8d623f4e7e01afe81d1be7948d0",
     "permission": "catalog",
     "status": "trial",
+    "player": "text",
     "diskMatch": false,
     "author": "Stephen J. Rogowski",
     "credit": "Computers for Sea & Sky · Creative Computing Press",
@@ -3676,6 +3789,7 @@
     "edition": "c17dab6d388c543c8ec5c76a75e32dd70778183be05c0eda63cbf32f122595c4",
     "permission": "catalog",
     "status": "trial",
+    "player": "text",
     "diskMatch": false,
     "author": "Joey Latimer",
     "credit": "K-Power Collection · Scholastic · 1984",
@@ -3748,7 +3862,8 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "0000005408a054494e592e5481000000",
-    "review": "Check the files and disk commands that this program needs."
+    "review": "The text editor uses disk commands as well as the printer. We need to check what survives a save and reload.",
+    "question": "Which commands does the printed guide give for saving and opening a document?"
   },
   {
     "id": "tornado",
@@ -3783,7 +3898,8 @@
     },
     "dateNote": "Apple Building Blocks by Fred D’Ignazio is the source credited in the sampler.",
     "stripHeader": "000000d90c3e544f524e414401000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "review": "The game uses a separate shape table and checks for collisions as the objects move.",
+    "question": "What happens when the basket touches a chicken?"
   },
   {
     "id": "tower-puzzle",
@@ -3825,7 +3941,8 @@
     },
     "dateNote": "The program credits Chris Koeritz. The May inCider insert identifies UpTime and Viking Technologies, 1985.",
     "stripHeader": "000000df0982544f5745522e81000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "review": "Both strips yielded the program. It installs an additional Apple II command before the first move.",
+    "question": "How do you choose the starting post and destination with the keyboard?"
   },
   {
     "id": "triangle",
@@ -3842,7 +3959,7 @@
     ],
     "edition": "ea30192e0bfde926a5f80001cab334ca5720dad0b9c82f983a285f38fd63abb2",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Choose a color and decide how tightly each new triangle spirals inside the last.",
     "printings": [
@@ -3860,7 +3977,9 @@
     },
     "dateNote": "The BASIC Apple IIc, by Gary Cornell and William Abikoff is the source credited in the sampler.",
     "stripHeader": "000000ac0378545249414e4701000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "hint": "Press a key. Choose spacing, color and size, pressing Return after each. Press a key to draw.",
+    "player": "graphics",
+    "trial": "We tried .15, 2 and 25. All 7,680 bytes of the finished picture matched an Apple II run."
   },
   {
     "id": "tv-plot",
@@ -3878,6 +3997,7 @@
     "edition": "2fdea14d52b8f284021d475c1f2cafc9884e318670f1322777b793d8176c8cb5",
     "permission": "catalog",
     "status": "trial",
+    "player": "text",
     "diskMatch": false,
     "author": "Mary Cole",
     "credit": "More BASIC Computer Games · edited by David H. Ahl",
@@ -3950,7 +4070,8 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "000000aa0a27424c4f434b2e81000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "review": "We need to check the timing of the falling letters and how the program reads a key while it draws.",
+    "question": "How does one wrong key affect the falling letter?"
   },
   {
     "id": "typing-trainer",
@@ -3985,7 +4106,8 @@
     },
     "dateNote": "Credited to the October 1984 issue of Enter.",
     "stripHeader": "000000d902eb545950494e4701000000",
-    "review": "Check how the program uses the computer’s memory and hardware."
+    "review": "The letters advance while the program checks the keyboard. We need a reference for its timing at each level.",
+    "question": "What happens to the line when you miss a letter?"
   },
   {
     "id": "vortex",
@@ -4002,7 +4124,7 @@
     ],
     "edition": "3505075979716016dbd2596bbfc9d368d758ff80d00622cbd52b598d8294d95c",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "One shape turns, grows and shrinks to create the illusion of a swirling whirlpool.",
     "printings": [
@@ -4020,7 +4142,9 @@
     },
     "dateNote": "Computer Graphics Primer by Mitchell Waite is the source credited in the sampler.",
     "stripHeader": "0000002e0388564f5254455801000000",
-    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "hint": "Let the pattern build up. Press a key to clear the finished picture.",
+    "player": "graphics",
+    "trial": "The shape drawing reached its key prompt. We compared it with an Apple II rendering."
   },
   {
     "id": "word-search",
@@ -4037,7 +4161,7 @@
     ],
     "edition": "7531016010464f5ad993e7500d282f328370f59c613e0c7976f27c9b16f1beff",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Choose a grid size and supply a list of words to hide in a word-search puzzle.",
     "printings": [
@@ -4055,6 +4179,8 @@
     },
     "dateNote": "More BASIC Computer Games, edited by David H. Ahl is the source credited in the sampler.",
     "stripHeader": "0000002d0fbb574f52442e5301000000",
-    "review": "Check the files and disk commands that this program needs."
+    "hint": "Try an 80-column printer, a 12 by 12 puzzle and three short words. Press a key for each printout.",
+    "player": "printer",
+    "trial": "The program printed a puzzle, a word list and a separate answer key. We also tried a puzzle without an answer key."
   }
 ]

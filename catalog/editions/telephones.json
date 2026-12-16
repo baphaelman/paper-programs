@@ -13,7 +13,7 @@
   ],
   "edition": "844efb10cb2e46e686af5be8a86504482b7d2d779cbe6eebbce337ff1f30d197",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Find words hidden in a seven-digit phone number or turn a word into a number.",
   "printings": [
@@ -31,5 +31,7 @@
   },
   "dateNote": "The Apple Program Factory by George Stewart is the source credited in the sampler.",
   "stripHeader": "000000f407db54454c45504801000000",
-  "review": "Check the files and disk commands that this program needs."
+  "hint": "Choose 1 to turn a name into digits or 2 for the reverse. Use Return for the screen or slot 1 for paper. Start with a short number.",
+  "player": "printer",
+  "trial": "A name produced a number. Going the other way, two digits gave nine letter pairs on paper. Only the screen and the paper preview are connected."
 }

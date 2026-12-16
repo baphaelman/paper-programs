@@ -13,7 +13,7 @@
   ],
   "edition": "44660102c40b0301a3b7187cb70e18538816112f4683f9a1d3058d7e22af637e",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Lines join random dots, then pull them toward one point in a spring-like animation.",
   "printings": [
@@ -31,5 +31,7 @@
   },
   "dateNote": "Computer Graphics Primer by Mitchell Waite is the source credited in the sampler.",
   "stripHeader": "000000ba02b4534c494e4b5901000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "hint": "Watch the lines pull together. Pause on any frame.",
+  "player": "graphics",
+  "trial": "The program repeatedly drew and moved its lines. The starting points can vary."
 }

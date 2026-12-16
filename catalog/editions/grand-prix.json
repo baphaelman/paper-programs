@@ -14,13 +14,14 @@
   "edition": "a2b1b2f45bd174566fb8009fc481f3e3c1a5fbbf64aa2a80303f9fa95d5f686a",
   "permission": "catalog",
   "status": "trial",
+  "player": "text",
   "diskMatch": false,
   "author": null,
   "credit": "Tim Hartnell’s Second Giant Book of Computer Games · Ballantine Books",
   "creditNote": "The program names a book and publisher, without identifying an individual game author.",
   "description": "Race a car by choosing gears, acceleration and braking.",
   "hint": "Begin in first gear. Press Return after each number. You can change one gear at a time.",
-  "trial": "A test drive stalled the car. The game asked for a new gear.",
+  "trial": "We checked a rejected gear change, a stall, a crash and the next turn.",
   "pageRefs": [
     {
       "publication": "inCider · May 1986",

@@ -99,7 +99,7 @@ def calibrate(path):
     with pdf.PdfDocument(path) as doc:
         for filename in sorted((ROOT / "catalog" / "editions").glob("*.json")):
             row = json.loads(filename.read_text())
-            if (row.get("status") != "trial" or row["id"] == "albers"
+            if (row.get("player") != "text" or len(row.get("programHashes", [])) != 1 or not row.get("pageRefs")
                     or not row["source"].startswith("Apple Sampler Library")):
                 continue
             ref = row["pageRefs"][0]

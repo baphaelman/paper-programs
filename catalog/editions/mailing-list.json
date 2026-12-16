@@ -31,5 +31,6 @@
   },
   "dateNote": "The Envelope Addresser header is dated January 23, 1985.",
   "stripHeader": "000000e208844d41494c494e81000000",
-  "review": "Check the files and disk commands that this program needs."
+  "review": "A disk copy confirms the program. It still needs a test address book and a check of the printed envelopes.",
+  "question": "What fields does the program ask for when you create a fictional address?"
 }

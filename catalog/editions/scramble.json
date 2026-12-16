@@ -38,5 +38,6 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "000000ca0667534352414d4281000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "review": "The tiles use a table of shapes in Apple II memory. We need to check how they move and how the puzzle ends.",
+  "question": "Which key slides a tile next to the empty space?"
 }

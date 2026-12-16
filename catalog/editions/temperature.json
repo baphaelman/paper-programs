@@ -14,6 +14,7 @@
   "edition": "2000bee85d600912e8b209c790d84f0037cbf8d623f4e7e01afe81d1be7948d0",
   "permission": "catalog",
   "status": "trial",
+  "player": "text",
   "diskMatch": false,
   "author": "Stephen J. Rogowski",
   "credit": "Computers for Sea & Sky · Creative Computing Press",

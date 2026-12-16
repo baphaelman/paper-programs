@@ -31,5 +31,6 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "000000aa0a27424c4f434b2e81000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "review": "We need to check the timing of the falling letters and how the program reads a key while it draws.",
+  "question": "How does one wrong key affect the falling letter?"
 }

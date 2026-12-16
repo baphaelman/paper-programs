@@ -31,5 +31,6 @@
   },
   "dateNote": "Credited to the October 1984 issue of Enter.",
   "stripHeader": "000000d902eb545950494e4701000000",
-  "review": "Check how the program uses the computer’s memory and hardware."
+  "review": "The letters advance while the program checks the keyboard. We need a reference for its timing at each level.",
+  "question": "What happens to the line when you miss a letter?"
 }

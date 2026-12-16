@@ -31,5 +31,6 @@
   },
   "dateNote": "Apple Building Blocks by Fred D’Ignazio is the source credited in the sampler.",
   "stripHeader": "000000d90c3e544f524e414401000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "review": "The game uses a separate shape table and checks for collisions as the objects move.",
+  "question": "What happens when the basket touches a chicken?"
 }

@@ -14,7 +14,7 @@
   ],
   "edition": "10e3acfebadd14b8da9f70d7a39b3b5bf2e353383935a69bc5124a78b259cfd7",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Practice adding columns of digits, including the tricky business of carrying a one.",
   "printings": [
@@ -32,5 +32,7 @@
   },
   "dateNote": "The lesson credits CBS Software and displays a 1984 copyright notice.",
   "stripHeader": "000000e80f074144442e494e81000000",
-  "review": "Check the files and disk commands that this program needs."
+  "hint": "Type a name, then press Return. Choose Y for instructions or N to set up your own sums.",
+  "player": "text",
+  "trial": "The example accepted digits and a carry. In practice, the lesson responded to a wrong answer and showed the error report on request."
 }

@@ -31,5 +31,6 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "0000004c0dec4543544f2e4201000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "review": "The program reads game controls while it draws the ghosts. We need to compare keyboard and joystick behavior.",
+  "question": "What keys can you use in place of a joystick?"
 }

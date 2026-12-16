@@ -19,7 +19,7 @@
   "credit": "Creative Computing · February 1985",
   "creditNote": "Apple Sampler Library, printed p. 63 and the program credit. Spelling as printed. No inference about the author’s identity beyond the credited name.",
   "description": "Watch a changing composition of nested colors.",
-  "hint": "No keys needed. Pause to stop on a pattern, or change the speed below the display.",
+  "hint": "No keys needed. Pause on a pattern or change the drawing speed.",
   "trial": "Three different frames appeared at three points in the run.",
   "pageRefs": [
     {
@@ -51,5 +51,6 @@
     "label": "Earlier publication"
   },
   "dateNote": "Credited to the February 1985 issue of Creative Computing.",
-  "stripHeader": "000000ed030f414c4245525301000000"
+  "stripHeader": "000000ed030f414c4245525301000000",
+  "player": "graphics"
 }

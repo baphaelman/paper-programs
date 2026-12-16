@@ -34,5 +34,6 @@
   ],
   "dateNote": "The demo collects several short programs. The two February A+ clippings come from the same issue.",
   "stripHeader": "000000890bf64341555a494e01000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "review": "The store demo launches several small programs. We need to test how to enter and leave each one.",
+  "question": "Which choices return you to the original menu?"
 }

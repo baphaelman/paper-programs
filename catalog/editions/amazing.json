@@ -14,12 +14,13 @@
   "edition": "fa00bf9ecbbb17b20f678b36238daeda18b5e00e2eb7cec1e244768ff6a3099b",
   "permission": "catalog",
   "status": "trial",
+  "player": "text",
   "diskMatch": false,
   "author": "Jack Hauber",
   "credit": "BASIC Computer Games · edited by David H. Ahl",
   "creditNote": "Apple Sampler Library, printed p. 48. The printed page distinguishes the program author from the book editor.",
   "description": "Generate a different maze from two dimensions.",
-  "hint": "Type two small dimensions such as 7,5 and press Return. Use Run again to make another maze.",
+  "hint": "Enter two small dimensions such as 7,5 and press Return. Use Restart to make another maze.",
   "trial": "The program drew a maze and returned to the Apple prompt.",
   "pageRefs": [
     {

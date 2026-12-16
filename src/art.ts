@@ -1,4 +1,5 @@
 // Original illustrations. All illustrations are separate from the source page viewer.
+import {galleryArt} from './gallery-art';
 const base=(bg:string,body:string)=>'<svg viewBox="0 0 340 189" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="340" height="189" fill="'+bg+'"/>'+body+'</svg>';
 const stripe=(x:number,y:number,c:string,dy:number)=>Array.from({length:5},(_,k)=>'<path d="M'+x+' '+(y+k*dy)+'h360" stroke="'+c+'" stroke-width="1.5" />').join('');
 const spark=(x:number,y:number,s:number,c:string)=>'<path fill="'+c+'" transform="translate('+x+' '+y+') scale('+s+')" d="M0-20L4-4L19 0L4 4L0 20L-4 4L-19 0L-4-4Z"/>';
@@ -11,6 +12,8 @@ const computer=(x:number,y:number,fg:string,sign:string,tilt:number)=>`<g transf
 <path d="${sign}" stroke="#fff9d6" fill="none" stroke-width="3.8"/></g>`;
 const bars=(x:number,y:number,w:number,h:number)=>Array.from({length:17},(_,i)=>`<rect x="${x+(i%9)*w/9}" y="${y+Math.floor(i/9)*h/2}" width="${w/12}" height="${h/2-1}" fill="${['#162042','#ee512e','#ffbd3b','#166957'][i%4]}"/>`).join('');
 export function artwork(id:string,kind=''){
+ const art=galleryArt(id);
+ if(art)return base(...art);
  if(id==='red2blue')return base('#a9d6eb',`<circle cx="170" cy="102" r="77" fill="#bce4ee"/> ${stripe(0,76,'#689fd0',9)}
  ${computer(34,26,'#e74d26','M24 33h25v18H30m8-8l-9 8 9 8',-6)}
  ${computer(205,27,'#184dce','M22 32h31v15H29m6-6l-7 6 7 6m19-8v11',6)}

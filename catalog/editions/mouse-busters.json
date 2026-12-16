@@ -31,5 +31,6 @@
   },
   "dateNote": "The program credits Apple Fun and Games by Clifford M. Wilcox.",
   "stripHeader": "000000040df44d4f5553452e01000000",
-  "review": "Check the files and disk commands that this program needs."
+  "review": "The program checks the keyboard repeatedly while objects move. We need to verify the speed and controls of both games.",
+  "question": "Can you change direction with one key, or do you hold it down?"
 }

@@ -30,5 +30,6 @@
   },
   "dateNote": "The inCider insert credits the UpTime programs to Viking Technologies, 1985.",
   "stripHeader": "0000002d0a7e434f4d45542e81000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "review": "The orbit drawing and sighting log need to work together, including the commands that use a disk.",
+  "question": "What information does the sighting log ask you to enter?"
 }

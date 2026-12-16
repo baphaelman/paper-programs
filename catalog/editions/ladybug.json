@@ -31,5 +31,6 @@
   },
   "dateNote": "The printed page credits Steve Koepke, abbreviated S. R. Koepke in the program.",
   "stripHeader": "000000a606e34c414459425501000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "review": "We need to test how the drawing follows the joystick and which keys can replace it.",
+  "question": "How do you change direction and stop drawing with the keyboard?"
 }

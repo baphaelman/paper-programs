@@ -1,18 +1,30 @@
 import {$,show,set,data,local,entries,escape as e,repo,download,bytes} from '../settings';
 import {concert,pcDemo,runTitle,readBasic,savedTitle} from './play';
 import {artwork} from '../art';
-import {available} from '../sampler/index';
+import {supports,readable} from './capabilities';
+import {availableMagazine} from '../magazine/index';
+import {isLesson} from '../lessons/index';
 import {icon} from '../icons';
-import {mountSource,external} from '../print/view';
+import {inPlayer,playable,origin,heart,star,visitMark,galleryControls,openExhibit,setupGallery,galleryStatus,visitorResults,visitMode,emptyLabel} from './gallery';
+import {mountSource} from '../print/view';
 import {printInfo,localPages,stored} from '../print/sources';
 
 const query=$('search') as HTMLInputElement,computer=$('system') as HTMLSelectElement,genre=$('genre') as HTMLSelectElement;
-const supports=(r:any)=>r.status==='trial'&&r.id!=='albers';
-const inPlayer=(r:any)=>local&&['tested','trial'].includes(r.status);
-const playable=(r:any)=>inPlayer(r)||available(r.id)||r.id==='red2blue';
 const count=9;
 let filter='all',start=0;
-const matches=(r:any,key:string)=>key==='all'||(key==='play'&&playable(r))||(key==='files'&&data.files[r.id])||(key==='verify'&&r.status==='wait')||(key==='text'&&supports(r))||(key==='sound'&&r.id==='sound-of-pascal');
+function matches(r:any,key:string){
+ switch(key){
+  case 'all':return true;
+  case 'play':return playable(r);
+  case 'files':return !!data.files[r.id];
+  case 'verify':return r.status==='wait';
+  case 'text':return r.player==='text';
+  case 'printer':return r.player==='printer';
+  case 'graphics':return r.player==='graphics';
+  case 'sound':return r.id==='sound-of-pascal'||r.player==='music';
+  default:return false
+ }
+}
 const categories=[...new Set(entries.map(r=>r.category))].sort();
 const jump=(r:any)=>'#item/'+r.id;
 const link=(url:string,name:string)=>'<a href="'+e(url)+'" target="_blank" rel="noreferrer">'+e(name)+' '+icon('external')+'</a>';
@@ -21,23 +33,21 @@ const year=(r:any)=>first(r).printed.match(/[12]\d{3}/)?.[0]||'';
 const selected=()=>entries.filter(r=>{
  const haystack=[r.title,r.platform,r.author,r.id,r.credit,r.description,r.dated?.year,
    ...(r.printings||[]).map((p:any)=>p.printed+' '+p.publication+' '+p.page),
-   ...(r.sources||[]),r.source].join(' ').toLowerCase();
+   ...(r.sources||[]),r.source,r.player,r.question].join(' ').toLowerCase();
  return matches(r,filter)&&(!computer.value||r.platform===computer.value)&&(!genre.value||r.category===genre.value)&&query.value.trim().toLowerCase().split(/\s+/).every(w=>haystack.includes(w))
 });
 export const find=(id:string)=>entries.find(r=>r.id===id);
 function badge(r:any){
  if(inPlayer(r))return ['open','Run program'];
- if(available(r.id))return ['open','Read &amp; run'];
+ if(r.id==='poster-printer')return ['open','Make poster'];
+ if(r.player==='music')return ['open',r.id==='music-composer'?'Play music':'Listen'];
+ if(readable(r))return ['open','Read &amp; run'];
  if(r.id==='red2blue')return ['open','Try utility'];
  if(r.status==='music')return ['open','Listen'];
  if(r.status==='archive')return ['open','View file'];
  if(r.status==='wait')return ['pending','In review'];
  if(supports(r))return ['','Use a file'];
  return ['','View page']
-}
-function origin(r:any){
- const src=printInfo(r);
- return src&&external(r)?'Scan from '+src.host+' · '+src.mb+' MB':'Scan stored locally'
 }
 function pageLabel(p:any){
  return !p.page?'':/^\d/.test(p.page)?'p. '+p.page:p.page.replace('Archive leaf ','scan ').replace('Archive leaves ','scans ').replace('Clipping ','scan ')
@@ -56,44 +66,73 @@ export function library(){
    <div class="mono">${year(r)} &nbsp; / &nbsp; ${e(r.platform)} &nbsp; / &nbsp; ${verb}</div>
    <h3>${title}${icon('right')}</h3><p>${text}</p><span class="featureHost">${icon('strip')}${origin(r)}</span></a>`
  }).join('');
- if(local)$('highlights').insertAdjacentHTML('beforebegin','<div class="callout localBar"><b>Personal collection</b> · 23 Apple II programs and both magazine performances. <a href="#collection/play">Run a program '+icon('right')+'</a></div>');
- set('collectionIntro',local?'See the page beside each of the 23 Apple II programs. The original scans and performances stay on this device.':'Open an entry to see its barcode on the printed page. The source named under each title supplies the scan. Choose “Run here” to find programs you can try.');
+ if(local)$('highlights').insertAdjacentHTML('beforebegin','<div class="callout localBar"><b>Personal collection</b> · '+entries.filter(r=>r.platform==='Apple II'&&playable(r)).length+' Apple II programs and both magazine performances stored offline. <a href="#collection/play">Run a program '+icon('right')+'</a></div>');
+ setupGallery(reset=>{
+  if(reset){filter='all';query.value=genre.value=computer.value=''}
+  start=0;list()
+ });
+ set('collectionIntro',local?'Locally stored programs open offline. Other titles load the scan from the archive named on the card.':'Open a program to see its printed barcode. The archive named on each card supplies the scan.');
  for(const name of categories)genre.add(new Option(name,name));
- const options=[['all','All'],['play','Run here'],['sound','Listen'],['files','Files'],...(local?[]:[['text','Text programs']]),['verify','In review']];
+ const options=[['all','All'],['play','Run here'],['graphics','Graphics'],['printer','Print'],['text','Text'],['sound','Listen'],['files','Files'],['verify','In review']];
  for(const [id,label] of options){
   const b=document.createElement('button');b.dataset.filter=id;b.innerHTML=e(label)+' <span>'+entries.filter(x=>matches(x,id)).length+'</span>';
   b.onclick=()=>{filter=id;start=0;list()};$('filters').append(b)
  }
+ const extra=$('extraFilters');
+ const optionsOpen=(open:boolean)=>extra.setAttribute('aria-expanded',String(open));
+ extra.onclick=()=>optionsOpen(extra.getAttribute('aria-expanded')!=='true');
+ document.addEventListener('click',ev=>{
+  if(!(ev.target as Element).closest('.search'))optionsOpen(false)
+ });
+ document.addEventListener('keydown',ev=>{
+  if(ev.key==='Escape'&&extra.getAttribute('aria-expanded')==='true'){optionsOpen(false);extra.focus()}
+ });
+ $('filterMenu').addEventListener('focusout',ev=>{
+  if(!(ev.relatedTarget instanceof Element&&ev.relatedTarget.closest('.search')))optionsOpen(false)
+ });
  query.oninput=computer.onchange=genre.onchange=()=>{start=0;list()};
- $('clear').onclick=()=>{computer.value='';genre.value='';query.value='';filter='all';start=0;list();query.focus({preventScroll:true})};
- const priorities=(local?['mugwump','the-monster-in-the-marsh','algebra','paint-brush']:[]).concat(['mugwump','red2blue','sound-of-pascal','switch','masterguess','algebra','hour-glass','paint-brush','bubble-sort']);
+ $('clear').onclick=()=>{computer.value='';genre.value='';query.value='';filter='all';visitMode('all');start=0;list();query.focus({preventScroll:true})};
+ const priorities=['mugwump','music-composer','poster-printer','pyramid','algebra','kaleidoscope','sound-of-pascal','red2blue','grand-prix','love','home-on-range','bubble-sort','hour-glass','paint-brush','switch','masterguess'];
  const rank=(r:any)=>priorities.includes(r.id)?priorities.indexOf(r.id):r.status==='wait'?200:100;
  entries.sort((a,b)=>rank(a)-rank(b)||a.title.localeCompare(b.title,'en'));
  list()
 }
 export function list(subset?:string){
- if(subset&&['all','play','sound','files','text','verify'].includes(subset)){
-  filter=subset;start=0;query.value=genre.value=computer.value=''
+ if(subset&&['seen','unseen','favorites','new','notes','picks'].includes(subset)){
+  filter='all';visitMode(subset);start=0;query.value=genre.value=computer.value=''
+ }else if(subset&&['all','play','sound','files','text','graphics','printer','verify'].includes(subset)){
+  filter=subset;visitMode('all');start=0;query.value=genre.value=computer.value=''
  }
- const results=selected(),n=results.length;
+ const results=visitorResults(selected()),n=results.length;
+ if(start>=n)start=Math.max(0,Math.floor((n-1)/count)*count);
+ galleryStatus();
+ const numFilters=Number(!!computer.value)+Number(!!genre.value);
+ set('extraFilters','Filters'+(numFilters?' · '+numFilters:''));
  $('filters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
- set('total',n?('Showing '+(start+1)+'–'+Math.min(start+count,n)+' of '+n):'No matches. Try another title or clear the filters.');
+ set('total',n?('Showing '+(start+1)+'–'+Math.min(start+count,n)+' of '+n):'No programs in this view');
+ show('shelfEmpty',!n);set('shelfEmpty',n?'':emptyLabel());
  $('shelf').innerHTML=results.slice(start,start+count).map(r=>{
   const [cls,s]=badge(r),p=first(r);
-  return `<a class="entryRow" href="${jump(r)}" data-open="${r.id}">
-   <div class="editionThumb">${artwork(r.id,r.category)}<span class="printYear"><span>Printed</span> <b>${e(year(r))||'—'}</b></span></div>
+  return `<article class="galleryItem"><a class="entryRow" href="${jump(r)}" data-open="${r.id}">
+   <div class="editionThumb">${artwork(r.id,r.category)}<span class="printYear"><span>Printed</span> <b>${e(year(r))||'—'}</b></span>${visitMark(r.id)}</div>
    <div class="rowTitle"><h3>${e(r.title)}</h3><p>${e(r.description)}</p><small>${e(origin(r))}</small></div>
    <div class="origin"><b>${e(r.platform)}</b>${e(p.publication)}</div>
-   <span class="pill ${cls}">${s}${icon('right')}</span></a>`
+   <span class="pill ${cls}">${s}${icon('right')}</span></a>${star(r)}${heart(r)}</article>`
  }).join('');
- $('pages').innerHTML='<button class="secondary" id="previous">'+icon('prev')+' Previous</button><span>Page '+(n?1+Math.floor(start/count):0)+' of '+Math.ceil(n/count)+'</span><button class="secondary" id="next">Next '+icon('next')+'</button>';
+ $('pages').innerHTML='<button class="secondary" id="previous" aria-label="Previous page">'+icon('prev')+' Previous</button><span>Page '+(n?1+Math.floor(start/count):0)+' of '+Math.ceil(n/count)+'</span><button class="secondary" id="next" aria-label="Next page">Next '+icon('next')+'</button>';
  function change(delta:number){
   start+=delta*count;list();
   const next=$(delta<0?'previous':'next') as HTMLButtonElement;
   (next.disabled?$(delta<0?'next':'previous'):next).focus({preventScroll:true});
  }
+ const bottom=$('returnPages');bottom.hidden=n<=count;
+ bottom.innerHTML=bottom.hidden?'':$('pages').innerHTML.replace('id="previous"','id="lowerPrev"').replace('id="next"','id="lowerNext"');
  for(const [id,delta,off] of [['previous',-1,start===0],['next',1,start+count>=n]] as const){
-  const b=$(id) as HTMLButtonElement;b.disabled=off;b.onclick=()=>change(delta)
+  const b=$(id) as HTMLButtonElement;b.disabled=off;b.onclick=()=>change(delta);
+  const lower=$(delta<0?'lowerPrev':'lowerNext') as HTMLButtonElement;
+  if(lower){
+   lower.disabled=off;lower.onclick=()=>{change(delta);$('pages').scrollIntoView({block:'start'})}
+  }
  }
 }
 const shortDated=(d:any)=>d.label.includes('copyright')?'© '+d.year:d.label==='Author release'?'Released '+d.year:d.label==='Program date'||d.label==='Author credit'?'Program · '+d.year:d.label+' · '+d.year;
@@ -101,7 +140,7 @@ function head(r:any){
  const p=first(r),by=r.author?[r.author]:[];
  if(r.dated)by.push(shortDated(r.dated));
  by.push((r.id==='pennants'?'Made in 2026':p.publication+(p.printed?' · '+p.printed:'')+(p.page?' · '+pageLabel(p):'')));
- return `<div class="trail"><a class="link" href="#collection">${icon('left')} Collection</a><span class="mono">${e(r.platform)} / ${e(r.category)}</span></div>
+ return `<div class="trail"><a class="link" href="#collection">${icon('left')} Collection</a><span class="mono">${e(r.platform)} / ${e(r.category)}</span>${r.id==='pennants'?'':galleryControls(r)}</div>
  <header class="exhibitHead"><div><h1>${e(r.title)}</h1><div class="factsLine">${by.map(k=>'<span>'+e(k)+'</span>').join('')}</div></div>
  <p>${e(r.description)}</p></header>`
 }
@@ -125,7 +164,6 @@ function credits(r:any){
  </section>
  <section><h2>${r.trial||r.diskMatch?'What we checked':'What’s missing'}</h2>
  <p>${e(r.trial||r.review||'We’re looking for another printing or an independent disk copy to help check this recovery.')}</p>
- ${r.diskMatch?'<p>A disk copy confirms the BASIC file. The controls still need to be tested here.</p>':''}
  ${file?'<p>'+e(file.filename)+' · '+bytes(file.data).length.toLocaleString('en-US')+' bytes</p><p class="note">“'+e(r.notice)+'” '+link(r.evidence,'Notice source')+'</p><div class="actions"><button id="download" class="secondary">Save archival copy '+icon('down')+'</button></div><p class="note">Saved as a .bin file for study. Nothing is installed.</p>':''}
  ${hashes.length?'<details><summary>File fingerprints</summary><p>A SHA-256 fingerprint identifies the contents of a file, even if its name changes.</p>'+hashes.map((s:string)=>'<p class="codehash">'+e(s)+'</p>').join('')+'<p>'+recordLink+'</p></details>':''}
  ${!localPages(r)&&r.pageRefs?.length?'<details><summary>Compare an image from your copy</summary><label class="load">Choose a whole page with its margins. It stays in your browser.'+(r.pageRefs.length>1?'<select aria-label="Printing" id="refIdx">'+r.pageRefs.map((q:any,i:number)=>'<option value="'+i+'">'+e(q.publication)+'</option>').join('')+'</select>':'')+'<input type="file" id="uploadPage" accept="image/jpeg,image/png,image/webp"></label><p class="uploadNote" id="scanMessage" role="status"></p></details>':''}
@@ -150,29 +188,34 @@ function archive(r:any){
 }
 function startPanel(r:any,direct:boolean){
  const page=printInfo(r);
+ const loading=page.key==='magazine-28'?'Reading three programs from two strips…':page.boxes.length>1?'Reading all '+page.boxes.length+' strips…':'Reading the barcode from the page…';
  return `<div class="booting"><div class="monitorText" role="status"><div class="bootMessage">
  <div class="over">${icon('scan')} Apple II · ${e(r.title)}</div>
- <p id="archiveStatus">${direct?'Reading the barcode from page '+page.part+'…':'Choose “Read &amp; run” on the printed page to start.'}</p>
+ <p id="archiveStatus">${direct||page.embedded?loading:'Choose “Read &amp; run” on the printed page to start.'}</p>
  <span>Source · ${e(page.host)}</span>
  </div></div>
  <p class="loadHint"><strong>First move</strong> ${e(r.hint)}</p>${ownFile(r)}</div>`
 }
 function review(r:any){
- return `<section class="review"><div class="over">${r.status==='wait'?'Preservation in progress':'Cataloged edition'}</div><h2>${r.status==='wait'?'Help verify this copy':'Read the original page'}</h2>
- <p>${e(r.review||(r.status==='wait'?'This program still needs an independent check. A second printing or disk could confirm it.':'We tested the file in an Apple II emulator. The public text player cannot reproduce all of its features.'))}</p>
- <p>Found another copy or a credit we missed?</p><a class="link" href="#help/${r.id}">Share a finding ${icon('right')}</a></section>`
+ return `<section class="review"><div class="over">In review · Page only</div><h2>Help verify this copy</h2>
+ <p>${e(r.question||'Can you point us to another printing or an original disk?')}</p>
+ <p class="note">The program isn’t ready to run here. A detail from the printed page, a manual or a working copy can help.</p>
+ <a class="link" href="#help/${r.id}">Share a finding ${icon('right')}</a></section>`
 }
 function ownFile(r:any){
- return `<details class="ownFile" ${available(r.id)?'':'open'}><summary>${available(r.id)?'Use your own file instead':'Run your copy'}</summary>
- <p>${available(r.id)?'Choose the original Apple Sampler PDF, or a matching program file.':'The browser needs a matching file from '+link(repo+'/tree/main/reader','the offline reader')+'. Use the page in the source link below.'}</p>
- <label class="load">Open a file on this device<input type="file" id="loadFile" accept="${available(r.id)?'application/pdf,.jpg,.jpeg,':''}.bin"></label>
+ const magazine=availableMagazine(r.id),lesson=isLesson(r.id);
+ const source=magazine?'Magazine Strips':'Apple Sampler Library';
+ const choose='Choose the original '+source+' PDF'+(lesson?' or the full page JPEG. Both parts of the lesson must match.':', or a matching program file.');
+ return `<details class="ownFile" ${readable(r)?'':'open'}><summary>${readable(r)?'Use your own file instead':'Run your copy'}</summary>
+ <p>${readable(r)?choose:'Internet Archive lets us display this scan, but the browser can’t read its pixels. Open the matching .bin file made with '+link(repo+'/tree/main/reader','the offline reader')+'.'}</p>
+ <label class="load">Open a file on this device<input type="file" id="loadFile" accept="${magazine?'application/pdf,.bin':lesson?'application/pdf,.jpg,.jpeg':readable(r)?'application/pdf,.jpg,.jpeg,.bin':'.bin'}"></label>
  <p id="fileMessage" role="status"></p></details>`
 }
 export const pennants={id:'pennants',platform:'Apple II',category:'Example',title:'Paper Pennants',author:'Paper Programs',description:'Type a word and watch a short BASIC program turn it into a string of flags.',source:'2026',printings:[{publication:'Original example',printed:'2026'}]};
 let generation=0;
 export function record(r:any,direct=false){
  const token=++generation,live=()=>token===generation&&!$('record').hidden;
- $('programHeader').innerHTML=head(r);$('facts').innerHTML=credits(r);
+ $('programHeader').innerHTML=head(r);$('facts').innerHTML=credits(r);openExhibit(r);
  show('play',false);show('work',true);
  const canPlay=supports(r)&&!inPlayer(r);
  const start=(focus=false)=>{
@@ -186,26 +229,27 @@ export function record(r:any,direct=false){
  else if(r.id==='red2blue'){panel.innerHTML=pc();pcDemo()}
  else if(r.status==='music'){panel.innerHTML=sound();concert()}
  else if(r.status==='archive')panel.innerHTML=archive(r);
- else if(available(r.id))panel.innerHTML=startPanel(r,direct);
+ else if(readable(r))panel.innerHTML=startPanel(r,direct);
  else panel.innerHTML=canPlay?ownFile(r):review(r);
  function progress(text:string){if(live()&&$('archiveStatus'))set('archiveStatus',text)}
  async function startFile(file?:Blob){
-  if(!live()||!file||ready||!available(r.id)||savedTitle(r.id))return;
+  if(!live()||!file||ready||!readable(r)||savedTitle(r.id))return;
   progress('Checking the program…');
   try{await readBasic(r,file);if(live())start(true)}
   catch{progress('Could not verify the program. The printed page is still available.')}
  }
  const view=mountSource($('printView'),r,{
    direct,loaded:startFile,failed:progress,
-   started:host=>progress('Reading the page from '+host+'…')
+   started:host=>{if(!direct&&!printInfo(r)?.embedded)progress('Reading the page from '+host+'…')}
  });
- if(!direct&&stored(r)?.file)void startFile(stored(r).file);
+ if(!direct&&!printInfo(r)?.embedded&&stored(r)?.file)void startFile(stored(r).file);
  function bindFile(){
   const file=$('loadFile') as HTMLInputElement;if(!file)return;
   file.onchange=async()=>{
    const f=file.files?.[0];if(!f)return;
    try{
-    const image=await readBasic(r,f);
+    const blob=availableMagazine(r.id)&&f.size>50000?(await view.add(f,0,true)).file:f;
+    const image=await readBasic(r,blob);
     if(!live())return;
     if(image)await view.add(image,0,true);
     if(live())start(true)

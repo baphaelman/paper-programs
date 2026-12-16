@@ -31,5 +31,6 @@
   },
   "dateNote": "The program carries a 1985 copyright. The page cites an earlier Screen Spinner article from November 1984.",
   "stripHeader": "0000005d0b635350494e4e4501000000",
-  "review": "Check the files and disk commands that this program needs."
+  "review": "The marquee moves text along the edge of the Apple II screen. We need to check the corners and timing.",
+  "question": "Which direction does the message travel, and how do you stop it?"
 }

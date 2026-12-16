@@ -13,7 +13,7 @@
   ],
   "edition": "d14b884625431ec6cd2ea282f566ee3168f1378c16890a330f37f3d8a855c683",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Watch straight lines connecting points around a circle build a string-art pattern.",
   "printings": [
@@ -31,5 +31,7 @@
   },
   "dateNote": "Applesoft BASIC Subroutines & Secrets is the source credited in the sampler.",
   "stripHeader": "0000004e02ae434952434c4501000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "hint": "Let the lines build up. A key clears the finished picture.",
+  "player": "graphics",
+  "trial": "At the final prompt, the drawing matched all 7,680 bytes of the Apple II picture."
 }

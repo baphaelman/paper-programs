@@ -13,7 +13,7 @@
   ],
   "edition": "1c30958a74d6e8a1c1dee450326779ff7a9ea4863b7843fed64c4d9f2b5060ce",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Print a tribute to Robert Indiana’s LOVE design using a message of your own.",
   "printings": [
@@ -31,5 +31,7 @@
   },
   "dateNote": "The Best of Creative Computing, volume 1 is the source credited in the sampler.",
   "stripHeader": "000000b405384c4f56452e5301000000",
-  "review": "Check the files and disk commands that this program needs."
+  "hint": "Type a short message and press Return, then press any key. The printer here is a paper preview.",
+  "player": "printer",
+  "trial": "A six-letter message filled all 36 rows of the design on the simulated printer."
 }

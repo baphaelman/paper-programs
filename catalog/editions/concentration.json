@@ -38,5 +38,6 @@
   },
   "dateNote": "The sampler cites the December 1984 issue of Nibble.",
   "stripHeader": "000000a30d11434f4e43454e81000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "review": "We recovered the lesson and a second file of shapes. The player still needs to draw those shapes and handle the matching rules.",
+  "question": "How does the game score a matched pair if the player misses the math question?"
 }

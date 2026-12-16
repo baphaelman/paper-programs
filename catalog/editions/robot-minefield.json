@@ -14,13 +14,14 @@
   "edition": "7e50eb16b943c401da2ebd2e95ceea1f1a62d44ad1acfe1acc30fdb5e13bcca5",
   "permission": "catalog",
   "status": "trial",
+  "player": "text",
   "diskMatch": false,
   "author": null,
   "credit": "Tim Hartnell’s Giant Book of Computer Games · Ballantine Books",
   "creditNote": "The program names a book and publisher, without identifying an individual game author.",
   "description": "Move through a minefield while evading robots.",
-  "hint": "Use N, S, E or W. Each letter makes one move. No Return needed.",
-  "trial": "A single move in the test led to capture.",
+  "hint": "Move with N, S, E or W. The robots move first. If they catch you, press a key to continue.",
+  "trial": "We checked movement, capture and another round. Sometimes the robots caught us before the first move.",
   "pageRefs": [
     {
       "publication": "inCider · May 1986",

@@ -1,12 +1,16 @@
-import {$,data,local,set,escape as esc,show,bytes,sha} from '../settings';
-import {runBasic,detokenize} from '../interpreter/index.js';
+import {$,data,local,set,show,sha} from '../settings';
+import {isLesson,recoverLesson} from '../lessons/index';
+import {startPoster} from '../printer/poster';
+import {startMusic} from '../speaker/player';
+import {startTerminal} from './terminal';
+import {detokenize} from '../interpreter/index.js';
 import {pennantExample} from '../interpreter/example.js';
-import {available,recover} from '../sampler/index'
-import {icon} from '../icons';
+import {available,recover} from '../sampler/index';
 import {inspectConversion} from '../red2blue/index.js';
 let basic:any,mp3:HTMLAudioElement|undefined,drawFrame=0;
 let frame:HTMLIFrameElement|undefined,playing='',frameReady=false;
 const opened=new Map<string,Uint8Array>();
+const lessons=new Map<string,Map<string,Uint8Array>>();
 const target=$('play');
 function framePost(){
  if(!frameReady)return;
@@ -39,6 +43,13 @@ function privateScreen(r:any){
 }
 export function savedTitle(id:string){return opened.has(id)}
 export async function readBasic(r:any,file:Blob){
+ if(isLesson(r.id)){
+  const {image,programs}=await recoverLesson(file,r.id,r.programHashes);
+  const main=Array.from(programs.entries()).find(([key])=>!key.endsWith('.INTRO'));
+  if(!main)throw Error('Missing lesson.');
+  lessons.set(r.id,programs);opened.set(r.id,main[1]);
+  return image
+ }
  const fromScan=available(r.id)&&file.size>50000;
  if(!fromScan&&file.size>50000)throw Error('Choose the exact edition.');
  const {bytes:raw,image}=fromScan?await recover(file,r.id):{bytes:new Uint8Array(await file.arrayBuffer()),image:null};
@@ -48,34 +59,14 @@ export async function readBasic(r:any,file:Blob){
 }
 export function runTitle(r:any,pennants=false,focus=false){
  const player=$('panel');
- const title=r.title;
  show('play',true);show('work',false);player.replaceChildren();
- if(!pennants&&local){privateScreen(r);return}
+ if(!pennants&&local?.views?.[r.id]){privateScreen(r);return}
  const input=pennants?pennantExample():opened.get(r.id);
  if(!input)return;
- player.innerHTML=`<div class="monitorText" role="group" aria-label="Program screen" tabindex="0"><pre id="console" aria-live="polite"></pre></div>
- <form id="keyboard"><input id="line" type="text" aria-label="Type an answer" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="Type your answer">
- <button class="cta" id="submitLine" type="submit">Return</button><button id="runAgain" type="button" class="secondary" title="Restart program">${icon('reset')} Restart</button></form>
- <p id="keyMode" class="controlsHelp" role="status"></p>
- <button class="quiet" id="listing">Save readable listing ${icon('down')}</button>`;
- const entry=$('line') as HTMLInputElement;let state='running';
- basic=runBasic(input,{onScreen:(screen:string,mode:string)=>{
-  set('console',screen);state=mode;
-  const line=r.hint||'Enter a word with up to 12 letters and press Return.';
-  const key=pennants?'Press any key to print another word.':'Press one key. Follow the prompt on the screen.';
-  set('keyMode',({key,line,running:'Working…',done:'Program finished. Choose Restart for another run.'} as any)[mode]);
-  entry.placeholder=mode==='key'?'Press a key':'Type your answer';
-  set('submitLine',mode==='key'?'Space':'Return');
-  ($('submitLine') as HTMLButtonElement).disabled=!['key','line'].includes(state);
-  entry.readOnly=mode==='done';
- },onError:(message:string)=>set('keyMode',message)});
- entry.oninput=()=>{if(state==='key'&&entry.value){const s=entry.value;entry.value='';basic.send(s[0])}};
- $('keyboard').onsubmit=evt=>{evt.preventDefault();if(['line','key'].includes(state)){basic.send(state==='key'?' ':entry.value+'\r');entry.value='';entry.focus({preventScroll:true})}};
- $('runAgain').onclick=()=>{dispose();runTitle(r,pennants,true)};
- $('listing').onclick=()=>{
-  const a=document.createElement('a');a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(detokenize(input));a.download=title+'.txt';a.click()
- };
- if(focus&&matchMedia('(pointer:fine)').matches)entry.focus({preventScroll:true});
+ basic?.dispose();
+ if(r.id==='poster-printer')basic=startPoster(r,input,focus);
+ else if(r.player==='music')basic=startMusic(r,input,focus);
+ else basic=startTerminal(r,input,lessons.get(r.id),focus);
 }
 export function pcDemo(){
  const form=$('convertForm') as HTMLFormElement;

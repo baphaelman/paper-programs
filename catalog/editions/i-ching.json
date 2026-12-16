@@ -13,7 +13,7 @@
   ],
   "edition": "91ac91507181bca475db99718fdfae747b9bb967658bcfc6b12ed407ceb9a213",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Each keypress simulates six coin tosses and displays the results as colored bars.",
   "printings": [
@@ -30,5 +30,7 @@
   },
   "dateNote": "Home Applications and Games for the Apple II Computers by Timothy P. Banse is the source credited in the sampler.",
   "stripHeader": "000000af0445492e4348494e01000000",
-  "review": "Check how the program uses the computer’s memory and hardware."
+  "hint": "Press a key for a new pattern. Ctrl+C ends the program.",
+  "player": "graphics",
+  "trial": "A key produced a new pattern. We also checked the exit control."
 }

@@ -14,6 +14,7 @@
   "edition": "671d08e0886393ca35aa9cbd81c078f6fd25094e57040ec21dc9d4ed29d1eb6b",
   "permission": "catalog",
   "status": "trial",
+  "player": "text",
   "diskMatch": false,
   "author": "Joey Latimer",
   "credit": "Family Computing · January 1985",

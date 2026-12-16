@@ -50,5 +50,7 @@
     "label": "Source book"
   },
   "dateNote": "The BASIC Apple IIc, by Gary Cornell and William Abikoff is the source credited in the sampler.",
-  "stripHeader": "0000008a06835041494e544201000000"
+  "stripHeader": "0000008a06835041494e544201000000",
+  "hint": "Enter S and press Return to start. Move with U, D, L or R. Use P to paint, then enter a color number.",
+  "player": "graphics"
 }

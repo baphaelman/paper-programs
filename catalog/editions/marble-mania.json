@@ -31,5 +31,6 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "0000006a0ae54d4152424c4581000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "review": "We need to check how the graphics follow a move and how the program decides whether a jump is legal.",
+  "question": "How do you select a marble and its destination?"
 }

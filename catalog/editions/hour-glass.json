@@ -57,7 +57,7 @@
     }
   ],
   "barcodeCount": 1,
-  "trial": "The timer completed all eight tests. A minute took about 68 seconds at the original speed.",
+  "trial": "All four sands moved 97 grains in a one-minute run. A two-minute test moved 194. The browser speed control also changes how long a minute lasts.",
   "printings": [
     {
       "publication": "Nibble",
@@ -77,5 +77,7 @@
     "label": "Program copyright"
   },
   "dateNote": "The instruction file credits Nibble, volume 3, number 5. Both 1986 printings contain the same program.",
-  "stripHeader": "0000006407f1484f55522e4781000000"
+  "stripHeader": "0000006407f1484f55522e4781000000",
+  "hint": "Type a number of minutes and press Return. Choose a desert with M, N, G or S. Timing is approximate.",
+  "player": "graphics"
 }

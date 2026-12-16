@@ -335,3 +335,58 @@ dialog.paperDialog #zoomView{max-height:none;background:none;min-height:400px;ov
  .bootMessage #archiveStatus{margin:12px auto}
  .bootMessage .over{font-size:11px}
 }
+
+/* Match the monitor footprint before loading and across text, mixed, full
+   graphics and paper views. Screen edges stay clear of focus indicators. */
+#record .monitorText{max-width:none;padding:clamp(11px,1.25vw,18px)}
+#record .booting .monitorText:before,.appleDisplay{aspect-ratio:4/3}
+.appleDisplay{width:100%;position:relative;container-type:inline-size}
+.appleDisplay pre,.appleDisplay canvas{position:absolute;inset:0;width:100%;height:100%;margin:0;min-height:0}
+.appleDisplay #console{font:500 3.08cqw/3.086cqw var(--mono);letter-spacing:.189em;text-align:center;padding-top:.45cqw;white-space:pre;color:#ebf5df}
+.appleDisplay #picture{background:#000;image-rendering:pixelated}
+.appleDisplay #console.lastFour{background:#000;inset:auto 0 0;height:16.666667%;overflow:visible;line-height:2.96cqw;padding-top:.16cqw}
+.appleDisplay #console[hidden]{display:none}
+.appleDisplay #paperOutput{color:#252b35;background:#fffdf4;overflow:auto;overscroll-behavior:contain;padding:2cqw 3cqw;letter-spacing:var(--print-gap,0);font:500 var(--print-size,1.9cqw)/1.1 var(--mono);white-space:pre}
+.appleDisplay #paperOutput span{display:block;width:max-content;margin-inline:auto}
+.appleDisplay #paperOutput.enlarged{font-size:max(14px,3cqw);letter-spacing:0}
+.appleDisplay #paperOutput:focus-visible{outline:2px solid #92b1ff;outline-offset:4px}
+.drawActions,.printerTools,.afterScreen{display:flex;gap:9px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.drawActions label{display:flex;align-items:center;font-size:14px;font-weight:550;gap:8px}
+.drawActions button,.drawActions select,.afterScreen button.secondary{margin:0;height:42px;font-size:15px;padding:7px 13px}
+.drawActions select{width:94px;padding-right:32px;background-position:calc(100% - 9px) center}
+.drawActions #freeze{min-width:93px}
+.drawActions #runAgain,.drawActions #endArt,.afterScreen #listing:not(:first-child){margin-left:auto}
+.drawActions #endArt + #runAgain{margin-left:0}
+.drawActions button .symbol{width:16px}
+#panel .printerTools .tabs{display:flex;margin:0;width:auto}
+#panel .printerTools .tabs button{font-size:14px;padding:6px 13px}
+.printerTools .quiet{color:var(--blue);font-size:14px}
+.printerTools #paperZoom{margin-left:auto;min-width:56px}
+@media(max-width:418px), (min-width:761px) and (max-width:860px){
+ .printerTools{gap:5px}
+ .printerTools .quiet{font-size:13px}
+ .printerTools #savePaper .symbol{display:none}
+ #panel .printerTools .tabs button{padding:5px 8px}
+}
+.printerTools button:disabled,.drawActions button:disabled{opacity:.55;cursor:default}
+.afterScreen #switchPart{min-width:174px}
+#panel .afterScreen{margin-top:0}
+#panel #keyMode{min-height:4.4em}
+#panel #keyboard{margin-top:12px}
+.appleDisplay .reverseInk{background:#ebf5df;color:#0b1722}
+.drawActions #toneSwitch{margin-left:auto;min-width:104px}
+.drawActions #toneSwitch[aria-pressed="true"]{background:var(--blue);color:white;border-color:var(--blue)}
+@media(max-width:1000px){
+ .drawActions label span,.drawActions #runAgain .symbol{display:none}
+ .drawActions button,.drawActions select{font-size:14px;padding:6px 9px}
+ .drawActions select{padding-right:24px;width:79px}
+ .drawActions #freeze{min-width:76px}
+ .drawActions{gap:6px}
+}
+@media(max-width:460px){
+ .drawActions button{padding:6px}
+ .drawActions #endArt+.secondary{padding-inline:6px}
+ .drawActions{gap:5px}
+ .drawActions select{width:74px;background-position:calc(100% - 4px) center}
+ #panel .printerTools .tabs button{padding:5px 8px}
+}

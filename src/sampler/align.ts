@@ -1,9 +1,8 @@
 // Align the rows by following the same geometric fit as the optical reader.
 // Copy original pixels, including noise. No bit values are rendered here.
-import geometry from './geometry.json';
+import {calibration,type Grid} from './index';
 
-export async function dataStrip(id:string,file:Blob){
- const g=geometry[id as keyof typeof geometry];
+export async function dataStrip(id:string,file:Blob,g:Grid|undefined=calibration(id)){
  if(!g)return null;
  const [left,top,right,bottom]=g.box,w=right-left,h=bottom-top;
  const crop=await createImageBitmap(file,left,top,w,h);
@@ -29,5 +28,6 @@ export async function dataStrip(id:string,file:Blob){
    d[i+3]=255
   }
  }
- ctx.putImageData(aligned,0,0);return c.toDataURL('image/webp',.95)
+ ctx.putImageData(aligned,0,0);
+ const uri=c.toDataURL('image/webp',.95);c.width=c.height=1;return uri
 }

@@ -37,5 +37,6 @@
   },
   "dateNote": "The inCider insert credits the UpTime programs to Viking Technologies, 1985.",
   "stripHeader": "0000000a0c3a53544152574181000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "review": "The star chart and quiz depend on graphics and supporting files. Both need a trial on the same edition.",
+  "question": "Which constellation appears first for a date shown in the article?"
 }

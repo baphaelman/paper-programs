@@ -5,7 +5,10 @@ import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
 
 const source = new URL('./index.ts', import.meta.url);
-const tables = JSON.parse(readFileSync(new URL('./geometry.json', source), 'utf8'));
+const table = name=>JSON.parse(readFileSync(new URL(name,source),'utf8'));
+const tables = {...table('./geometry.json'),...table('./expanded.json')};
+const refs=table('../../catalog/locations.json').records;
+const book=table('../../catalog/sampler-pages.json');
 
 // The optical functions are private in the release bundle. Expose them only
 // in this in-memory test bundle for the synthetic black-and-white fixture.
@@ -26,7 +29,9 @@ test('all calibrated points fit their source crops and map to public catalog has
     const record = JSON.parse(readFileSync(new URL('../../catalog/editions/'+id+'.json',source)));
     assert(available(id));
     assert.deepEqual(record.programHashes,[g.file]);
-    assert.equal(record.pageRefs[0].page,g.page);
+    assert(refs[id].some(ref=>ref.key==='sampler-'+g.page));
+    const page=book[g.page];
+    assert.deepEqual([g.jpeg,g.offset,g.size],[page.sha256,page.offset,page.length]);
     assert.equal(g.points.length, Math.ceil((g.rows-1)/g.step)+1);
     assert.equal(g.cells,g.shift.length);
     assert.match(g.jpeg,/^[a-f0-9]{64}$/);

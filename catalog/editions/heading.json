@@ -31,5 +31,6 @@
   },
   "dateNote": "Applesoft BASIC Subroutines & Secrets is the source credited in the sampler.",
   "stripHeader": "000000b3024b48454144494e01000000",
-  "review": "Check the files and disk commands that this program needs."
+  "review": "This utility changes the heading in an Apple DOS disk catalog. We need to reproduce the catalog display.",
+  "question": "How does the printed example show a heading shorter than twelve characters?"
 }

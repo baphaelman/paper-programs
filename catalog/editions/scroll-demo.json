@@ -31,5 +31,6 @@
   },
   "dateNote": "The instruction file credits Apple Scroller in Nibble, volume 3, number 7.",
   "stripHeader": "000000850a345343524f4c4c81000000",
-  "review": "Check the files and disk commands that this program needs."
+  "review": "This demonstration changes the contents of the text screen directly. We need to check the edges of each animation.",
+  "question": "What happens when a letter reaches the last column?"
 }

@@ -14,6 +14,7 @@
   "edition": "39ce68645b5cb9797f6cd17694291eb401d3f5d3cf19ffde362ffb1e8c5989ed",
   "permission": "catalog",
   "status": "trial",
+  "player": "text",
   "diskMatch": false,
   "author": "David H. Ahl",
   "credit": "Computers in Science and Social Studies · 1983",

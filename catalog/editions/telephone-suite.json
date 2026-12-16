@@ -32,5 +32,6 @@
   "author": "Abdulreza Maleki",
   "dateNote": "The six related files accompany The Automatic Dialer on printed page 62.",
   "stripHeader": "0000004d092d46454154555281000000",
-  "review": "Check the files and disk commands that this program needs."
+  "review": "The directory and dialing functions depend on extra software and telephone hardware. We need to establish the file set.",
+  "question": "Which files or accessories does the manual list? Please leave out real phone numbers."
 }

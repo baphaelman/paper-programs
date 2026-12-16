@@ -31,5 +31,6 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "000000d006af424f4e474f2e81000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "review": "A disk copy confirms the BASIC file. We still need to check the maze, controls and movement.",
+  "question": "Which keys move Bongo, and what happens at the edge of the maze?"
 }

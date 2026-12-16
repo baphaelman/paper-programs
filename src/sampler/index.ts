@@ -1,11 +1,16 @@
 // Local optical reader for the original JPEG streams in one 1985 Apple Sampler
 // PDF. The calibration contains positions and fingerprints, never sample values.
 import geometry from './geometry.json';
+import expanded from './expanded.json';
 
-type Grid = typeof geometry.mugwump;
-const grids:Record<string,Grid> = geometry;
+export type Grid = Pick<typeof geometry.mugwump,'box'|'rows'|'cells'|'step'|'tilt'|'points'|'shift'>;
+const grids:Record<string,typeof geometry.mugwump> = {...geometry,...expanded};
 export function available(id:string):boolean {
   return Object.prototype.hasOwnProperty.call(grids,id)
+}
+
+export function calibration(id:string){
+  return available(id)?grids[id]:undefined
 }
 
 async function hash(data:ArrayBuffer) {
@@ -29,7 +34,9 @@ function unpack(raw:Uint8Array) {
   return raw.slice(from,from+count)
 }
 
-function readStrip(plane:Uint8Array,g:Grid,radius:number){
+// Return a bit stream before interpreting the directory. Multi-strip printings
+// check all their headers and file boundaries together in the magazine reader.
+export function readPacket(plane:Uint8Array,g:Grid,radius:number){
   const [left,top,right]=g.box,w=right-left;
   const at=(x:number,y:number)=>{
     const a=Math.floor(x),b=Math.floor(y),i=b*w+a,u=x-a,v=y-b;
@@ -67,17 +74,23 @@ function readStrip(plane:Uint8Array,g:Grid,radius:number){
     }
     for(let k=1;k<pairs-1;k++,bit++)if(signal[k]>0)payload[bit>>3]|=1<<(bit&7)
   }
-  return unpack(payload)
+  return payload
 }
 
-export async function recover(file:Blob,id:string):Promise<{bytes:Uint8Array,image:Blob}> {
-  if(!available(id))throw Error('That entry needs the offline reader.');
-  const g=grids[id];
+function readStrip(plane:Uint8Array,g:Grid,radius:number){
+  return unpack(readPacket(plane,g,radius))
+}
+
+export async function pageImage(file:Blob,g:{size:number,offset:number,jpeg:string}){
+
   const start=file.size===g.size?0:g.offset;
   const image=file.slice(start,start+g.size,'image/jpeg');
   if(image.size!==g.size||await hash(await image.arrayBuffer())!==g.jpeg)
     throw Error('Choose the original Apple Sampler Library PDF from the link on this page. Resaved or cropped copies can have different image data.');
   if(typeof createImageBitmap!=='function')throw Error('This browser cannot decode the page image. Try a current browser or the offline reader.');
+  return image
+}
+export async function samplePlane(image:Blob,g:Grid){
   const [left,top,right,bottom]=g.box,w=right-left,h=bottom-top;
   const plane=new Uint8Array(w*h);
   // Keep only the selected strip on the canvas. At full page size, a spread
@@ -94,6 +107,12 @@ export async function recover(file:Blob,id:string):Promise<{bytes:Uint8Array,ima
   }finally{
     crop.close();canvas.width=canvas.height=1;
   }
+  return plane
+}
+export async function recover(file:Blob,id:string):Promise<{bytes:Uint8Array,image:Blob}> {
+  if(!available(id))throw Error('That entry needs the offline reader.');
+  const g=grids[id];
+  const image=await pageImage(file,g),plane=await samplePlane(image,g);
   for(const aperture of [0,0.8,1]){
     const bytes=readStrip(plane,g,aperture);
     if(bytes&&await hash(bytes.buffer as ArrayBuffer)===g.file)return {bytes,image}

@@ -31,5 +31,6 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "000000eb09ef434153544c4581000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "review": "The program draws planet positions with its own shapes. We need a reference picture for a known date.",
+  "question": "Can you point to a published example with a date and the planets it shows?"
 }

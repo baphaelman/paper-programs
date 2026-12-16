@@ -13,7 +13,7 @@
   ],
   "edition": "7d66dcf91c10a26ad37b5eb2a8532cd2cd5b16d2d566f16ce6ad12fe111a2566",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Repeat a growing sequence of colored flashes, each paired with its own musical note.",
   "printings": [
@@ -30,5 +30,7 @@
   },
   "dateNote": "Home Applications and Games for the Apple II Computers by Timothy P. Banse is the source credited in the sampler.",
   "stripHeader": "000000f30761522e464f522e01000000",
-  "review": "Check how the program uses the computer’s memory and hardware."
+  "hint": "Pick a skill level from 1 to 5. Repeat the colors with B, G, Y or R. Turn on sound to hear the tones.",
+  "player": "graphics",
+  "trial": "Two difficulty settings played different lengths of tone. A wrong key led back to the skill menu."
 }

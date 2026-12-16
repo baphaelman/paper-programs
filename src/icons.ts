@@ -1,5 +1,9 @@
 // Use a geometric center for every symbol, regardless of baseline or font.
 const shapes={
+ heart:'M12 20.5 3.9 12.6C-1.5 7.1 5.8 0 11 5.3L12 6.4 13 5.3C18.2 0 25.5 7.1 20.1 12.6Z',
+ note:'M4 3h16v12l-6 6H4z M14 21v-6h6M8 7h8M8 11h6',
+ pick:'M12 2.2 15 8.4 21.9 9.3 17 14 18.1 21 12 17.7 5.9 21 7 14 2.1 9.3 9 8.4Z',
+ star:'M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9Z',
  right:'M4 12h16m-7-7 7 7-7 7',left:'M20 12H4m7-7-7 7 7 7',
  external:'M5 19 19 5M6 5h13v13',down:'M12 4v16m-7-7 7 7 7-7',
  expand:'M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5',

@@ -14,6 +14,7 @@
   "edition": "105d45523158d2e7dfb19acdb330065ca88216df6765bbb964b049957554f598",
   "permission": "catalog",
   "status": "trial",
+  "player": "text",
   "diskMatch": false,
   "author": "Daniel E. Cohn",
   "credit": "Enter · June 1984",

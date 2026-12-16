@@ -13,7 +13,7 @@
   ],
   "edition": "846f0da730c1d3deef30a48fddb34e8b8d9c1d5ffc7455d711223443b661b893",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "One repeated shape creates the illusion of lines and flat surfaces floating in space.",
   "printings": [
@@ -31,5 +31,7 @@
   },
   "dateNote": "Art and Graphics on the Apple II/IIe is the source credited in the sampler.",
   "stripHeader": "000000a201454249472e5a4501000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "hint": "Watch the repeated shapes. Pause at any time to inspect the pattern.",
+  "player": "graphics",
+  "trial": "We checked that the shape pattern repeats and compared the drawing with an Apple II rendering."
 }

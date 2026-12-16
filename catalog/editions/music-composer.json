@@ -13,7 +13,7 @@
   ],
   "edition": "e11c9df2a08f75baf59d831663780bb25912ac969c30cd9b71625dff43c5bb05",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Play three octaves of music on three rows of the Apple II keyboard.",
   "printings": [
@@ -30,5 +30,7 @@
   },
   "dateNote": "Home Applications and Games for the Apple II Computers by Timothy P. Banse is the source credited in the sampler.",
   "stripHeader": "00000060067c4d555349432e01000000",
-  "review": "Check how the program uses the computer’s memory and hardware."
+  "player": "music",
+  "hint": "Use the on-screen keys or play the three rows of letters on your keyboard.",
+  "trial": "We compared all 24 keys with the same program on an emulated Apple II. All 11,056 speaker changes matched, including the timing within each note."
 }

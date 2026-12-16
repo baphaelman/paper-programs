@@ -14,6 +14,7 @@
   "edition": "51cf35ad45159cf3a17f24d966d6fe1f4eb6bd284a8e2ceca6c36ad939c2a399",
   "permission": "catalog",
   "status": "trial",
+  "player": "text",
   "diskMatch": false,
   "author": "Gary Cornell and William Abikoff",
   "credit": "The BASIC Apple IIc · John Wiley & Sons",

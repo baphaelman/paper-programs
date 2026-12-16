@@ -31,5 +31,6 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "0000001f0c6f414e542e524181000000",
-  "review": "Check the files and disk commands that this program needs."
+  "review": "We need to check how the race reads its supporting files and handles the betting screen.",
+  "question": "What happens after you choose an ant and the race ends?"
 }

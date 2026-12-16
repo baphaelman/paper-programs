@@ -92,7 +92,7 @@
     }
   ],
   "barcodeCount": 4,
-  "trial": "It sorted 100 lists of numbers and 30 grids of colors.",
+  "trial": "The browser ran the three color directions and a number sort. In an Apple II emulator, we also checked 100 lists and 30 grids.",
   "printings": [
     {
       "publication": "A+",
@@ -112,5 +112,7 @@
     "label": "UpTime copyright"
   },
   "dateNote": "The program names UpTime volume 10, number 9. The inCider reprint credits the UpTime programs to Viking Technologies, 1985.",
-  "stripHeader": "000000490913425542424c4581000000"
+  "stripHeader": "000000490913425542424c4581000000",
+  "hint": "Press Return for the menu. Choose 3 for a color sort, or 5 for the second menu.",
+  "player": "graphics"
 }

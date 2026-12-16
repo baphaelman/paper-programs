@@ -13,7 +13,7 @@
   ],
   "edition": "ce13884b83eee4a11134439d28cab2f6e7fc2872a40d7668ba5c408ce8f7439f",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "A single square spun at different sizes creates four colorful snowflake designs.",
   "printings": [
@@ -31,5 +31,7 @@
   },
   "dateNote": "Computer Graphics Primer by Mitchell Waite is the source credited in the sampler.",
   "stripHeader": "0000002303fd534e4f57464c01000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "hint": "Let the shapes build up. Press a key to clear the finished picture.",
+  "player": "graphics",
+  "trial": "The shape drawing reached its key prompt. We compared it with an Apple II rendering."
 }

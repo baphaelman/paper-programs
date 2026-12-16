@@ -13,7 +13,7 @@
   ],
   "edition": "c2404972b78e4c6d2a4ab540414247c186cc5d1e8b9c4ba9dfce61d21bda3d27",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "A flat vertical sheet slices through a curved surface in a three-dimensional drawing.",
   "printings": [
@@ -31,5 +31,7 @@
   },
   "dateNote": "Microcomputer Graphics for the Apple Computer is the source credited in the sampler.",
   "stripHeader": "0000001f081953555246414301000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "hint": "Press any key to begin. The picture builds slowly. Choose a faster speed to finish sooner.",
+  "player": "graphics",
+  "trial": "We let the program finish and compared its picture with an Apple II run."
 }

@@ -51,17 +51,34 @@
    <button class="zoomButton" data-action="inspect" aria-label="Inspect the printed game" title="Inspect the printed game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21M10 7V13M7 10H13"/></svg></button>
  </div>
 </div>
+<section id="returnVisit" hidden></section>
 <div class="sectionHeading"><h2>From the archive</h2><a class="link" href="#collection">Browse all <span id="count"></span> <svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
 <div class="highlights" id="highlights"></div>
 <div class="invitation"><div><h2>Seen a strip in the wild?</h2><p>A magazine title and page number can be enough to help us find it.</p></div><a href="#help" class="cta dark">Contribute <svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
 </section>
 <section class="page inner" id="collection" hidden>
-  <div class="over">Index of print editions</div><h1>The collection</h1>
-  <p class="lede" id="collectionIntro"></p>
-  <div class="search"><input type="search" id="search" placeholder="Search by title, author, year or magazine" aria-label="Search by title, author, year or publication"><select id="system" aria-label="Filter by computer"><option value="">All computers</option><option>Apple II</option><option>Macintosh</option><option>IBM PC</option></select><select id="genre" aria-label="Filter by category"><option value="">All categories</option></select></div>
+  <div class="galleryLead">
+    <div><div class="over"><i></i> Paper Programs</div><h1>The collection</h1>
+     <p class="lede" id="collectionIntro"></p></div>
+    <div id="curated"></div>
+  </div>
+  <div id="visitsBar">
+    <div class="visitProgress"><span id="seenCount"></span><progress id="seenMeter" value="0" max="97" aria-label="Programs opened"></progress></div>
+    <button id="picks" aria-pressed="false" type="button"></button>
+    <button id="favorites" aria-pressed="false" type="button"></button>
+    <select id="historyFilter" aria-label="Your visits and notes"></select>
+  </div>
+  <aside id="pickTools" hidden>
+   <p id="picksInfo" role="status"></p>
+   <div><button type="button" id="savePicks" class="quiet">Save picks</button><button type="button" id="loadPicks" class="quiet">Import picks</button>
+   <input type="file" id="picksFile" accept="application/json,.json" hidden></div>
+  </aside>
+  <div class="search"><input type="search" id="search" placeholder="Search the collection" aria-label="Search by title, author, year or publication"><button type="button" id="extraFilters" aria-expanded="false" aria-controls="filterMenu">Filters</button><div id="filterMenu"><select id="system" aria-label="Filter by computer"><option value="">All computers</option><option>Apple II</option><option>Macintosh</option><option>IBM PC</option></select><select id="genre" aria-label="Filter by category"><option value="">All categories</option></select></div></div>
   <div class="tabs" id="filters"></div>
-  <div class="resultMeta"><span id="total" role="status"></span><button class="quiet" id="clear">Clear filters</button></div>
-  <div id="pages"></div><div id="shelf"></div>
+  <div class="shelfNav"><div class="resultMeta"><span id="total" role="status"></span><button class="quiet" id="clear">Clear filters</button></div>
+  <div id="pages"></div></div><div id="shelf"></div>
+  <div id="shelfEmpty" hidden></div>
+  <div id="returnPages" hidden></div><p id="shelfPrivacy" class="note"></p>
 </section>
 <section id="record" class="page exhibitPage" hidden>
   <div id="programHeader"></div>
@@ -72,6 +89,7 @@
       <div id="play" hidden><div id="panel"></div></div>
     </section>
   </div>
+  <div id="moreFrom"></div>
   <div id="facts"></div>
 </section>
 <section id="game" class="page exhibitPage" hidden>
@@ -116,6 +134,13 @@
 <section id="help" class="page inner" hidden></section>
 </main>
 <footer class="wrap bottom"><a href="#home" class="brand"><img width="25" height="25" alt="" src="@@MARK@@">Paper Programs</a><p>An independent archive of software printed on paper.</p><a href="#about">About &amp; credits</a><a data-repo="">GitHub <svg aria-hidden="true" focusable="false" class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
+<dialog id="visitorNote" aria-labelledby="noteHeading">
+ <div class="toolbar"><h2 id="noteHeading">Your note</h2><button type="button" class="secondary" id="cancelNote">Close</button></div>
+ <p class="note" id="noteStorage"></p>
+ <form id="visitorForm"><label for="privateText">What would you like to remember?</label>
+ <textarea id="privateText" rows="5" maxlength="600"></textarea>
+ <div class="actions"><button type="submit" class="cta">Save note</button><span class="note">Save an empty note to remove it.</span></div>
+ </form></dialog>
 <dialog id="zoom" aria-labelledby="zoomName"><div class="toolbar"><h2 id="zoomName">Printed page</h2><button class="secondary" id="closeZoom">Close <svg class="symbol" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 <div id="zoomControls"></div><p id="zoomNote"></p><div id="zoomView"></div><div id="zoomEnd"></div></dialog>
 <script type="application/json" id="data">@@DATA@@</script><script>@@APP@@</script>

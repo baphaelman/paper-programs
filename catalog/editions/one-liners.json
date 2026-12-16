@@ -30,5 +30,6 @@
   },
   "dateNote": "The sampler describes a selection from January through August 1985 issues of Nibble.",
   "stripHeader": "000000cb071c4f4e452e4c4901000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "review": "These eight programs use different combinations of graphics, keys, sound and timing. We need to check each choice.",
+  "question": "Which menu number did you try, and what did it do?"
 }

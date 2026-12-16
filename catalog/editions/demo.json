@@ -26,5 +26,6 @@
   ],
   "dateNote": "The ad describes a short demonstration of Michael Ackerman’s Hi-res Packer, published in October 1985. The demonstration itself is undated.",
   "stripHeader": "000000fd03d844454d4f2e7301000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "review": "Hi-Res Packer needs a picture and somewhere to store the compressed file. We need to compare the picture before and after.",
+  "question": "Does the article name a test picture or a companion disk?"
 }

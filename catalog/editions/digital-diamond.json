@@ -14,6 +14,7 @@
   "edition": "6fc583124ec2b9033dcdcc3768605e6ee08905a6155b95aa2435ca200798db25",
   "permission": "catalog",
   "status": "trial",
+  "player": "text",
   "diskMatch": false,
   "author": "Richard Chevat",
   "credit": "Enter · May 1985",

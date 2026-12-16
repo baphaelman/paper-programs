@@ -1,12 +1,12 @@
 import {data,escape as esc,$,local} from '../settings';
 import {icon} from '../icons';
 import {printInfo,refs,fetchPrinting,stored,localPages,ownPage} from './sources';
-import {available} from '../sampler/index';
+import {readable} from '../museum/capabilities';
 
 export function pagesOf(r:any){
  return localPages(r)?.length || refs(r).length || 1
 }
-export const external=(r:any)=>!!printInfo(r)&&!localPages(r);
+export const external=(r:any)=>!!printInfo(r)&&!printInfo(r).embedded&&!localPages(r);
 const graphic=(url:string,alt:string)=>{
  const img=new Image();img.referrerPolicy='no-referrer';img.decoding='async';img.alt=alt;
  img.src=url;img.draggable=false;return img
@@ -103,7 +103,7 @@ export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,loaded?
  }
  function caption(){
   if(message)return message;
-  if(loading)return 'Reading the page from '+printInfo(r,i).host+'…';
+  if(loading)return printInfo(r,i).embedded?'Reading your local copy…':'Reading the page from '+printInfo(r,i).host+'…';
   if(!current)return 'Open the full scan to see the barcode in place.';
   if(current.drawn)return external(r)?'Redrawn from the file. Original at '+hintSource(r,0)+'.':current.caption;
   if(current.isCover)return 'The strip on the right contains the game. Move the slider to explore its dots.';
@@ -152,7 +152,7 @@ export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,loaded?
   for(const el of mounts){
    el.querySelector('.plateNote')!.textContent=caption();
    el.querySelector('.plateWindow')?.classList.toggle('pending',loading);
-   const load=el.querySelector<HTMLButtonElement>('.pullSheet');if(load){load.disabled=loading;load.textContent=loading?'Reading…':message?'Retry':available(r.id)?'Read & run':'Show page'}
+   const load=el.querySelector<HTMLButtonElement>('.pullSheet');if(load){load.disabled=loading;load.textContent=loading?'Reading…':message?'Retry':readable(r)?'Read & run':'Show page'}
   }
  }
  async function load(n=0){
@@ -168,7 +168,10 @@ export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,loaded?
     if(dead||id!==request)return;
     if(controller.signal.aborted)throw Error('Cancelled');
     i=n;current=view;which=0;mode='page';pos=38;sync();
-    if(n===0)await opts.loaded?.(view.file)
+    if(n===0&&readable(r)){
+     if(view.file)await opts.loaded?.(view.file);
+     else opts.failed?.('These strips did not pass verification. You can still explore the page or use your own copy.')
+    }
   }catch(err){
     if(dead||id!==request)return;
     message='Couldn’t read this copy. You can retry or use the source link below.';
@@ -245,7 +248,7 @@ export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,loaded?
     const data=printInfo(r);
     stage.innerHTML='<div class="paperPlaceholder">'+blankStrip(r)+'<span class="mono">'+(r.stripHeader?'Header · 16 bytes':'Source page')+'</span><p>'+esc(data?.name||'Scan unavailable')+'</p><small>'+esc(hintSource(r,0))+'</small></div>';
     if(data){
-      const act=button(loading?'Reading…':available(r.id)?'Read &amp; run':'Show page',()=>load(0),'cta pullSheet');
+      const act=button(loading?'Reading…':readable(r)?'Read &amp; run':'Show page',()=>load(0),'cta pullSheet');
       if(!big)act.id='readArchive';act.disabled=loading;
       stage.firstElementChild!.append(act)
     }
@@ -304,12 +307,13 @@ export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,loaded?
  }
  shell(root,false);sync();
  closing=()=>{dead=true;abort?.abort();if(expanded)modal.close()};
- if(opts.direct&&!initial&&external(r))void load();
+ if(!initial&&(printInfo(r)?.embedded||opts.direct&&external(r)))void load();
  return {
   load,
   add:async(file:Blob,index:number,calibrated=false)=>{
     const item=await ownPage(r,file,index,calibrated);
     if(!dead){current=item;i=index;mode='page';which=0;message='';sync()}
+    return item
   },
   zoom
  }

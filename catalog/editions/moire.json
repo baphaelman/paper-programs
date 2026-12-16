@@ -13,7 +13,7 @@
   ],
   "edition": "6e71b6b4422d230b4d5b157b5280ed700543b422ae3190cf750673954ff57d48",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Fans of colored lines overlap to create rippling patterns like watered silk.",
   "printings": [
@@ -31,5 +31,7 @@
   },
   "dateNote": "Microcomputer Graphics for the Apple Computer is the source credited in the sampler.",
   "stripHeader": "000000bc013a4d4f4952452e01000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "hint": "Watch the overlapping lines. Press Escape to exit.",
+  "player": "graphics",
+  "trial": "The drawing changed over time and Escape returned the program to text mode."
 }

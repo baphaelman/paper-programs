@@ -13,7 +13,7 @@
   ],
   "edition": "fb14cd6d48feed4f457e08044e8ed94db47aaf1b3869dd2ece4271e72cf84630",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Watch a pyramid turn in three dimensions as the computer hides the edges at the back.",
   "printings": [
@@ -31,5 +31,7 @@
   },
   "dateNote": "Microcomputer Graphics for the Apple Computer is the source credited in the sampler.",
   "stripHeader": "000000ab0967505952414d4901000000",
-  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "hint": "Let the computer calculate the angles, then press Return at READY to start the rotation.",
+  "player": "graphics",
+  "trial": "We compared the picture at the first page change with all 7,680 display bytes from the Apple II."
 }

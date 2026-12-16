@@ -31,5 +31,6 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "00000049077f534f4654424181000000",
-  "review": "Check the files and disk commands that this program needs."
+  "review": "A disk copy confirms the program. The season file and the printed averages still need a combined test.",
+  "question": "What does the report show for a player who has no at-bats?"
 }

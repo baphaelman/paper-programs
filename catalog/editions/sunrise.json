@@ -13,7 +13,7 @@
   ],
   "edition": "7732740bf601bfc2083ccb219c83fea13af804c75720fc63f0d25c6b03ff06de",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Choose a location and starting date to make a table of sunrise and sunset times.",
   "printings": [
@@ -31,5 +31,7 @@
   },
   "dateNote": "Computer Programs for Amateur Radio is the source credited in the sampler.",
   "stripHeader": "00000030104f53554e52495301000000",
-  "review": "Check the files and disk commands that this program needs."
+  "hint": "Press Y for a paper copy or N for the screen. Enter each pair of numbers with a comma.",
+  "player": "printer",
+  "trial": "We compared the five-day table on screen with the printer output. The program labels its own times. Treat the results as a historical demonstration."
 }

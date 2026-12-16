@@ -69,5 +69,7 @@
     "label": "Program copyright"
   },
   "dateNote": "The title screen of the lesson credits Don Ross and shows a 1983 copyright.",
-  "stripHeader": "0000004012d34c494e45415281000000"
+  "stripHeader": "0000004012d34c494e45415281000000",
+  "hint": "Enter any name. Choose Y for the lesson’s own example or N to try problems. Use the number keys for choices.",
+  "player": "text"
 }

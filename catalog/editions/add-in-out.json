@@ -26,5 +26,6 @@
   ],
   "dateNote": "The update appears in the February 1987 Hints/Techniques column. A separate creation date is unconfirmed.",
   "stripHeader": "0000004d09a848494e54532f81000000",
-  "review": "Check how the program uses the computer’s memory and hardware."
+  "review": "This update depends on a separate BASIC extension. We need to test the two together.",
+  "question": "Which version of In & Out does the printed update expect?"
 }

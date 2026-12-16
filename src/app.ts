@@ -15,7 +15,7 @@ library();
 document.fonts?.ready.then(()=>inkExample());
 if(!document.fonts)inkExample();
 
-let prior='',oldY=0,explicit='',previousTitle='';
+let prior='',collectionSlug='',oldY=0,explicit='',previousTitle='';
 document.addEventListener('click',e=>{
  const a=(e.target as Element)?.closest<HTMLAnchorElement>('a[data-open]');
  if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
@@ -30,10 +30,11 @@ function route(){
  const request=!!explicit&&key==='item'&&slug===explicit;
  explicit='';
  if(prior==='collection'&&key==='item')oldY=window.scrollY;
- const back=['item','run'].includes(prior)&&key==='collection'&&!slug;
+ const back=['item','run'].includes(prior)&&key==='collection'&&(!slug||slug===collectionSlug&&!!previousTitle);
  const root=(key==='item'||key==='run'||key==='pennants')&&r?'record':key==='about'?'help':['home','collection','help','how','game'].includes(key)?key:'home';
  const dialog=$('zoom') as HTMLDialogElement;
  if(dialog.open)dialog.close();
+ const note=$('visitorNote') as HTMLDialogElement;if(note.open)note.close();
  stopSource();dispose();if(root!=='game')leaveGame();
  for(const p of document.querySelectorAll<HTMLElement>('.page'))p.hidden=p.id!==root;
  for(const a of document.querySelectorAll<HTMLAnchorElement>('.mast nav a')){
@@ -44,6 +45,7 @@ function route(){
  if(prior)$('content').focus({preventScroll:true});
  if(root==='record')record(r,request);
  if(root==='collection'){
+  collectionSlug=slug||'';
   list(back?undefined:slug);
   if(back){
    window.scrollTo(0,oldY);

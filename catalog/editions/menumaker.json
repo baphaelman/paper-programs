@@ -31,5 +31,6 @@
   },
   "dateNote": "The page credits the Apple Puget Sound Program Library Exchange, 1985.",
   "stripHeader": "000000a505dd4d454e554d4181000000",
-  "review": "Check the files and disk commands that this program needs."
+  "review": "MenuMaker reads a disk directory and starts other programs. We need to test both actions with a sample disk.",
+  "question": "Does the menu show every file or only programs it can launch?"
 }

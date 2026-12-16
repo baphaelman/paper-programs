@@ -1,9 +1,10 @@
+import {readable,supports} from './capabilities';
 import {icon} from '../icons';
-import {$,set,data,repo,escape as e,show} from '../settings';
+import {$,set,data,entries,repo,escape as e,show} from '../settings';
 
 export function contribute(r?:any){
  const title=r?.title||'';
- $('help').innerHTML=`<div class="over">Contribute</div><h1>One page is enough.</h1><p class="lede">You don’t need to write software. A magazine date, a missing credit or a short note about what happened when you played can help us preserve an edition.</p>
+ $('help').innerHTML=`<div class="over">Contribute</div><h1>One page is enough.</h1><p class="lede">You don’t need to write software. Correct a credit, tell us what you played or recommend a program for Curator’s Picks.</p>
  <div class="essays">
  <article><span class="num">01</span><h3>Find a strip</h3><p>Look for a tall strip of tiny squares, often with a dot above it. Note the magazine, month and printed page. Keep the margins if you scan it.</p></article>
  <article><span class="num">02</span><h3>Check a detail</h3><p>Look for a byline, compare a second printing or test a program. Include the keys you pressed and what you expected to see.</p></article>
@@ -11,8 +12,9 @@ export function contribute(r?:any){
  </div>
  <div class="detailsGrid">
  <div><h2>Draft a contribution</h2>
+ ${r?.question?'<p class="callout"><strong>'+e(title)+'</strong><br>'+e(r.question)+'</p>':''}
  <form id="reportForm">
- <label>What did you find?<select id="kind"><option>A printed program</option><option>A correction</option><option>A play test</option><option>A matching file or reprint</option></select></label>
+ <label>What did you find?<select id="kind"><option>A printed program</option><option>A correction</option><option>An answer to a catalog question</option><option>A play test</option><option>A recommendation</option><option>A matching file or reprint</option></select></label>
  <label>Title or publication<input type="text" id="subject" required maxlength="100" placeholder="For example, MacUser, October 1986"></label>
  <label>Public link or issue and page<input id="source" type="text" maxlength="320" placeholder="Printed page 163, PDF page 171"></label>
  <label>What should we check?<textarea id="observation" required rows="4" maxlength="750" placeholder="Tell us what you noticed and where we can verify it."></textarea></label>
@@ -26,11 +28,13 @@ export function contribute(r?:any){
  <p><a href="${repo}/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contributor guide ${icon('external')}</a></p><p><a href="${repo}/issues/new?template=rights.yml" target="_blank" rel="noreferrer">Credit or rights concern ${icon('external')}</a></p></aside></div>`;
  const input=(id:string)=>$(id) as HTMLInputElement;
  input('subject').value=title;input('source').value=r?.url||'';
- if(title)input('kind').value='A correction';
+ if(title)input('kind').value=r?.question?'An answer to a catalog question':'A correction';
  const value=(id:string)=>input(id).value.trim();
  function draft(){
   const head=value('kind')+' — '+value('subject');
-  const lines=[head,value('source'),value('observation')];
+  const lines=[head,value('source')];
+  if(r?.question&&value('kind')==='An answer to a catalog question')lines.push(r.question);
+  lines.push(value('observation'));
   if(r)lines.push('Catalog record — https://baphaelman.github.io/paper-programs/#item/'+r.id);
   return {head,body:lines.filter(Boolean).join('\n\n')};
  }
@@ -58,9 +62,11 @@ export function about(){
  <p>Software preservation builds on work by others. <a href="https://www.gamingalexandria.com/wp/type-in-programs/">Gaming Alexandria</a> preserves type-in listings, and <a href="https://github.com/badvision/NibbleShortsCollection">Nibble Shorts</a> collects disk programs. Here the starting point is a printed barcode.</p>
  <h2>What you can try</h2>
  <p><a href="#game">Star Catch</a> is our own 160-byte example. <a href="#item/red2blue">Red to Blue</a> runs the instructions from a real 1986 printing. <a href="#pennants">Paper Pennants</a> is our introductory text program. <a href="#item/sound-of-pascal">The Sound of Pascal</a> tells the story of two imperfect scans and includes a new performance from Bach’s score.</p>
- <p>We tried 23 Apple II programs in a private emulator. Six had longer checks. Seventeen had short trials. Here 12 text programs can be read directly from the Apple Sampler Library on request. The interpreter accepts 16 matching files in total. We can show the printings of other programs while we check how they run. Dates distinguish the printed edition, the credited book or publication, and any known program year.</p>
+ <p>Choose <a href="#collection/play">Run here</a> for the working collection. This site can recover ${entries.filter(readable).length} Apple II programs from their printed pages. For ${entries.filter(r=>supports(r)&&!readable(r)).length} others we can show the scan but need a matching program file from your own collection. Red to Blue runs separately as a PC utility.</p>
+ <p>Our Apple II interpreter runs the recovered instructions. Timing, colors and random numbers can differ from the old machine. Graphics use a simulated display, and printer output stays in the browser. In the two CBS lessons you can skip the publisher’s introduction. We hold the algebra results on screen so you can read them.</p>
+ <p>A visible page is only the first step. Some programs also need a disk, a second file or a hardware feature. Others still need someone to check how they behave. Each entry lists what we tried and what would help.</p>
  <h2>Source and permissions</h2><p>Our project code is available on <a href="${repo}">GitHub</a> under the MIT license. Historical files carry their own terms. The <a href="${repo}/tree/main/archive">archive notes</a> distinguish recovered binaries from author-posted source. Original scans, Apple firmware and system disks are excluded from the public release.</p>
  <p>Images on the covers and collection cards are new illustrations. The example strip uses <a href="https://github.com/Lumenman/stripgen">stripgen</a>. Star Catch runs on Will Scullin’s <a href="https://github.com/whscullin/cpu6502">cpu6502</a> processor core. <a href="${repo}/tree/main/music">Music notes and credits</a>.</p>
- <h2>Privacy and corrections</h2><p>The site has no analytics, accounts or tracking scripts. Input files are processed in your browser. Opening a title labeled with an archive requests its page from mirrors.apple2.org.za or archive.org. The archive receives normal connection information. A shared link waits for a click before requesting any pages. You can also use your own file. GitHub hosts the site and handles the public discussion. <a href="#help">Report a correction</a> or <a href="${repo}/issues/new?template=rights.yml">request a rights review</a>.</p>
+ <h2>Privacy and corrections</h2><p>Favorites, notes, opened titles and a list of current editions are saved in this browser. We compare that list on your next visit to flag new arrivals and newly playable programs. There are no accounts or analytics. Your personal list never goes to us. Input files are processed in your browser. Opening a title labeled with an archive requests its page from mirrors.apple2.org.za or archive.org. The archive receives normal connection information. A shared link waits for a click before requesting any pages. You can also use your own file. GitHub hosts the site and handles the public discussion. <a href="#help">Report a correction</a> or <a href="${repo}/issues/new?template=rights.yml">request a rights review</a>.</p>
  <details><summary>Font and processor licenses</summary>${data.notices.map(([name,text]:string[])=>'<h3>'+e(name)+'</h3><pre class="license">'+e(text)+'</pre>').join('')}</details></div>`
 }

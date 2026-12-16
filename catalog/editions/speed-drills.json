@@ -31,5 +31,6 @@
   },
   "dateNote": "The Apple Program Factory by George Stewart is the source credited in the sampler.",
   "stripHeader": "000000560d2753504545442e01000000",
-  "review": "Check the files and disk commands that this program needs."
+  "review": "The drill reads the keyboard against a timer. We need to compare the timing and how it accepts estimates.",
+  "question": "Does a late answer count as a miss or start another problem?"
 }

@@ -1,0 +1,26 @@
+# Reading an Apple II magazine page
+
+[Fastermind, Poster Printer, Bubble Sort, Electric Abacus and Hour Glass](geometry.json) have their own positions and checks. Two different Poster Printer printings yield the same program. Fastermind’s clipping is sideways. The sampler turns its grid while preserving the printed orientation in the viewer.
+
+## Three programs on two strips
+
+The [May 1986 inCider clipping](https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=28) has two barcodes. Robot Minefield fits in the first. Grand Prix starts below it and continues in the second, followed by Kentucky Derby. The directory for all three is in the first strip. The number 28 refers to the anthology PDF.
+
+The [page viewer](../print/README.md) checks the requested archive range, decodes its image layers and combines the ink and paper. The reader samples that grayscale image at 2,318 × 3,288 before any display resizing. [Geometry](geometry.json) holds two measured grids, packet lengths and fingerprints. There are no cell values, program bodies or scans in the table.
+
+The [sampler](../sampler/README.md) turns the brightness differences between cell pairs into bits. The reader checks each strip’s length, sequence, continuation flag, identifier, checksum and SHA-256. A wrong reading passed the original one-byte checksum during testing. The stronger checks matter even when the first program seems intact.
+
+The reader joins the data after removing the headers and directory, splits the files at the recorded sizes and checks the names, file types, BASIC lengths, catalog hashes, line links and tokens. All three must pass before any program becomes available. This operation never runs the files or follows an automatic launch flag. A match reproduces the cataloged recovery. It cannot establish that a different edition or an author's disk was identical.
+
+## Repeat the check
+
+After installing the project's Node dependencies, run these commands from the repository root. The first uses simulated pixels and deliberately damaged packets. The second uses your own unmodified copy of the anthology and prints only the verified names and sizes.
+
+```sh
+node --test src/magazine/magazine.test.mjs
+node src/magazine/verify.mjs /path/to/magazine-strips.pdf
+```
+
+Keep source material and recovered files outside the repository. To add another page, first check the full sequence and individual files with the [offline reader](../../reader/README.md). Record every title in printed order, even when a file occupies only part of one strip. Use the page’s original grayscale render for grid positions. Each point stores the left cell’s x and y and the right cell’s x in eighths of a pixel. Apply the row tilt and shared column offsets as in the sampler. Verify against independently established hashes before enabling playback.
+
+This reader currently supports complete sets of Apple II BASIC files with one directory on the first strip and a complete set on one PDF page. Mixed file types, incomplete sets and other editions require separate checks. A successful recovery still needs testing with real input in the player.
