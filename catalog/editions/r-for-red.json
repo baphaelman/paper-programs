@@ -1,0 +1,19 @@
+{
+  "id": "r-for-red",
+  "title": "R For Red",
+  "platform": "Apple II",
+  "category": "Art",
+  "source": "Apple Sampler Library p. 34",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=34",
+  "sources": [
+    "Apple Sampler Library p. 34"
+  ],
+  "programHashes": [
+    "c30251cbbdac545a835979588976981359a00ddf17e9bb3f0a6670e9f3b2ae94"
+  ],
+  "edition": "7d66dcf91c10a26ad37b5eb2a8532cd2cd5b16d2d566f16ce6ad12fe111a2566",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Check how the program uses the computer’s memory and hardware."
+}

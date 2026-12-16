@@ -1,0 +1,19 @@
+{
+  "id": "mailing-list",
+  "title": "Mailing List",
+  "platform": "Apple II",
+  "category": "Utility",
+  "source": "Magazine Strips p. 21",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=21",
+  "sources": [
+    "Magazine Strips p. 21"
+  ],
+  "programHashes": [
+    "011c4c8ebfa8f32fcb8de8fb6fce651d2a382364909efe04437536c0d9441209"
+  ],
+  "edition": "518825fbabbeb78a6c5dd8563478b03a69d64d85dea92e5ce2f46541cb908739",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": true,
+  "description": "Check the files and disk commands that this program needs."
+}

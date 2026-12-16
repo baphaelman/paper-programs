@@ -1,0 +1,41 @@
+{
+  "id": "the-monster-in-the-marsh",
+  "title": "The Monster in the Marsh",
+  "platform": "Apple II",
+  "category": "Game",
+  "source": "Apple Sampler Library p. 17",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=17",
+  "sources": [
+    "Apple Sampler Library p. 17"
+  ],
+  "programHashes": [
+    "c636653a8e1136fc98021ef7be2ec194729a9c8f820153305d1997014e26fb99"
+  ],
+  "edition": "c17dab6d388c543c8ec5c76a75e32dd70778183be05c0eda63cbf32f122595c4",
+  "permission": "catalog",
+  "status": "trial",
+  "diskMatch": false,
+  "author": "Joey Latimer",
+  "credit": "K-Power Collection · Scholastic · 1984",
+  "creditNote": "Apple Sampler Library, printed p. 34.",
+  "description": "Get out of the marsh before the monster catches you.",
+  "hint": "Press any key to start. Pick 1, 2 or 3 to move, wait or toss a rock.",
+  "trial": "The opening led to the original three action choices.",
+  "pageRefs": [
+    {
+      "publication": "Apple Sampler Library · Cauzin Systems · 1985",
+      "link": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=17",
+      "page": 17,
+      "area": [
+        [
+          0.073407,
+          0.271171,
+          0.077452,
+          0.565315
+        ]
+      ],
+      "caption": "One printed strip contains The Monster in the Marsh."
+    }
+  ],
+  "barcodeCount": 1
+}

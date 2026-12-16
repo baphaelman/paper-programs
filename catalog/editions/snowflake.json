@@ -1,0 +1,19 @@
+{
+  "id": "snowflake",
+  "title": "Snowflake",
+  "platform": "Apple II",
+  "category": "Art",
+  "source": "Apple Sampler Library p. 22",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=22",
+  "sources": [
+    "Apple Sampler Library p. 22"
+  ],
+  "programHashes": [
+    "d8e84b59919eadb615c57e49007f670640bad500c6087440faea68b313b81011"
+  ],
+  "edition": "ce13884b83eee4a11134439d28cab2f6e7fc2872a40d7668ba5c408ce8f7439f",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+}

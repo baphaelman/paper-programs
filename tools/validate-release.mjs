@@ -1,0 +1,26 @@
+import { readFileSync, existsSync } from 'node:fs'
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { auditCatalog } from './check-catalog.mjs'
+const hash = b => createHash('sha256').update(b).digest('hex')
+const source=readFileSync('docs/index.html','utf8')
+const out=auditCatalog()
+assert.deepEqual(out.errors,[])
+const embedded=JSON.parse(source.split('id="data">')[1].split('</script>')[0])
+assert(!('local' in embedded))
+assert.equal(embedded.entries.length,out.count)
+assert.deepEqual(embedded.entries,JSON.parse(readFileSync('docs/catalog.json','utf8')))
+assert.equal(Object.keys(embedded.files).length,out.archived)
+for(const record of embedded.entries)assert(existsSync('catalog/editions/'+record.id+'.json'))
+for(const [k,v] of Object.entries(embedded.files)){
+  assert.equal(embedded.entries.find(r=>r.id===k)?.status,'archive')
+  assert.equal(hash(Buffer.from(v.data,'base64')),v.sha256)
+}
+assert.equal(hash(Buffer.from(embedded.audio,'base64')),hash(readFileSync('music/track.mp3')))
+assert.equal(hash(readFileSync('archive/Switch.ras')),'3bcda6182cdf5cd8acda3e0372e25ca8f25840faadaaa7fb53d45a7afb09cef4')
+assert(!/data:image\/(?:jpeg|webp)|\.dsk["']|\/Users\/|\.codex\/|session-0[1-9]|@@[A-Z]+@@/.test(source))
+const js=source.split('<script>')[1].split('</script>')[0]
+const cspHash=createHash('sha256').update(js).digest('base64')
+assert(source.includes("script-src 'sha256-"+cspHash+"'"))
+assert(!source.includes("script-src 'unsafe-inline'"))
+console.log('Public assets, source hashes, catalog and script policy verified.')

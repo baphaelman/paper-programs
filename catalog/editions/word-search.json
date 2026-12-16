@@ -1,0 +1,19 @@
+{
+  "id": "word-search",
+  "title": "Word Search",
+  "platform": "Apple II",
+  "category": "Game",
+  "source": "Apple Sampler Library p. 25",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=25",
+  "sources": [
+    "Apple Sampler Library p. 25"
+  ],
+  "programHashes": [
+    "94b64b748b361a1ef2fc593d9148dfb8c098f45bdcd1f4c6aa29b12aa1152fb7"
+  ],
+  "edition": "7531016010464f5ad993e7500d282f328370f59c613e0c7976f27c9b16f1beff",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Check the files and disk commands that this program needs."
+}

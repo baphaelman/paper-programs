@@ -1,0 +1,21 @@
+{
+  "id": "cash-budget",
+  "title": "Cash Budget",
+  "platform": "Apple II",
+  "category": "Utility",
+  "source": "Magazine Strips p. 9",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=9",
+  "sources": [
+    "Magazine Strips p. 10",
+    "Magazine Strips p. 36",
+    "Magazine Strips p. 9"
+  ],
+  "programHashes": [
+    "4e62109093d07ab3301c92eb9130deb4a80fa2462e3d73ff8db4af1117134f3f"
+  ],
+  "edition": "8dc2509621638d1d394cab2ee2ed754e96b89f470e4d44ae4e22ea7813d7b098",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Check the files and disk commands that this program needs."
+}

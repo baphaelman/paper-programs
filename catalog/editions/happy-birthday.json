@@ -1,0 +1,19 @@
+{
+  "id": "happy-birthday",
+  "title": "Happy Birthday",
+  "platform": "Apple II",
+  "category": "Sound",
+  "source": "Magazine Strips p. 43",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=43",
+  "sources": [
+    "Magazine Strips p. 43"
+  ],
+  "programHashes": [
+    "169e17978bb944da4bf91b2fcb87529c3a3cb624e83f4577db3816f6b521f805"
+  ],
+  "edition": "55edf7461211fdaf896a64bcf7360d0df491d84e2f60b66d1f30ceccd91dc3f8",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Check the files and disk commands that this program needs."
+}

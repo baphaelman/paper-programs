@@ -1,0 +1,19 @@
+{
+  "id": "dino-math",
+  "title": "Dino Math",
+  "platform": "Apple II",
+  "category": "Learning",
+  "source": "Magazine Strips p. 22",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=22",
+  "sources": [
+    "Magazine Strips p. 22"
+  ],
+  "programHashes": [
+    "199da5cc4c92de127b1840c1123d52ff2f33ada7d0984526f080f5d6ed2754c1"
+  ],
+  "edition": "dc6790b447b052515837103985b9319570225bdeaac7571feda05726a482643e",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": true,
+  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+}

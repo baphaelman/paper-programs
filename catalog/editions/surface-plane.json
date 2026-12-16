@@ -1,0 +1,19 @@
+{
+  "id": "surface-plane",
+  "title": "Surface Plane",
+  "platform": "Apple II",
+  "category": "Art",
+  "source": "Apple Sampler Library p. 13",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=13",
+  "sources": [
+    "Apple Sampler Library p. 13"
+  ],
+  "programHashes": [
+    "3b2b8a3cef067ecdc94e360235bdfc701d14627b1474780cad4643e7a1d4d2bc"
+  ],
+  "edition": "c2404972b78e4c6d2a4ab540414247c186cc5d1e8b9c4ba9dfce61d21bda3d27",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+}

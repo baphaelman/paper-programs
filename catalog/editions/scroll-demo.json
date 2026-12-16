@@ -1,0 +1,19 @@
+{
+  "id": "scroll-demo",
+  "title": "Scroll Demo",
+  "platform": "Apple II",
+  "category": "Other",
+  "source": "Magazine Strips p. 39",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=39",
+  "sources": [
+    "Magazine Strips p. 39"
+  ],
+  "programHashes": [
+    "1895d2e330032e1c12417bdd47909a109ba60ca33532165952ff7d844dfbd4d7"
+  ],
+  "edition": "08d0af1116a9160d40d5ec70971fb17768ea9f5737cc96697fc7989014285149",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Check the files and disk commands that this program needs."
+}

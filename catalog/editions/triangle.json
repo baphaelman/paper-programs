@@ -1,0 +1,19 @@
+{
+  "id": "triangle",
+  "title": "Triangle",
+  "platform": "Apple II",
+  "category": "Art",
+  "source": "Apple Sampler Library p. 6",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=6",
+  "sources": [
+    "Apple Sampler Library p. 6"
+  ],
+  "programHashes": [
+    "a3b302ab5ffb816753446f47942124725ba806bfa0267b1d62955a680c6f5c5a"
+  ],
+  "edition": "ea30192e0bfde926a5f80001cab334ca5720dad0b9c82f983a285f38fd63abb2",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "apple-badminton",
+  "title": "Apple Badminton",
+  "platform": "Apple II",
+  "category": "Game",
+  "source": "Magazine Strips p. 45",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=45",
+  "sources": [
+    "Magazine Strips p. 45"
+  ],
+  "programHashes": [
+    "ba9f25c013b37c4c948fcf9f2e35366e0988836d810d99bc851ef039e1bf5dd3"
+  ],
+  "edition": "c79b209b3f806374829f5a028fc21f1f763ef83f62afa219eb4c4bf689b50da0",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+}

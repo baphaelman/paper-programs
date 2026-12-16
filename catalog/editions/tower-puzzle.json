@@ -1,0 +1,20 @@
+{
+  "id": "tower-puzzle",
+  "title": "Tower Puzzle",
+  "platform": "Apple II",
+  "category": "Game",
+  "source": "Magazine Strips p. 7",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=7",
+  "sources": [
+    "Magazine Strips p. 25",
+    "Magazine Strips p. 7"
+  ],
+  "programHashes": [
+    "3a089cbb8b246edbe74532bab78cd3174cd5c79c65090e6dc32445bd2a13fec5"
+  ],
+  "edition": "2b6bc531f1abe3fa8deb17ab8f511244c0450b0d179189610f61bebfa44ee3bd",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+}

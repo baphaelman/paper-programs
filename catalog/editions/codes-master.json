@@ -1,0 +1,41 @@
+{
+  "id": "codes-master",
+  "title": "Codes Master",
+  "platform": "Apple II",
+  "category": "Utility",
+  "source": "Apple Sampler Library p. 19",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=19",
+  "sources": [
+    "Apple Sampler Library p. 19"
+  ],
+  "programHashes": [
+    "a1c0ce353dca5692cc15daa0c0d6578a0051d03a876aa5428a79c7f574d3dae6"
+  ],
+  "edition": "105d45523158d2e7dfb19acdb330065ca88216df6765bbb964b049957554f598",
+  "permission": "catalog",
+  "status": "trial",
+  "diskMatch": false,
+  "author": "Daniel E. Cohn",
+  "credit": "Enter · June 1984",
+  "creditNote": "Apple Sampler Library, printed p. 38. Illustration by Kurt Vargo.",
+  "description": "Shift letters by a number to disguise a message.",
+  "hint": "Choose 1 or 2, then Return. Enter a whole number and then your message, each followed by Return.",
+  "trial": "With a shift of 4 the original transformed HELLO into LIPPS.",
+  "pageRefs": [
+    {
+      "publication": "Apple Sampler Library · Cauzin Systems · 1985",
+      "link": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=19",
+      "page": 19,
+      "area": [
+        [
+          0.069279,
+          0.266966,
+          0.076954,
+          0.447982
+        ]
+      ],
+      "caption": "One printed strip contains Codes Master."
+    }
+  ],
+  "barcodeCount": 1
+}

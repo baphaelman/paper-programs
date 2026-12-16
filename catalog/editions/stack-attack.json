@@ -1,0 +1,20 @@
+{
+  "id": "stack-attack",
+  "title": "Stack Attack",
+  "platform": "Apple II",
+  "category": "Game",
+  "source": "inCider · June 1986",
+  "url": "https://archive.org/details/inCider_1986-06/page/n71/mode/1up",
+  "sources": [
+    "inCider June 1986 (archive leaf 71)"
+  ],
+  "programHashes": [
+    "892cefdc6faaa5816f0318872aebd894bf27c18e6ec1b87aebc1d02a510b3a42",
+    "dd351a40b91fec7b98f278fe030d5ed07f91275dea4a33d7d7e0f2b6fcfe5f6c"
+  ],
+  "edition": "1c364412d3b2e1937947e6410f8b61e3c362ebc01d3415f2be06dd9e08e05f5d",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": true,
+  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+}

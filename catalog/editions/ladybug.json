@@ -1,0 +1,19 @@
+{
+  "id": "ladybug",
+  "title": "Ladybug",
+  "platform": "Apple II",
+  "category": "Game",
+  "source": "Magazine Strips p. 35",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=35",
+  "sources": [
+    "Magazine Strips p. 35"
+  ],
+  "programHashes": [
+    "ab417c628d6e6b1fcd9398a105511a926875bc6af1dec37f149a58dedd55c77b"
+  ],
+  "edition": "a3d1eff1f8f3ed463ec0bceff849730c486500f280bec9dec272a3491807cd00",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+}

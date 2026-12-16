@@ -1,0 +1,19 @@
+{
+  "id": "comet-quiz",
+  "title": "Comet Quiz",
+  "platform": "Apple II",
+  "category": "Learning",
+  "source": "Magazine Strips p. 19",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=19",
+  "sources": [
+    "Magazine Strips p. 19"
+  ],
+  "programHashes": [
+    "8bffc75227d5101e19dc77ec54404ebb69b492ca959a1ee4141b5ebe9ecdef5b"
+  ],
+  "edition": "b518001e7b3a1469c41b6bfb5fbf84e2811cc4c9dca1dda23d7d5919138ed196",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+}

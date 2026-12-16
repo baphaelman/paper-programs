@@ -1,0 +1,19 @@
+{
+  "id": "pyramid",
+  "title": "Pyramid",
+  "platform": "Apple II",
+  "category": "Art",
+  "source": "Apple Sampler Library p. 12",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=12",
+  "sources": [
+    "Apple Sampler Library p. 12"
+  ],
+  "programHashes": [
+    "81c775a30377a29a8e1307eda6dee43e75c22680a053654a728f4dc6e483a74e"
+  ],
+  "edition": "fb14cd6d48feed4f457e08044e8ed94db47aaf1b3869dd2ece4271e72cf84630",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+}

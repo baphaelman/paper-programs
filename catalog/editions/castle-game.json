@@ -1,0 +1,19 @@
+{
+  "id": "castle-game",
+  "title": "Castle Game",
+  "platform": "Apple II",
+  "category": "Game",
+  "source": "Magazine Strips p. 32",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=32",
+  "sources": [
+    "Magazine Strips p. 32"
+  ],
+  "programHashes": [
+    "9edddc127b1d24c7ad298acb30d4bbd419f4042dda72b600a1fad2560fd871bb"
+  ],
+  "edition": "a41932f670489fdfebb57265d5f9f49696a5140f39207c04720d92443202007b",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+}

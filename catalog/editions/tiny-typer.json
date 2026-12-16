@@ -1,0 +1,19 @@
+{
+  "id": "tiny-typer",
+  "title": "Tiny Typer",
+  "platform": "Apple II",
+  "category": "Utility",
+  "source": "Magazine Strips p. 46",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=46",
+  "sources": [
+    "Magazine Strips p. 46"
+  ],
+  "programHashes": [
+    "157f918ace7e4c9bc48a5c032df5bd9f18340bb81301d570d994f2ff45fe43c6"
+  ],
+  "edition": "da68d7f2bf3fec17ae6d90ebff6378e10f2a4c9c64c43029183189f2f8dcdd74",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Check the files and disk commands that this program needs."
+}

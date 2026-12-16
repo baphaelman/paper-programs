@@ -1,0 +1,19 @@
+{
+  "id": "one-liners",
+  "title": "One Liners",
+  "platform": "Apple II",
+  "category": "Other",
+  "source": "Apple Sampler Library p. 4",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=4",
+  "sources": [
+    "Apple Sampler Library p. 4"
+  ],
+  "programHashes": [
+    "9fd3f5361758596010530774ee07d99a22be2a3561b0bc7fab902b04d04c2229"
+  ],
+  "edition": "f913501ae46124b901569f73f93ad0360721a25b18245af7032f7c1b7730d2ce",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+}

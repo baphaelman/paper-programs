@@ -1,0 +1,19 @@
+{
+  "id": "black-mask",
+  "title": "Black Mask",
+  "platform": "Apple II",
+  "category": "Art",
+  "source": "Apple Sampler Library p. 16",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=16",
+  "sources": [
+    "Apple Sampler Library p. 16"
+  ],
+  "programHashes": [
+    "48634e8a8210459c991557b776c56065e8ae84eab89c16b68bce8c824c9be185"
+  ],
+  "edition": "08fff8901308f101a2adf0478adf1fe4da76fec1ce962684558563fa32aaa55f",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Check how the program uses the computer’s memory and hardware."
+}

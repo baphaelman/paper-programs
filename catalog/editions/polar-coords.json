@@ -1,0 +1,19 @@
+{
+  "id": "polar-coords",
+  "title": "Polar Coords",
+  "platform": "Apple II",
+  "category": "Art",
+  "source": "Apple Sampler Library p. 7",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=7",
+  "sources": [
+    "Apple Sampler Library p. 7"
+  ],
+  "programHashes": [
+    "5c34075c2599e11a87a506c2f9335807ee284f5a46976dfc299e7e093b4db537"
+  ],
+  "edition": "b45135060420b1d8a2ae60b7bedcde20cd61b623e3f86a77f81d7222b6700ac4",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+}

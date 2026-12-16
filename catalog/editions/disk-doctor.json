@@ -1,0 +1,19 @@
+{
+  "id": "disk-doctor",
+  "title": "Disk Doctor",
+  "platform": "Apple II",
+  "category": "Utility",
+  "source": "Nibble Disk Doctor p. 11–12",
+  "url": "https://archive.org/details/Cauzin_SoftStrip_StripWare",
+  "sources": [
+    "Nibble Disk Doctor p. 11–12"
+  ],
+  "programHashes": [
+    "049b26421ec2569e24dd58be905eb81507252d5b599ee42fafe1f5f8d17a489f"
+  ],
+  "edition": "560c13a16f89c04c973d18463f403079133df12ec99c456b5174432db9d9dead",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Check the files and disk commands that this program needs."
+}

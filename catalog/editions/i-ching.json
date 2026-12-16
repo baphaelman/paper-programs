@@ -1,0 +1,19 @@
+{
+  "id": "i-ching",
+  "title": "I Ching",
+  "platform": "Apple II",
+  "category": "Other",
+  "source": "Apple Sampler Library p. 33",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=33",
+  "sources": [
+    "Apple Sampler Library p. 33"
+  ],
+  "programHashes": [
+    "6d85106fe748327bc9229ab81fd71bd270b68fe09a6d91bbcc00bfb3ad790be9"
+  ],
+  "edition": "91ac91507181bca475db99718fdfae747b9bb967658bcfc6b12ed407ceb9a213",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Check how the program uses the computer’s memory and hardware."
+}

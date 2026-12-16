@@ -1,0 +1,19 @@
+{
+  "id": "typing-trainer",
+  "title": "Typing Trainer",
+  "platform": "Apple II",
+  "category": "Learning",
+  "source": "Apple Sampler Library p. 19",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=19",
+  "sources": [
+    "Apple Sampler Library p. 19"
+  ],
+  "programHashes": [
+    "ba63d6c76162bd2d606d10bd0f5b63d5643d115e982adc157a026aa23fa6a814"
+  ],
+  "edition": "e199966106f3fb11b52d2e62a5d656a3cabde703f573e6c53be561704168e1b8",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Check how the program uses the computer’s memory and hardware."
+}

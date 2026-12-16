@@ -1,0 +1,19 @@
+{
+  "id": "golden-days",
+  "title": "Golden Days",
+  "platform": "Apple II",
+  "category": "Art",
+  "source": "Apple Sampler Library p. 11",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=11",
+  "sources": [
+    "Apple Sampler Library p. 11"
+  ],
+  "programHashes": [
+    "5965c8077ec4e3b31df39ed48fe06534a27ad27d2fb99955bf69093d460999b7"
+  ],
+  "edition": "ae986b8be1aadcfdf94d393a54bb205aa934eca9c9083b161cdc4e09c7dcdc10",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Check the files and disk commands that this program needs."
+}

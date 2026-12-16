@@ -1,0 +1,19 @@
+{
+  "id": "sunrise",
+  "title": "Sunrise",
+  "platform": "Apple II",
+  "category": "Art",
+  "source": "Apple Sampler Library p. 28",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=28",
+  "sources": [
+    "Apple Sampler Library p. 28"
+  ],
+  "programHashes": [
+    "470361bbec80f906169800c2e15703fa9108abadcace956df5fb7e04cf78f0cf"
+  ],
+  "edition": "7732740bf601bfc2083ccb219c83fea13af804c75720fc63f0d25c6b03ff06de",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Check the files and disk commands that this program needs."
+}

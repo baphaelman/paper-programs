@@ -1,0 +1,19 @@
+{
+  "id": "telephones",
+  "title": "Telephones",
+  "platform": "Apple II",
+  "category": "Utility",
+  "source": "Apple Sampler Library p. 36",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=36",
+  "sources": [
+    "Apple Sampler Library p. 36"
+  ],
+  "programHashes": [
+    "f38bb6a141500c108ce5eba2f13b5d4ce9c4d3116a04e42cfa6fb0389eb77aed"
+  ],
+  "edition": "844efb10cb2e46e686af5be8a86504482b7d2d779cbe6eebbce337ff1f30d197",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Check the files and disk commands that this program needs."
+}

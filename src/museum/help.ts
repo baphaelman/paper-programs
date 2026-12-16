@@ -1,0 +1,65 @@
+import {$,set,data,repo,escape as e,show} from '../settings';
+
+export function contribute(r?:any){
+ const title=r?.title||'';
+ $('help').innerHTML=`<div class="over">Contribute</div><h1>One page is enough.</h1><p class="lede">You don’t need to write software. A magazine date, a missing credit or a short note about what happened when you played can help us preserve an edition.</p>
+ <div class="essays">
+ <article><span class="num">01</span><h3>Find a strip</h3><p>Look for a tall strip of tiny squares, often with a dot above it. Note the magazine, month and printed page. Keep the margins if you scan it.</p></article>
+ <article><span class="num">02</span><h3>Check a detail</h3><p>Look for a byline, compare a second printing or test a program. Include the keys you pressed and what you expected to see.</p></article>
+ <article><span class="num">03</span><h3>Share a lead</h3><p>Send a public archive link or a description. We check the source, software and permissions before adding files. Your report will have a public record on GitHub.</p></article>
+ </div>
+ <div class="detailsGrid">
+ <div><h2>Draft a contribution</h2>
+ <form id="reportForm">
+ <label>What did you find?<select id="kind"><option>A printed program</option><option>A correction</option><option>A play test</option><option>A matching file or reprint</option></select></label>
+ <label>Title or publication<input type="text" id="subject" required maxlength="100" placeholder="For example, MacUser, October 1986"></label>
+ <label>Public link or issue and page<input id="source" type="text" maxlength="320" placeholder="Printed page 163, PDF page 171"></label>
+ <label>What should we check?<textarea id="observation" required rows="4" maxlength="750" placeholder="Tell us what you noticed and where we can verify it."></textarea></label>
+ <p class="note">GitHub reports are public. Leave out private information. Link to the source instead of attaching someone else’s software or scans.</p>
+ <div class="actions"><button class="cta" type="submit">Review on GitHub ↗</button><button class="secondary" type="button" id="copy">Copy draft</button><button class="secondary" type="button" id="saveDraft">Save draft</button></div>
+ <p id="contributionStatus" role="status">Nothing is sent while you type. Sign in to GitHub and choose Create to post.</p>
+ <textarea readonly hidden id="plainDraft" rows="6" aria-label="Draft text"></textarea>
+ </form></div>
+ <aside><div class="callout"><h3>Looking for a first task?</h3><p><a href="#collection/verify">Check an entry under review</a>. Compare the program name and author with the printed source. A second issue with the same title is especially helpful.</p></div>
+ <h3>Other ways to help</h3><p>Search <a href="${repo}/issues" target="_blank" rel="noreferrer">existing reports</a> before posting. If you use GitHub, you can <a href="${repo}/issues/new/choose" target="_blank" rel="noreferrer">choose a guided form</a> or propose a catalog edit.</p>
+ <p><a href="${repo}/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contributor guide ↗</a></p><p><a href="${repo}/issues/new?template=rights.yml" target="_blank" rel="noreferrer">Credit or rights concern ↗</a></p></aside></div>`;
+ const input=(id:string)=>$(id) as HTMLInputElement;
+ input('subject').value=title;input('source').value=r?.url||'';
+ if(title)input('kind').value='A correction';
+ const value=(id:string)=>input(id).value.trim();
+ function draft(){
+  const head=value('kind')+' — '+value('subject');
+  const lines=[head,value('source'),value('observation')];
+  if(r)lines.push('Catalog record — https://baphaelman.github.io/paper-programs/#item/'+r.id);
+  return {head,body:lines.filter(Boolean).join('\n\n')};
+ }
+ const form=$('reportForm') as HTMLFormElement;
+ form.onsubmit=event=>{
+  event.preventDefault();
+  if(!value('subject')||!value('observation')){set('contributionStatus','Please include the title and your observation.');return}
+  const {head,body}=draft();
+  const url=new URL(repo+'/issues/new');url.searchParams.set('title',head);url.searchParams.set('body',body);
+  const a=document.createElement('a');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.click();
+  set('contributionStatus','Finish on GitHub. If a new tab didn’t open, copy the draft and use the guided form.');
+ };
+ $('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(draft().body);set('contributionStatus','Draft copied. Nothing was posted.')}
+  catch{show('plainDraft',true);input('plainDraft').value=draft().body;input('plainDraft').select();set('contributionStatus','The draft is selected. Use your normal copy command.')}
+ };
+ $('saveDraft').onclick=()=>{
+  const a=document.createElement('a');a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(draft().body);a.download='paper-programs-contribution.txt';a.click();set('contributionStatus','Draft prepared as a text file. Nothing was posted.')
+ }
+}
+export function about(){
+ $('help').innerHTML=`<div class="over">About &amp; credits</div><h1>Preserving a printing</h1><div class="storyBlock">
+ <p class="lede">Paper Programs is a noncommercial collection of software that once arrived on paper. We keep track of the particular edition, even when a game with the same name survives somewhere else.</p>
+ <h2>One name, different versions</h2><p>The printed <a href="#item/hour-glass">Hour Glass</a> and <a href="https://archive.org/details/nibbledisks_nib09">Nibble’s disk edition</a> share 85 of 109 lines. Six of the sand coordinates differ. That’s why we retain evidence of both versions.</p>
+ <p>Software preservation builds on work by others. <a href="https://www.gamingalexandria.com/wp/type-in-programs/">Gaming Alexandria</a> preserves type-in listings, and <a href="https://github.com/badvision/NibbleShortsCollection">Nibble Shorts</a> collects disk programs. Here the starting point is a printed barcode.</p>
+ <h2>What you can try</h2>
+ <p><a href="#game">Star Catch</a> is our own 160-byte example. <a href="#item/red2blue">Red to Blue</a> runs the instructions from a real 1986 printing. <a href="#pennants">Paper Pennants</a> is our introductory text program. <a href="#item/sound-of-pascal">The Sound of Pascal</a> tells the story of two imperfect scans and includes a new performance from Bach’s score.</p>
+ <p>We tried 23 Apple II programs in a private emulator. Six had longer checks. Seventeen had short trials. Here 12 text programs can be read directly from the Apple Sampler Library on request. The interpreter accepts 16 matching files in total. We publish links and fingerprints for other editions while we check how they can be shared.</p>
+ <h2>Source and permissions</h2><p>Our project code is available on <a href="${repo}">GitHub</a> under the MIT license. Historical files carry their own terms. The <a href="${repo}/tree/main/archive">archive notes</a> distinguish recovered binaries from author-posted source. Original scans, Apple firmware and system disks are excluded from the public release.</p>
+ <p>Images on the covers and collection cards are new illustrations. The example strip uses <a href="https://github.com/Lumenman/stripgen">stripgen</a>. Star Catch runs on Will Scullin’s <a href="https://github.com/whscullin/cpu6502">cpu6502</a> processor core. <a href="${repo}/tree/main/music">Music notes and credits</a>.</p>
+ <h2>Privacy and corrections</h2><p>The site has no analytics, accounts or tracking scripts. Input files are processed in your browser. Choosing Read &amp; run or Read the original page asks mirrors.apple2.org.za for that page. The archive receives the usual connection information. You can also use your own file. GitHub hosts the site and handles the public discussion. <a href="#help">Report a correction</a> or <a href="${repo}/issues/new?template=rights.yml">request a rights review</a>.</p>
+ <details><summary>Font and processor licenses</summary>${data.notices.map(([name,text]:string[])=>'<h3>'+e(name)+'</h3><pre class="license">'+e(text)+'</pre>').join('')}</details></div>`
+}

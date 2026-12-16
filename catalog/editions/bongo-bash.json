@@ -1,0 +1,19 @@
+{
+  "id": "bongo-bash",
+  "title": "Bongo Bash",
+  "platform": "Apple II",
+  "category": "Game",
+  "source": "Magazine Strips p. 26",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=26",
+  "sources": [
+    "Magazine Strips p. 26"
+  ],
+  "programHashes": [
+    "d7f94bacb332803c8833d23c2cad62aa303d89a86867c4c7e29fae3e232b5a9e"
+  ],
+  "edition": "2f8525e0f09841f7a4995515b7fc9c42d63b804cb472f2afd4a9daf435e8f1e0",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": true,
+  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+}

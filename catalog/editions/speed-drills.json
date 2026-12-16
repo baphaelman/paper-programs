@@ -1,0 +1,19 @@
+{
+  "id": "speed-drills",
+  "title": "Speed Drills",
+  "platform": "Apple II",
+  "category": "Learning",
+  "source": "Apple Sampler Library p. 35",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=35",
+  "sources": [
+    "Apple Sampler Library p. 35"
+  ],
+  "programHashes": [
+    "13090070ddc516e3d5063ef22e101c77f2c1c70a8bce22cdbce93efcc7c41689"
+  ],
+  "edition": "4a6e1f8fa2233b4d3451a2a3c1f0d03c3c7039ce89af0395758530fa5d379759",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Check the files and disk commands that this program needs."
+}

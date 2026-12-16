@@ -1,0 +1,19 @@
+{
+  "id": "rotating-fan",
+  "title": "Rotating Fan",
+  "platform": "Apple II",
+  "category": "Art",
+  "source": "Apple Sampler Library p. 21",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=21",
+  "sources": [
+    "Apple Sampler Library p. 21"
+  ],
+  "programHashes": [
+    "e31f1bbd06589a03cbe3881d75a319e4d46675250d91deb2be4d02ea1f0ea605"
+  ],
+  "edition": "97c3f0bbd99718796179ccc676ba75973254d25d8f6ff94e639acb21dbf31837",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "cauzin-demo",
+  "title": "Cauzin Demo",
+  "platform": "Apple II",
+  "category": "Other",
+  "source": "Magazine Strips p. 9",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=9",
+  "sources": [
+    "Magazine Strips p. 10",
+    "Magazine Strips p. 36",
+    "Magazine Strips p. 9"
+  ],
+  "programHashes": [
+    "d8395fb7d0fc627a0bc6828f192b6db305bf96348dcf5ffa8485b3435b780d9d"
+  ],
+  "edition": "32d6229f774c82d9775e6d99a501ced5fc758d22e578732ed80b103112bc245e",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+}

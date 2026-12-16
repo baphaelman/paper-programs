@@ -1,0 +1,19 @@
+{
+  "id": "music-composer",
+  "title": "Music Composer",
+  "platform": "Apple II",
+  "category": "Sound",
+  "source": "Apple Sampler Library p. 32",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=32",
+  "sources": [
+    "Apple Sampler Library p. 32"
+  ],
+  "programHashes": [
+    "7d740a108ba34ae87820f4d5255d387e1fd425fe8ff20508cd380ac991586d6d"
+  ],
+  "edition": "e11c9df2a08f75baf59d831663780bb25912ac969c30cd9b71625dff43c5bb05",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Check how the program uses the computer’s memory and hardware."
+}

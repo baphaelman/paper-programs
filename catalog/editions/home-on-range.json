@@ -1,0 +1,19 @@
+{
+  "id": "home-on-range",
+  "title": "Home On Range",
+  "platform": "Apple II",
+  "category": "Other",
+  "source": "Apple Sampler Library p. 16",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=16",
+  "sources": [
+    "Apple Sampler Library p. 16"
+  ],
+  "programHashes": [
+    "cc017e6eff4adfa40d02c989804eb74cee25f240a8c6eca9f9e9864c0a52327d"
+  ],
+  "edition": "90fe3ebe39d0f3ad81367e9ece8b0f1ae9101950308eead34842a8d3d442603f",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Check how the program uses the computer’s memory and hardware."
+}

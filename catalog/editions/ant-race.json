@@ -1,0 +1,19 @@
+{
+  "id": "ant-race",
+  "title": "Ant Race",
+  "platform": "Apple II",
+  "category": "Game",
+  "source": "Magazine Strips p. 45",
+  "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=45",
+  "sources": [
+    "Magazine Strips p. 45"
+  ],
+  "programHashes": [
+    "f5e3982e6a86bda2f3ca70d98ffc76080cfbeda3f1258e43a33a4b4f4b9fd271"
+  ],
+  "edition": "a594728732c9e6b551f3134e85e0b81ee0e5d614dbd763f2a3847f83f83df453",
+  "permission": "catalog",
+  "status": "wait",
+  "diskMatch": false,
+  "description": "Check the files and disk commands that this program needs."
+}
