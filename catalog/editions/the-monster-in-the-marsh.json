@@ -20,7 +20,7 @@
   "credit": "K-Power Collection · Scholastic · 1984",
   "creditNote": "Apple Sampler Library, printed p. 34.",
   "description": "Get out of the marsh before the monster catches you.",
-  "hint": "Press any key to start. Pick 1, 2 or 3 to move, wait or toss a rock.",
+  "hint": "Press 1 to step, 2 to wait or 3 to toss a rock when offered. Direction keys also take effect immediately.",
   "trial": "The opening led to the original three action choices.",
   "pageRefs": [
     {

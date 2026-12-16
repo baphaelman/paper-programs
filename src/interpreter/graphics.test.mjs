@@ -239,3 +239,19 @@ test('Clearing a smaller window keeps the rest of the display and its inverse ce
  assert.equal(result.mask.slice(0,8),'11111000');
  assert.equal(result.mask.length,result.text.length);
 });
+
+test('Consecutive matching prompts still report the waiting instruction to the host',async()=>{
+ const GET=0xbe;
+ const seen=[];
+ const t=await new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>{task.stop();reject(Error('Prompt timeout'))},2000);
+  const task=runBasic(program([10,GET,'A$'],[20,GET,'B$'],[30,PRINT,'A$;B$']),{
+   onScreen(text,mode,mask,line){
+    if(mode==='key'){
+     seen.push(line);task.send(line===10?'H':'I')
+    }else if(mode==='done'){clearTimeout(timer);resolve(text.trim())}
+   },onError:m=>{clearTimeout(timer);reject(Error(m))}
+  })
+ });
+ assert.deepEqual(seen,[10,20]);assert.equal(t,'HI')
+});

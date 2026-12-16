@@ -20,7 +20,7 @@
   "credit": "Tim Hartnell’s Second Giant Book of Computer Games · Ballantine Books",
   "creditNote": "The program names a book and publisher, without identifying an individual game author.",
   "description": "Race a car by choosing gears, acceleration and braking.",
-  "hint": "Begin in first gear. Press Return after each number. You can change one gear at a time.",
+  "hint": "Start in gear 1. Try 40 for acceleration and 0 for brakes. Press Return after each number.",
   "trial": "We checked a rejected gear change, a stall, a crash and the next turn.",
   "pageRefs": [
     {

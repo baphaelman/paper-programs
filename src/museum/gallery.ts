@@ -1,5 +1,4 @@
-import editorial from '../../catalog/picks.json';
-import {$,entries,local,escape as e,set,download} from '../settings';
+import {$,data,entries,local,escape as e,set,download} from '../settings';
 import {icon} from '../icons';
 import {openShelf,browserStore} from './visits';
 import {artwork} from '../art';
@@ -16,6 +15,7 @@ export function origin(r:any){
 const key='paper-programs.shelf.v1'+(local?'.owner':'');
 const shelf=openShelf(key,entries.map(r=>({id:r.id,runs:playable(r)})),browserStore('localStorage'),browserStore('sessionStorage'));
 const select=$('historyFilter') as HTMLSelectElement;
+const editorial:string[]=data.picks;
 const choices=()=>local?shelf.picks(editorial):editorial;
 const sets=()=>({
  picks:choices(),
@@ -74,7 +74,10 @@ export function galleryStatus(refreshPick=true){
  if(refreshPick)spotlight();
  if(local){
   $('pickTools').hidden=false;
-  set('picksInfo',(shelf.persistent?'Gold stars save local picks. Hearts are private favorites.':'Stars last only in this tab. Use Save picks to keep them.')+' Nothing is published.')
+  const publish=$('publishPicks') as HTMLAnchorElement;
+  publish.hidden=!local.publisher;
+  if(local.publisher)publish.href=local.publisher+'://publish?ids='+encodeURIComponent(counts.picks.join(','));
+  set('picksInfo',shelf.persistent?'Stars stay local until you confirm publication on this Mac. Hearts and notes stay private.':'Stars last only in this tab. Use Save picks to keep a copy.')
  }
  set('seenCount',shelf.seen.length+' of '+entries.length+' seen');
  const meter=$('seenMeter') as HTMLProgressElement;meter.max=entries.length;meter.value=shelf.seen.length;
@@ -97,7 +100,7 @@ export function galleryStatus(refreshPick=true){
 }
 export function emptyLabel(){
  if(sets()[visit].length)return 'No matches. Try another title or clear the filters.';
- return {picks:'Use a gold star to add a program to Curator’s Picks.',favorites:'Tap the heart on a program to save it here.',notes:'Open a program and choose Note to leave a reminder for yourself.',new:'You’re up to date. When you return, look here for new editions and newly playable programs.',unseen:'You’ve visited the whole collection.',seen:'Open a program to start your history.',all:'No matching entries.'}[visit]
+ return {picks:local?'Use a gold star to add a program to Curator’s Picks.':'The next selection is coming soon.',favorites:'Tap the heart on a program to save it here.',notes:'Open a program and choose Note to leave a reminder for yourself.',new:'You’re up to date. When you return, look here for new editions and newly playable programs.',unseen:'You’ve visited the whole collection.',seen:'Open a program to start your history.',all:'No matching entries.'}[visit]
 }
 function spotlight(){
  const id=choices()[0];
@@ -107,7 +110,7 @@ function spotlight(){
  const pick=entries.find(r=>r.id===id);
  const priorHeight=box.getBoundingClientRect().height;
  if(priorHeight)box.style.minHeight=priorHeight+'px';
- if(!pick){box.innerHTML='<p class="callout">Use a star on a program to feature it here.</p>';return}
+ if(!pick){box.innerHTML='<p class="callout">'+(local?'Use a gold star to feature a program here.':'The next curator’s selection is coming soon.')+'</p>';return}
  const description=id==='pyramid'?'Press Return at READY and watch a line drawing start to spin.':pick.description;
  box.innerHTML=`<a class="housePick" href="#item/${id}" data-open="${id}"><div>${artwork(id,pick.category)}</div>
  <section><span class="mono">${icon('pick')} Curator’s pick</span><h2>${e(pick.title)} ${icon('right')}</h2>
@@ -119,7 +122,13 @@ export function setupGallery(onChange:(reset?:boolean)=>void){
  $('picks').onclick=()=>{visit=visit==='picks'?'all':'picks';onChange(true)};
  if(local){
   const file=$('picksFile') as HTMLInputElement;
-  $('savePicks').onclick=()=>download('paper-programs-picks.json',new TextEncoder().encode(JSON.stringify(choices(),null,2)+'\n'),'application/json');
+  $('publishPicks').onclick=()=>{
+   set('picksInfo','Open Paper Programs Publisher if asked. Check the order and confirm on your Mac.')
+  };
+  $('savePicks').onclick=()=>{
+   download('paper-programs-picks.json',new TextEncoder().encode(JSON.stringify(choices(),null,2)+'\n'),'application/json');
+   set('picksInfo','Save picks downloads a backup. Use Publish picks on this Mac to update the site.')
+  };
   $('loadPicks').onclick=()=>file.click();
   file.onchange=async()=>{
    const f=file.files?.[0];file.value='';if(!f)return;

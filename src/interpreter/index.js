@@ -460,7 +460,7 @@ function createMachine(bytes, devices) {
     calls = 0;
     const line = code[index];
     if (devices.pollKeys && (line.part.includes('PEEK') || line.part[0] === 'WAIT')) {
-      if (keyLatch < 128 || polled.has(index)) {waiting = {key:true,poll:true};return;}
+      if (keyLatch < 128 || polled.has(index)) {waiting = {key:true,poll:true,number:line.number};return;}
       polled.add(index);
     }
     index++;
@@ -474,7 +474,7 @@ function createMachine(bytes, devices) {
           // one-off test during animation keeps running without blocking.
           const checkingKey = poll && tokens[pos-3] === '<' && tokens[pos-2] === '128';
           const target = count();
-          if (checkingKey && target === line.number) waiting = {key:true,poll:true};
+          if (checkingKey && target === line.number) waiting = {key:true,poll:true,number:line.number};
           go(target);return;
         }
       } else check(peek() === 'GOTO');
@@ -642,7 +642,7 @@ function createMachine(bytes, devices) {
     tone:()=>tone,takeTone(){const pulse = tone;tone = null;return pulse;},
     pace:()=>slow,
     escape(){keyLatch = 155;},
-    line:()=>code[index-1]?.number,
+    line:()=>waiting?.number??code[index-1]?.number,
     screen:()=>tty.render(!!waiting && !waiting.poll),
     mode:()=>tty.returning() ? 'done' : waiting ? (waiting.key ? 'key' : 'line') : index >= code.length ? 'done' : 'running'
   };
@@ -695,9 +695,13 @@ export function runBasic(bytes,{onScreen,onError,onGraphics,delayScale=1,printer
       }
       if (ended) return;
       const {text,inverse}=m.screen();
-      if (text+inverse+status!==display) {
-        display=text+inverse+status;
-        onScreen(text,status,inverse);
+      // Report the exact waiting instruction even if consecutive questions
+      // have identical text. A program can reuse the same INPUT prompt.
+      const line=(status==='key'||status==='line') ? m.line() : undefined;
+      const signature=text+inverse+status+(line??'');
+      if (signature!==display) {
+        display=signature;
+        onScreen(text,status,inverse,line);
       }
       if (waits && onDelay) onDelay(waits);
       const pulse=m.takeTone();

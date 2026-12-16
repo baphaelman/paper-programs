@@ -31,7 +31,7 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "000000e20d54454c4543545201000000",
-  "hint": "Enter a number and press Return. Choose an operation with its letter and press Return again.",
+  "hint": "Use a whole number up to nine digits. Choose an operation by letter. Press Return after each entry.",
   "player": "graphics",
   "trial": "We started at 12, added 3, subtracted 1, doubled the result and divided by 4. The abacus showed 7. Clear and quit also worked."
 }

@@ -3,6 +3,8 @@ import {$,set,show,download,escape as esc} from '../settings';
 import {speakerPort} from '../speaker/index';
 import {soundSwitch} from '../speaker/browser';
 import {icon} from '../icons';
+import {promptGuide} from './prompts';
+import {inkCode,makePalette} from './ink';
 
 type Picture={width:number,height:number,rgba:Uint8ClampedArray,mixed:boolean};
 const autoDraw=new Set(['albers','kaleidoscope','black-mask','slinky','rotating-fan','big-zeez','compuglory','moire']);
@@ -14,14 +16,19 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
  const pyramid=r.id==='pyramid',colors=r.id==='r-for-red';
  const hasSound=['r-for-red','hour-glass','bubble-sort'].includes(r.id);
  const returnKey=!!files;
+ const brush=r.id==='paint-brush',triangle=r.id==='triangle';
  const stopKey=r.id==='moire'?'\x1b':r.id==='i-ching'?'\x03':'';
  const reset=`<button id="runAgain" type="button" class="secondary" title="Restart program">${icon('reset')} Restart</button>`;
  const keyForm=`<form id="keyboard"><input id="line" type="text" aria-label="Type an answer" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="Type your answer">
- <button class="cta" id="submitLine" type="submit">Return</button>${reset}</form>`;
+ <button class="cta" id="submitLine" type="submit">Return</button><span id="directKey" hidden>One key</span><span id="choicesYN" hidden><button type="button" class="secondary">Y</button><button type="button" class="secondary">N</button></span>${reset}</form>`;
  player.innerHTML=`<div class="monitorText" role="group" aria-label="Program screen" tabindex="0"><div class="appleDisplay">
  <canvas id="picture" aria-label="${esc(r.description)}" role="img" hidden></canvas>
  <pre id="console" aria-live="polite"></pre>
  ${printer?'<pre hidden id="paperOutput" tabindex="0" aria-label="Printer output"></pre>':''}</div></div>
+ ${printer?`<div class="printerTools"><div class="tabs" role="group" aria-label="Display"><button id="monitor" aria-pressed="true">Screen</button><button id="paper" aria-pressed="false" disabled>Paper</button></div>
+ <button id="paperZoom" class="quiet" disabled>Enlarge</button><button id="savePaper" class="quiet" disabled>Save printout ${icon('down')}</button></div>`:''}
+ <p id="keyMode" class="controlsHelp instantGuide" role="status"></p>
+ ${brush||triangle?'<div id="inkNumbers" class="'+(brush?'lores':'hires')+'"></div>':''}
  ${auto||pyramid?'':keyForm}
  ${colors?'<div id="colorKeys" role="group" aria-label="Color sequence controls"></div>':''}
  ${art?`<div class="drawActions">
@@ -30,9 +37,6 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
  ${hasSound?'<button id="toneSwitch" class="secondary">Sound off</button>':''}
  ${stopKey?`<button id="endArt" class="secondary">${r.id==='moire'?'Esc':'Ctrl+C'}</button>`:''}
  ${auto||pyramid?reset:''}</div>`:''}
- ${printer?`<div class="printerTools"><div class="tabs" role="group" aria-label="Display"><button id="monitor" aria-pressed="true">Screen</button><button id="paper" aria-pressed="false" disabled>Paper</button></div>
- <button id="paperZoom" class="quiet" disabled>Enlarge</button><button id="savePaper" class="quiet" disabled>Save printout ${icon('down')}</button></div>`:''}
- <p id="keyMode" class="controlsHelp" role="status"></p>
  <div class="afterScreen">${intro?'<button id="switchPart" class="secondary">Original introduction</button>':''}<button class="quiet" id="listing">Save readable listing ${icon('down')}</button></div>`;
  const screen=$('console'),picture=$('picture') as HTMLCanvasElement;
  const sound=hasSound?soundSwitch($('toneSwitch') as HTMLButtonElement):undefined;
@@ -45,7 +49,19 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
  const zoom=$('paperZoom') as HTMLButtonElement;
  const sheet=$('paperOutput');
  let state='running',last='',mask='',paused=false,paperText='',printed=false,inIntro=false;
- let session:ReturnType<typeof runBasic>,ended=false;
+ let session:ReturnType<typeof runBasic>,ended=false,question=0;
+ const inks:ReturnType<typeof makePalette>|null=(brush||triangle)?makePalette($('inkNumbers'),triangle,n=>{
+  if(!colorQuestion()&&!(brush&&question===550))return;
+  entry.value='';entry.removeAttribute('aria-invalid');inks?.show(n);
+  send((brush&&question===550?'P\r':'')+n+'\r');
+  takeFocus()
+ }):null;
+ function colorQuestion(){return brush&&question===1520||triangle&&question===80}
+ const guide=()=>!inIntro&&question?promptGuide(r.id,question,last):undefined;
+ if(entry){
+  entry.setAttribute('aria-describedby','keyMode');
+  for(const b of $('choicesYN').querySelectorAll('button'))b.onclick=()=>{send(b.textContent!);takeFocus()}
+ }
  const takeFocus=()=>{if(matchMedia('(pointer:fine)').matches)(entry||group).focus({preventScroll:true})};
  function setPaper(value:boolean){
   printed=value;zoom.disabled=!value;
@@ -56,9 +72,18 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
  function controls(){
   if(ended)return;
   const ready=!paused&&['line','key'].includes(state);
+  const cue=guide();
+  inks?.enabled(ready&&(colorQuestion()||brush&&question===550));
   if(!auto&&!pyramid){
    entry.readOnly=!ready||printed;submit.disabled=!ready||printed;
    entry.placeholder=printed?'Viewing paper':state==='key'?'Press a key':state==='done'?'Finished':state==='running'?'Please wait':'Type your answer';
+   const oneKey=state==='key'&&!!cue?.keys;
+   show('choicesYN',oneKey&&cue?.keys==='YN');
+   show('directKey',oneKey&&cue?.keys!=='YN');
+   show('submitLine',!oneKey);
+   for(const b of $('choicesYN').querySelectorAll('button'))b.disabled=!ready||printed;
+   if(ready&&!printed&&cue?.example)entry.placeholder=cue.example;
+   entry.inputMode=colorQuestion()||oneKey&&/^\d+$/.test(cue?.keys??'')?'numeric':'text';
    set('submitLine',state==='key'&&!returnKey?'Space':'Return')
   }
   if(art){
@@ -89,8 +114,8 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
   const done=files?'Your results stay on screen. Choose Restart to try again.':'Program finished. Choose Restart for another run.';
   const text=paused?'Paused. Choose Resume to continue.':printed?
    'Paper preview. You can scroll or save the printout. Nothing goes to a real printer.':
-   ({key,line,running:pyramid&&!picture.hidden?'Change the speed, or pause to inspect a single angle.':art?first:'Working…',done} as Record<string,string>)[state];
-  set('keyMode',printer&&paperText&&!printed?'Printout ready. Choose Paper to see it. '+(state==='done'?'':text):text)
+   (ready&&cue?cue.text:({key,line,running:pyramid&&!picture.hidden?'Change the speed, or pause to inspect a single angle.':art?first:'Working…',done} as Record<string,string>)[state]);
+  set('keyMode',printer&&paperText&&!printed&&state==='done'?'Printout ready. Choose Paper to see it.':text)
  }
  function renderText(){
   const mixed=screen.classList.contains('lastFour');
@@ -142,7 +167,8 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
   const program=part?files?.get(part):main;
   if(!program){fail('This printing is missing its companion');return}
   inIntro=!!part&&part===intro;
-  last=mask=paperText='';paused=false;state='running';
+  last=mask=paperText='';paused=false;state='running';question=0;
+  inks?.show(-1);entry?.removeAttribute('aria-invalid');
   freezeFirst=art&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(entry)entry.value='';
   screen.textContent='';onGraphics(null);
@@ -162,7 +188,8 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
     if(r.id==='algebra'&&name===intro)return;
     start(name)
    }:undefined,
-   onScreen:(text:string,mode:string,inverse:string)=>{
+   onScreen:(text:string,mode:string,inverse:string,lineNumber?:number)=>{
+    question=lineNumber??0;
     if(last!==text||mask!==inverse){last=text;mask=inverse;renderText()}
     state=mode;
     if(printer&&state==='done'&&paperText)setPaper(true);
@@ -210,10 +237,29 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
  }
  if(selector)selector.onclick=()=>{start(inIntro?undefined:intro);takeFocus()};
  if(!auto&&!pyramid){
-  entry.oninput=()=>{if(state==='key'&&entry.value){const s=entry.value;entry.value='';send(s[0])}};
+  entry.oninput=()=>{
+   if(entry.hasAttribute('aria-invalid')){entry.removeAttribute('aria-invalid');controls()}
+   if(state==='key'&&entry.value){const s=entry.value;entry.value='';send(s[0])}};
   $('keyboard').onsubmit=evt=>{
    evt.preventDefault();
    if(!['line','key'].includes(state)||printed||paused)return;
+   function retry(message:string){
+    set('keyMode',message);entry.setAttribute('aria-invalid','true');
+    entry.focus({preventScroll:true});entry.select()
+   }
+   if(state==='key'&&guide()?.keys)return;
+   if(colorQuestion()){
+    const number=inkCode(entry.value,triangle?7:15);
+    if(number===undefined)return retry(triangle?'Use one number from 0 to 7. Try 2 for violet or 6 for blue.':'Use one number from 0 to 15. Try 1 for crimson or choose a color above.');
+    inks?.show(number)
+   }
+   if(state==='line'){
+    const value=entry.value.trim();
+    if(r.id==='love'&&question===60&&(!value||value.includes(',')||value.length>60))return retry('Enter a message of 1–60 characters, without commas. Then press Return.');
+    if(r.id==='electric-abacus'&&[710,2000].includes(question)&&/^\d{10,}$/.test(value))return retry('Use no more than nine digits. Shorten the number and press Return.');
+    if(r.id==='sheep-station'&&question===480&&Number(value)===666)return retry('That value traps the original in a loop. Enter a different number of kilograms.');
+   }
+   entry.removeAttribute('aria-invalid');
    send(state==='key'?(returnKey?'\r':' '):entry.value+'\r');entry.value='';entry.focus({preventScroll:true})
   }
  }

@@ -64,7 +64,7 @@
     },
     "dateNote": "The lesson credits CBS Software and displays a 1984 copyright notice.",
     "stripHeader": "000000e80f074144442e494e81000000",
-    "hint": "Type a name, then press Return. Choose Y for instructions or N to set up your own sums.",
+    "hint": "Enter a name and press Return. Y shows instructions. N goes to practice. The sampler always uses a 3 by 3 sum.",
     "player": "text",
     "trial": "The example accepted digits and a carry. In practice, the lesson responded to a wrong answer and showed the error report on request."
   },
@@ -917,7 +917,7 @@
     "credit": "Enter · June 1984",
     "creditNote": "Apple Sampler Library, printed p. 38. Illustration by Kurt Vargo.",
     "description": "Shift letters by a number to disguise a message.",
-    "hint": "Choose 1 or 2, then Return. Enter a whole number and then your message, each followed by Return.",
+    "hint": "Choose 1 to encode or 2 to decode. Enter an integer key, then a message without commas. Press Return after each answer.",
     "trial": "With a shift of 4 the original transformed HELLO into LIPPS.",
     "pageRefs": [
       {
@@ -1329,7 +1329,7 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "000000e20d54454c4543545201000000",
-    "hint": "Enter a number and press Return. Choose an operation with its letter and press Return again.",
+    "hint": "Use a whole number up to nine digits. Choose an operation by letter. Press Return after each entry.",
     "player": "graphics",
     "trial": "We started at 12, added 3, subtracted 1, doubled the result and divided by 4. The abacus showed 7. Clear and quit also worked."
   },
@@ -1373,7 +1373,7 @@
     },
     "dateNote": "Tim Hartnell’s Giant Book of Computer Games, first published in Britain in 1983 is the source credited in the sampler.",
     "stripHeader": "0000003a05e746415354455201000000",
-    "hint": "Press a key to begin, then enter four digits and press Return. You get eight guesses.",
+    "hint": "Press a key, then guess four digits from 1 to 9. Repeats are allowed. Press Return for each of eight guesses.",
     "player": "text",
     "trial": "The introduction promises nine tries. The actual loop ends at eight. We checked an incomplete guess and played to the end."
   },
@@ -1471,7 +1471,7 @@
     "credit": "Tim Hartnell’s Second Giant Book of Computer Games · Ballantine Books",
     "creditNote": "The program names a book and publisher, without identifying an individual game author.",
     "description": "Race a car by choosing gears, acceleration and braking.",
-    "hint": "Begin in first gear. Press Return after each number. You can change one gear at a time.",
+    "hint": "Start in gear 1. Try 40 for acceleration and 0 for brakes. Press Return after each number.",
     "trial": "We checked a rejected gear change, a stall, a crash and the next turn.",
     "pageRefs": [
       {
@@ -1873,7 +1873,7 @@
     "credit": "Tim Hartnell’s Second Giant Book of Computer Games · Ballantine Books",
     "creditNote": "Apple Sampler Library, printed p. 21.",
     "description": "Shift a row to move through the numbered levels.",
-    "hint": "Choose a row with a single key from 1 to 8. Follow the next prompt for how far to shift it.",
+    "hint": "Press a row number from 1 to 8, then a single digit to shift left. Both take effect immediately.",
     "trial": "Choosing level 2 produced a new prompt for the move.",
     "pageRefs": [
       {
@@ -2124,7 +2124,7 @@
     },
     "dateNote": "The Best of Creative Computing, volume 1 is the source credited in the sampler.",
     "stripHeader": "000000b405384c4f56452e5301000000",
-    "hint": "Type a short message and press Return, then press any key. The printer here is a paper preview.",
+    "hint": "Type 1–60 characters without commas and press Return. A key sends the design to the paper preview.",
     "player": "printer",
     "trial": "A six-letter message filled all 36 rows of the design on the simulated printer."
   },
@@ -2664,7 +2664,7 @@
     },
     "dateNote": "The BASIC Apple IIc, by Gary Cornell and William Abikoff is the source credited in the sampler.",
     "stripHeader": "0000008a06835041494e544201000000",
-    "hint": "Enter S and press Return to start. Move with U, D, L or R. Use P to paint, then enter a color number.",
+    "hint": "Type S and press Return to start. P asks for a color. Pick a swatch or enter 0–15 and press Return. 1 is crimson.",
     "player": "graphics"
   },
   {
@@ -2756,7 +2756,7 @@
     },
     "dateNote": "The BASIC Apple IIc, by Gary Cornell and William Abikoff is the source credited in the sampler.",
     "stripHeader": "0000001c064e504f4c41522e01000000",
-    "hint": "Press any key, then answer Y or N. Choose a pattern with one digit.",
+    "hint": "Press a key, then choose Y or N for complexity. Set the drawing speed from 0 (fast) to 9 (slow).",
     "player": "graphics",
     "trial": "We chose a pattern and followed the drawing to the next key prompt."
   },
@@ -3140,7 +3140,7 @@
     "credit": "Tim Hartnell’s Second Giant Book of Computer Games · Ballantine Books",
     "creditNote": "Apple Sampler Library, printed p. 19 and the program’s opening credit.",
     "description": "Manage a farm’s land, sheep, grain and cash.",
-    "hint": "Enter whole numbers and press Return. The program accepts 666 for help and 999 to quit.",
+    "hint": "Use whole numbers and Return. At the first land prompt, 666 shows help and 999 quits.",
     "trial": "Declining to buy land brought up the option to sell.",
     "pageRefs": [
       {
@@ -3570,7 +3570,7 @@
     },
     "dateNote": "Computer Programs for Amateur Radio is the source credited in the sampler.",
     "stripHeader": "00000030104f53554e52495301000000",
-    "hint": "Press Y for a paper copy or N for the screen. Enter each pair of numbers with a comma.",
+    "hint": "Press Y for a paper copy or N for the screen. Give coordinates as degrees,minutes. Use minus signs for south and east.",
     "player": "printer",
     "trial": "We compared the five-day table on screen with the printer output. The program labels its own times. Treat the results as a historical demonstration."
   },
@@ -3713,7 +3713,7 @@
     },
     "dateNote": "The Apple Program Factory by George Stewart is the source credited in the sampler.",
     "stripHeader": "000000f407db54454c45504801000000",
-    "hint": "Choose 1 to turn a name into digits or 2 for the reverse. Use Return for the screen or slot 1 for paper. Start with a short number.",
+    "hint": "Enter 1 for names or 2 for numbers. Try a short number like 23. At the printer prompt, Return selects the screen.",
     "player": "printer",
     "trial": "A name produced a number. Going the other way, two digits gave nine letter pairs on paper. Only the screen and the paper preview are connected."
   },
@@ -3739,7 +3739,7 @@
     "credit": "Computers for Sea & Sky · Creative Computing Press",
     "creditNote": "Apple Sampler Library, printed p. 62 and the program’s opening credit.",
     "description": "Convert temperatures between four scales.",
-    "hint": "Pick a scale with one number. Type a temperature and press Return.",
+    "hint": "Press a number to choose a scale. Then enter a temperature without the degree sign and press Return.",
     "trial": "The program converted 100 degrees Celsius to 212 degrees Fahrenheit.",
     "pageRefs": [
       {
@@ -3795,7 +3795,7 @@
     "credit": "K-Power Collection · Scholastic · 1984",
     "creditNote": "Apple Sampler Library, printed p. 34.",
     "description": "Get out of the marsh before the monster catches you.",
-    "hint": "Press any key to start. Pick 1, 2 or 3 to move, wait or toss a rock.",
+    "hint": "Press 1 to step, 2 to wait or 3 to toss a rock when offered. Direction keys also take effect immediately.",
     "trial": "The opening led to the original three action choices.",
     "pageRefs": [
       {
@@ -3977,7 +3977,7 @@
     },
     "dateNote": "The BASIC Apple IIc, by Gary Cornell and William Abikoff is the source credited in the sampler.",
     "stripHeader": "000000ac0378545249414e4701000000",
-    "hint": "Press a key. Choose spacing, color and size, pressing Return after each. Press a key to draw.",
+    "hint": "Choose spacing (try 0.15), a color code (2 is violet, 6 is blue) and a size above 10. Press Return after each.",
     "player": "graphics",
     "trial": "We tried .15, 2 and 25. All 7,680 bytes of the finished picture matched an Apple II run."
   },
@@ -4179,7 +4179,7 @@
     },
     "dateNote": "More BASIC Computer Games, edited by David H. Ahl is the source credited in the sampler.",
     "stripHeader": "0000002d0fbb574f52442e5301000000",
-    "hint": "Try an 80-column printer, a 12 by 12 puzzle and three short words. Press a key for each printout.",
+    "hint": "Try an 80-column printer, then enter width and length separately. A period ends the word list. Press a key per printout.",
     "player": "printer",
     "trial": "The program printed a puzzle, a word list and a separate answer key. We also tried a puzzle without an answer key."
   }

@@ -31,7 +31,7 @@
   },
   "dateNote": "The BASIC Apple IIc, by Gary Cornell and William Abikoff is the source credited in the sampler.",
   "stripHeader": "000000ac0378545249414e4701000000",
-  "hint": "Press a key. Choose spacing, color and size, pressing Return after each. Press a key to draw.",
+  "hint": "Choose spacing (try 0.15), a color code (2 is violet, 6 is blue) and a size above 10. Press Return after each.",
   "player": "graphics",
   "trial": "We tried .15, 2 and 25. All 7,680 bytes of the finished picture matched an Apple II run."
 }

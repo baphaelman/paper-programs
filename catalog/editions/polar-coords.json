@@ -31,7 +31,7 @@
   },
   "dateNote": "The BASIC Apple IIc, by Gary Cornell and William Abikoff is the source credited in the sampler.",
   "stripHeader": "0000001c064e504f4c41522e01000000",
-  "hint": "Press any key, then answer Y or N. Choose a pattern with one digit.",
+  "hint": "Press a key, then choose Y or N for complexity. Set the drawing speed from 0 (fast) to 9 (slow).",
   "player": "graphics",
   "trial": "We chose a pattern and followed the drawing to the next key prompt."
 }

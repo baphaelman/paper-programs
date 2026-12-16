@@ -31,7 +31,7 @@
   },
   "dateNote": "The Best of Creative Computing, volume 1 is the source credited in the sampler.",
   "stripHeader": "000000b405384c4f56452e5301000000",
-  "hint": "Type a short message and press Return, then press any key. The printer here is a paper preview.",
+  "hint": "Type 1–60 characters without commas and press Return. A key sends the design to the paper preview.",
   "player": "printer",
   "trial": "A six-letter message filled all 36 rows of the design on the simulated printer."
 }

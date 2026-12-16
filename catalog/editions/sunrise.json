@@ -31,7 +31,7 @@
   },
   "dateNote": "Computer Programs for Amateur Radio is the source credited in the sampler.",
   "stripHeader": "00000030104f53554e52495301000000",
-  "hint": "Press Y for a paper copy or N for the screen. Enter each pair of numbers with a comma.",
+  "hint": "Press Y for a paper copy or N for the screen. Give coordinates as degrees,minutes. Use minus signs for south and east.",
   "player": "printer",
   "trial": "We compared the five-day table on screen with the printer output. The program labels its own times. Treat the results as a historical demonstration."
 }

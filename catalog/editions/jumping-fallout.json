@@ -20,7 +20,7 @@
   "credit": "Tim Hartnell’s Second Giant Book of Computer Games · Ballantine Books",
   "creditNote": "Apple Sampler Library, printed p. 21.",
   "description": "Shift a row to move through the numbered levels.",
-  "hint": "Choose a row with a single key from 1 to 8. Follow the next prompt for how far to shift it.",
+  "hint": "Press a row number from 1 to 8, then a single digit to shift left. Both take effect immediately.",
   "trial": "Choosing level 2 produced a new prompt for the move.",
   "pageRefs": [
     {

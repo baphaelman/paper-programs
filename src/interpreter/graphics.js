@@ -1,7 +1,7 @@
 // Apple II display state only. No address space, executable data or ROM.
 // The first 40 lines of GR and the first 160 of HGR are visible in mixed
 // mode. A host overlays the bottom four text rows on the same 4:3 screen.
-const palette = [
+export const palette = [
   [0,0,0],[227,30,96],[96,78,189],[255,68,253],[0,163,96],[156,156,156],[20,207,253],[208,195,255],
   [96,114,3],[255,106,60],[156,156,156],[255,160,208],[20,245,60],[208,221,141],[114,255,208],[255,255,255]
 ];

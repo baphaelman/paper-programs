@@ -31,7 +31,7 @@
   },
   "dateNote": "The Apple Program Factory by George Stewart is the source credited in the sampler.",
   "stripHeader": "000000f407db54454c45504801000000",
-  "hint": "Choose 1 to turn a name into digits or 2 for the reverse. Use Return for the screen or slot 1 for paper. Start with a short number.",
+  "hint": "Enter 1 for names or 2 for numbers. Try a short number like 23. At the printer prompt, Return selects the screen.",
   "player": "printer",
   "trial": "A name produced a number. Going the other way, two digits gave nine letter pairs on paper. Only the screen and the paper preview are connected."
 }

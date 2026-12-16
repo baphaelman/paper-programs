@@ -20,7 +20,7 @@
   "credit": "Tim Hartnell’s Second Giant Book of Computer Games · Ballantine Books",
   "creditNote": "Apple Sampler Library, printed p. 19 and the program’s opening credit.",
   "description": "Manage a farm’s land, sheep, grain and cash.",
-  "hint": "Enter whole numbers and press Return. The program accepts 666 for help and 999 to quit.",
+  "hint": "Use whole numbers and Return. At the first land prompt, 666 shows help and 999 quits.",
   "trial": "Declining to buy land brought up the option to sell.",
   "pageRefs": [
     {

@@ -23,6 +23,7 @@ for(const item of Object.values(facsimiles))for(const strip of item.strips){
 }
 facsimiles.pennants={label:'Paper Programs · 2026',caption:'Our own BASIC example, drawn as one working Softstrip.',strips:[{uri:'data:image/png;base64,'+b64('assets/pennants.png'),width:408,height:1890}]};
 const siteData={
+ picks:object('catalog/picks.json'),
  facsimiles,
  entries:readdirSync('catalog/editions').filter(n=>n.endsWith('.json')).sort().map(n=>object('catalog/editions/'+n)),
  track:object('music/track.json'), audio:b64('music/track.mp3'),

@@ -38,7 +38,7 @@
   },
   "dateNote": "Tim Hartnell’s Giant Book of Computer Games, first published in Britain in 1983 is the source credited in the sampler.",
   "stripHeader": "0000003a05e746415354455201000000",
-  "hint": "Press a key to begin, then enter four digits and press Return. You get eight guesses.",
+  "hint": "Press a key, then guess four digits from 1 to 9. Repeats are allowed. Press Return for each of eight guesses.",
   "player": "text",
   "trial": "The introduction promises nine tries. The actual loop ends at eight. We checked an incomplete guess and played to the end."
 }

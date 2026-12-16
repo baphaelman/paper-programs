@@ -20,7 +20,7 @@
   "credit": "Enter · June 1984",
   "creditNote": "Apple Sampler Library, printed p. 38. Illustration by Kurt Vargo.",
   "description": "Shift letters by a number to disguise a message.",
-  "hint": "Choose 1 or 2, then Return. Enter a whole number and then your message, each followed by Return.",
+  "hint": "Choose 1 to encode or 2 to decode. Enter an integer key, then a message without commas. Press Return after each answer.",
   "trial": "With a shift of 4 the original transformed HELLO into LIPPS.",
   "pageRefs": [
     {

@@ -31,7 +31,7 @@
   },
   "dateNote": "More BASIC Computer Games, edited by David H. Ahl is the source credited in the sampler.",
   "stripHeader": "0000002d0fbb574f52442e5301000000",
-  "hint": "Try an 80-column printer, a 12 by 12 puzzle and three short words. Press a key for each printout.",
+  "hint": "Try an 80-column printer, then enter width and length separately. A period ends the word list. Press a key per printout.",
   "player": "printer",
   "trial": "The program printed a puzzle, a word list and a separate answer key. We also tried a puzzle without an answer key."
 }
