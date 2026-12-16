@@ -3,7 +3,7 @@ import {concert,pcDemo,runTitle,readBasic,savedTitle} from './play';
 import {artwork} from '../art';
 import {available} from '../sampler/index';
 import {icon} from '../icons';
-import {mountSource,external,headerGraphic} from '../print/view';
+import {mountSource,external} from '../print/view';
 import {printInfo,localPages,stored} from '../print/sources';
 
 const query=$('search') as HTMLInputElement,computer=$('system') as HTMLSelectElement,genre=$('genre') as HTMLSelectElement;
@@ -81,7 +81,7 @@ export function list(subset?:string){
  $('shelf').innerHTML=results.slice(start,start+count).map(r=>{
   const [cls,s]=badge(r),p=first(r);
   return `<a class="entryRow" href="${jump(r)}" data-open="${r.id}">
-   <div class="yearBlock"><span>Printed</span><b>${e(year(r))||'—'}</b>${r.stripHeader?headerGraphic(r.stripHeader):data.facsimiles[r.id]?'<span class="miniPrint"><img alt="" src="'+data.facsimiles[r.id].strips[0].uri+'"></span>':''}</div>
+   <div class="editionThumb">${artwork(r.id,r.category)}<span class="printYear"><span>Printed</span> <b>${e(year(r))||'—'}</b></span></div>
    <div class="rowTitle"><h3>${e(r.title)}</h3><p>${e(r.description)}</p><small>${e(origin(r))}</small></div>
    <div class="origin"><b>${e(r.platform)}</b>${e(p.publication)}</div>
    <span class="pill ${cls}">${s}${icon('right')}</span></a>`
