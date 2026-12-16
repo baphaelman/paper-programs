@@ -37,5 +37,19 @@
       "caption": "One printed strip contains Codes Master."
     }
   ],
-  "barcodeCount": 1
+  "barcodeCount": 1,
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "38",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=19"
+    }
+  ],
+  "dated": {
+    "year": 1984,
+    "label": "Earlier publication"
+  },
+  "dateNote": "Credited to the June 1984 issue of Enter.",
+  "stripHeader": "000000b00352434f4445532e01000000"
 }

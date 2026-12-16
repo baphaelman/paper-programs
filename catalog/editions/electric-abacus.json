@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Check how the program uses the computer’s memory and hardware."
+  "description": "Watch beads move across an abacus as you add, subtract, multiply or divide.",
+  "printings": [
+    {
+      "publication": "Nibble",
+      "printed": "May 1986",
+      "page": "Clipping 47",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=47"
+    }
+  ],
+  "author": "Paul Raymer",
+  "dated": {
+    "year": 1982,
+    "label": "Program copyright"
+  },
+  "dateNote": "The recovered program carries this copyright year.",
+  "stripHeader": "000000e20d54454c4543545201000000",
+  "review": "Check how the program uses the computer’s memory and hardware."
 }

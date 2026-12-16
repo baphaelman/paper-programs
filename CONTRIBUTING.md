@@ -51,6 +51,12 @@ For a reprint with identical files, add the source to the existing record. Use s
 
 Status describes evidence. `wait` means review is pending, `trial` records a short interaction, `tested` records a deeper check and `music` identifies a music study. All four use `catalog` permission. An `archive` record must have `public-domain` or `redistributable` permission, an original notice, an evidence link and a matching archive file. A distribution notice can allow copying without allowing changes. The project’s MIT license applies to its own code. Preserve third-party terms and credit.
 
+## Dating a printing
+
+The printing date is the date visible on the magazine or booklet. For an earlier credit, give the year and say exactly what the year dates. For example, [Mugwump](catalog/editions/mugwump.json) links a 1978 source book to a 1985 printed edition. These do not establish the year of the Apple II port. [Algebra](catalog/editions/algebra.json) has a separate program copyright notice.
+
+In an edition record, `printings` lists publication, printed date, page and URL. The optional `dated` object records a year and label. Use `dateNote` for relevant caveats, `author` only for a supported credit and `review` for work that remains. A new lead can omit these fields. Maintainers add [measured locations](src/print/README.md) separately after comparing the actual page. The optional `stripHeader` covers only the 16-byte header. Never attach the payload for a restricted file.
+
 ## Checking a contribution
 
 With Node.js 20 or newer, run `node tools/check-catalog.mjs` from the repository root. This offline check uses no extra packages. It checks fields, flags repeated IDs and file sets, checks page coordinates and verifies archived bytes. A human still needs to confirm the source, rights and historical claims.

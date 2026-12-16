@@ -37,5 +37,19 @@
       "caption": "One printed strip contains Jumping Fallout."
     }
   ],
-  "barcodeCount": 1
+  "barcodeCount": 1,
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "21",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=10"
+    }
+  ],
+  "dated": {
+    "year": 1985,
+    "label": "Source book"
+  },
+  "dateNote": "Tim Hartnell’s Second Giant Book of Computer Games is the source credited in the sampler.",
+  "stripHeader": "0000006a06e04a554d50494e01000000"
 }

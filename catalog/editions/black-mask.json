@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Check how the program uses the computer’s memory and hardware."
+  "description": "A black mask fills the screen with eyes that dart back and forth and sometimes cross.",
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "33",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=16"
+    }
+  ],
+  "author": "Joey Latimer",
+  "dated": {
+    "year": 1984,
+    "label": "Earlier publication"
+  },
+  "dateNote": "The program names the October 1984 issue of Family Computing. The page also cites its 1985 anthology.",
+  "stripHeader": "000000650438424c41434b2e01000000",
+  "review": "Check how the program uses the computer’s memory and hardware."
 }

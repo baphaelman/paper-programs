@@ -57,5 +57,25 @@
     }
   ],
   "barcodeCount": 1,
-  "trial": "The timer completed all eight tests. A minute took about 68 seconds at the original speed."
+  "trial": "The timer completed all eight tests. A minute took about 68 seconds at the original speed.",
+  "printings": [
+    {
+      "publication": "Nibble",
+      "printed": "May 1986",
+      "page": "Clipping 48",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=48"
+    },
+    {
+      "publication": "Nibble",
+      "printed": "June 1986",
+      "page": "Clipping 37",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=37"
+    }
+  ],
+  "dated": {
+    "year": 1982,
+    "label": "Program copyright"
+  },
+  "dateNote": "The instruction file credits Nibble, volume 3, number 5. Both 1986 printings contain the same program.",
+  "stripHeader": "0000006407f1484f55522e4781000000"
 }

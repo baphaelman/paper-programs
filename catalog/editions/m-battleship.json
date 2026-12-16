@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Check the files and disk commands that this program needs."
+  "description": "Two players connect their Apple IIs by modem for a long-distance game of Battleship.",
+  "printings": [
+    {
+      "publication": "inCider",
+      "printed": "March 1986",
+      "page": "Clipping 30",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=30"
+    }
+  ],
+  "author": "Kerry J. Lanz and Robert M. Ryan",
+  "dated": {
+    "year": 1985,
+    "label": "Earlier publication"
+  },
+  "dateNote": "The page cites the May 1985 issue of inCider.",
+  "stripHeader": "0000000c0c854d2e4241545481000000",
+  "review": "Check the files and disk commands that this program needs."
 }

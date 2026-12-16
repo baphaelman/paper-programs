@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Check the files and disk commands that this program needs."
+  "description": "Choose a grid size and supply a list of words to hide in a word-search puzzle.",
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "51",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=25"
+    }
+  ],
+  "author": "Leor Zolman",
+  "dated": {
+    "year": 1979,
+    "label": "Source book"
+  },
+  "dateNote": "More BASIC Computer Games, edited by David H. Ahl is the source credited in the sampler.",
+  "stripHeader": "0000002d0fbb574f52442e5301000000",
+  "review": "Check the files and disk commands that this program needs."
 }

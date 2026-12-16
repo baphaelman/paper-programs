@@ -37,5 +37,19 @@
       "caption": "One printed strip contains TV Plot."
     }
   ],
-  "barcodeCount": 1
+  "barcodeCount": 1,
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "50",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=25"
+    }
+  ],
+  "dated": {
+    "year": 1979,
+    "label": "Source book"
+  },
+  "dateNote": "More BASIC Computer Games, edited by David H. Ahl is the source credited in the sampler.",
+  "stripHeader": "000000df08ce54562e504c4f01000000"
 }

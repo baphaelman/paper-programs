@@ -37,5 +37,19 @@
       "caption": "The second strip holds the end of Grand Prix and all of Kentucky Derby."
     }
   ],
-  "barcodeCount": 1
+  "barcodeCount": 1,
+  "printings": [
+    {
+      "publication": "inCider",
+      "printed": "May 1986",
+      "page": "Clipping 28",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=28"
+    }
+  ],
+  "dated": {
+    "year": 1985,
+    "label": "Source book"
+  },
+  "dateNote": "The insert credits Tim Hartnell’s Second Giant Book of Computer Games, published in 1985.",
+  "stripHeader": "0000009c0c26524f424f542e81000000"
 }

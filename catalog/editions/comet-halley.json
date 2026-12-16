@@ -15,5 +15,20 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "description": "Trace Halley’s orbit and record a 1986 sighting, from sky conditions to brightness.",
+  "printings": [
+    {
+      "publication": "inCider",
+      "printed": "June 1986",
+      "page": "Clipping 20",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=20"
+    }
+  ],
+  "dated": {
+    "year": 1985,
+    "label": "UpTime copyright"
+  },
+  "dateNote": "The inCider insert credits the UpTime programs to Viking Technologies, 1985.",
+  "stripHeader": "0000002d0a7e434f4d45542e81000000",
+  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
 }

@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "description": "Turn trigonometry into drawings of hearts, roses and four-leaf clovers.",
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "15",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=7"
+    }
+  ],
+  "author": "Gary Cornell and William Abikoff",
+  "dated": {
+    "year": 1985,
+    "label": "Source book"
+  },
+  "dateNote": "The BASIC Apple IIc, by Gary Cornell and William Abikoff is the source credited in the sampler.",
+  "stripHeader": "0000001c064e504f4c41522e01000000",
+  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
 }

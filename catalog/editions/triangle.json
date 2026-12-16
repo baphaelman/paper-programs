@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "description": "Choose a color and decide how tightly each new triangle spirals inside the last.",
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "13",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=6"
+    }
+  ],
+  "author": "Gary Cornell and William Abikoff",
+  "dated": {
+    "year": 1985,
+    "label": "Source book"
+  },
+  "dateNote": "The BASIC Apple IIc, by Gary Cornell and William Abikoff is the source credited in the sampler.",
+  "stripHeader": "000000ac0378545249414e4701000000",
+  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
 }

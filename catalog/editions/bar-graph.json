@@ -36,5 +36,19 @@
     }
   ],
   "barcodeCount": 1,
-  "trial": "The graph passed checks at all 40 input levels."
+  "trial": "The graph passed checks at all 40 input levels.",
+  "printings": [
+    {
+      "publication": "The BASIC Apple IIc",
+      "printed": "1985",
+      "page": "PDF 5",
+      "url": "https://archive.org/details/Cauzin_SoftStrip_StripWare"
+    }
+  ],
+  "dated": {
+    "year": 1985,
+    "label": "Source book"
+  },
+  "dateNote": "The BASIC Apple IIc, by Gary Cornell and William Abikoff is the source credited in the sampler.",
+  "stripHeader": "000000a804174241522e475201000000"
 }

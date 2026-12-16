@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": true,
-  "description": "Check the files and disk commands that this program needs."
+  "description": "Keep an address book on disk, update entries and print addresses on envelopes.",
+  "printings": [
+    {
+      "publication": "inCider",
+      "printed": "June 1986",
+      "page": "Clipping 21",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=21"
+    }
+  ],
+  "author": "George Duffey",
+  "dated": {
+    "year": 1985,
+    "label": "Program date"
+  },
+  "dateNote": "The Envelope Addresser header is dated January 23, 1985.",
+  "stripHeader": "000000e208844d41494c494e81000000",
+  "review": "Check the files and disk commands that this program needs."
 }

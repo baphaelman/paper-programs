@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "description": "Watch straight lines connecting points around a circle build a string-art pattern.",
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "55",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=27"
+    }
+  ],
+  "author": "Jeanette Sullivan and Dave Sullivan",
+  "dated": {
+    "year": 1985,
+    "label": "Source book"
+  },
+  "dateNote": "Applesoft BASIC Subroutines & Secrets is the source credited in the sampler.",
+  "stripHeader": "0000004e02ae434952434c4501000000",
+  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
 }

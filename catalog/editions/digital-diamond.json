@@ -37,5 +37,19 @@
       "caption": "One printed strip contains Digital Diamond."
     }
   ],
-  "barcodeCount": 1
+  "barcodeCount": 1,
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "37",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=18"
+    }
+  ],
+  "dated": {
+    "year": 1985,
+    "label": "Earlier publication"
+  },
+  "dateNote": "Credited to the May 1985 issue of Enter.",
+  "stripHeader": "0000009c0dd544494749544101000000"
 }

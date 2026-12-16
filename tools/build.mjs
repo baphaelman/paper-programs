@@ -15,11 +15,19 @@ const fonts=[
 ];
 const fontCSS=fonts.map(([name,pack,face,w,style])=>'@font-face{font-family:"'+name+'";font-style:'+style+';font-weight:'+w+';font-display:swap;src:url("data:font/woff2;base64,'+b64('node_modules/'+pack+'/files/'+face+'.woff2')+'") format("woff2")}').join('\n');
 const licenses=[...new Set(fonts.map(f=>f[1]))].map(p=>[p,file('node_modules/'+p+'/LICENSE')]);
+const facsimiles=object('assets/strips/manifest.json');
+for(const item of Object.values(facsimiles))for(const strip of item.strips){
+ const path='assets/strips/'+strip.file;
+ if (!/^[a-z0-9-]+[.]png$/.test(strip.file)||createHash('sha256').update(readFileSync(path)).digest('hex')!==strip.sha256)throw Error('Invalid diagram '+path);
+ strip.uri='data:image/png;base64,'+b64(path)
+}
+facsimiles.pennants={label:'Paper Programs · 2026',caption:'Our own BASIC example, drawn as one working Softstrip.',strips:[{uri:'data:image/png;base64,'+b64('assets/pennants.png'),width:408,height:1890}]};
 const siteData={
+ facsimiles,
  entries:readdirSync('catalog/editions').filter(n=>n.endsWith('.json')).sort().map(n=>object('catalog/editions/'+n)),
  track:object('music/track.json'), audio:b64('music/track.mp3'),
  files:Object.fromEntries(['switch','masterguess','red2blue'].map(id=>[id,object('archive/'+id+'.json')])),
- notices:licenses.concat([['cpu6502',file('vendor/cpu6502/LICENSE')]])
+ notices:licenses.concat([['cpu6502',file('vendor/cpu6502/LICENSE')],['Mozilla PDF.js · JBIG2',file('vendor/jbig2/LICENSE')],['JPEG 2000',file('vendor/JPEG2000-LICENSE')]])
 };
 // Local builds are a separate output. The Pages build never reads a private collection.
 const custom=process.argv[2]==='--local';
@@ -32,9 +40,9 @@ if(custom){
 const js=(await build({entryPoints:['src/app.ts'],write:false,minify:true,format:'iife',bundle:true,platform:'browser',target:'es2020',legalComments:'none'})).outputFiles[0].text.replace(/<\/script/gi,'<\\/script');
 const hash=createHash('sha256').update(js).digest('base64');
 const grain='<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".79" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)" opacity=".96"/></svg>';
-const policy="default-src 'none'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'; "+(custom?"script-src 'unsafe-inline'; frame-src 'self' data: blob:":"script-src 'sha256-"+hash+"'; frame-src 'none'");
+const policy="default-src 'none'; img-src data: blob: https://archive.org https://*.archive.org; font-src data:; media-src data: blob:; connect-src https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'; "+(custom?"script-src 'unsafe-inline'; frame-src 'self' data: blob:":"script-src 'sha256-"+hash+"'; frame-src 'none'");
 let html=file('src/shell.html');
-const subs={CSS:file('src/style.css'),FONTS:fontCSS,GRAIN:'data:image/svg+xml;base64,'+Buffer.from(grain).toString('base64'),STRIP:'data:image/png;base64,'+b64('assets/star-catch.png'),MARK:'data:image/svg+xml;base64,'+b64('assets/mark.svg'),ART:file('assets/rocket.svg').replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" '),POLICY:'<meta http-equiv="Content-Security-Policy" content="'+policy+'">',APP:js,DATA:safeJSON(siteData)};
+const subs={CSS:file('src/style.css')+'\n'+file('src/print/exhibit.css'),FONTS:fontCSS,GRAIN:'data:image/svg+xml;base64,'+Buffer.from(grain).toString('base64'),STRIP:'data:image/png;base64,'+b64('assets/star-catch.png'),MARK:'data:image/svg+xml;base64,'+b64('assets/mark.svg'),ART:file('assets/rocket.svg').replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" '),POLICY:'<meta http-equiv="Content-Security-Policy" content="'+policy+'">',APP:js,DATA:safeJSON(siteData)};
 for(const [key,value] of Object.entries(subs))html=html.replaceAll('@@'+key+'@@',()=>value);
 if(/@@[A-Z]+@@/.test(html))throw Error('Unexpected placeholder');
 if(!custom&&(/\/Users\/|\.dsk"|localhost:|file:\/\//.test(html)||siteData.local))throw Error('Private path in page');

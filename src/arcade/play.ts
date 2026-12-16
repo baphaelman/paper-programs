@@ -2,10 +2,12 @@ import { $,set,show,sha } from '../settings';
 import { makeComputer,scene } from './game';
 import { readPage } from './read';
 import layout from './layout.json';
+import {mountSource} from '../print/view';
+import {icon} from '../icons';
 
 const field=$('field') as HTMLCanvasElement,ctx=field.getContext('2d')!;
 let cart:Uint8Array|undefined,board:ReturnType<typeof makeComputer>|undefined;
-let scanning=false,running=false,time=0,target=120,turn=0,frame=0,accumulator=0,previous=0;
+let waiting=false,running=false,time=0,target=120,turn=0,frame=0,accumulator=0,previous=0;
 let request=0;
 async function recover(){
  const page=$('stripPNG') as HTMLImageElement;
@@ -14,20 +16,7 @@ async function recover(){
  if(await sha(bytes)!==layout.hash)throw Error('The dots did not match the published program.');
  return bytes
 }
-export async function scan(){
- if(scanning)return;
- const id=++request;
- scanning=true;set('scan-status','Reading the white and black squares…');
- const atHome=!$('home').hidden;
- $('paperStage').classList.add('scanning');
- try{
-   const [bytes]=await Promise.all([recover(),new Promise(resolve=>setTimeout(resolve,
-     matchMedia('(prefers-reduced-motion: reduce)').matches?0:atHome?1050:200))]);
-   if(id!==request)return;
-   cart=bytes;set('scan-status','');location.hash='game';
- }catch(e){set('scan-status','Could not read this image. Reload the page and try again.');location.hash='home'}
- finally{scanning=false;$('paperStage').classList.remove('scanning')}
-}
+export function scan(){location.hash='game'}
 function describe(){
  const r=board!.ram;
  set('stars','Stars '+r[4]+' / 8');set('life','Misses '+r[5]+' / 3')
@@ -47,12 +36,19 @@ function reset(){
  board=makeComputer(cart!,1+Math.floor(Math.random()*255));time=0;turn=0;target=120;display()
 }
 export async function showGame(){
- const id=++request;stop();set('result','Reading strip…');
+ const id=++request;stop();set('result','Reading the barcode…');
+ $('gameHeader').innerHTML=`<div class="trail"><a class="link" href="#home">${icon('left')} Home</a><span class="mono">New example · 6502</span></div>
+ <header class="exhibitHead"><div><h1>Star Catch</h1><div class="factsLine"><span>Paper Programs</span><span>Written in 2026</span><span>160 bytes</span></div></div><p>Catch eight stars before you miss three. Use the arrow keys or drag the ship.</p></header>`;
+ mountSource($('gamePaper'),{id:'star-catch',title:'Star Catch'});
+ $('gamePaper').classList.remove('scanning');
+ void $('gamePaper').offsetWidth;
+ $('gamePaper').classList.add('scanning');
+ show('gameBanner',false);set('pauseGame','Pause');
+ ($('pauseGame') as HTMLButtonElement).disabled=true;
  try{
   cart=cart||await recover();
   if(id!==request||$('game').hidden)return;
-  reset();set('result','160 bytes read from the image. All 97 rows passed their checks.');
-  banner('Ready for takeoff?','Start game');
+  reset();waiting=true;set('result','Move left or right to start.');
  }catch{
   set('result','The strip could not be verified. Please reload the page.');
   show('gameBanner',false)
@@ -79,11 +75,11 @@ function resume(){
  if(!board||running)return;
  show('gameBanner',false);set('pauseGame','Pause');
  ($('pauseGame') as HTMLButtonElement).disabled=false;
- running=true;previous=performance.now();accumulator=0;field.focus({preventScroll:true});
+ waiting=false;set('result','Eight catches win. Press P to pause.');running=true;previous=performance.now();accumulator=0;field.focus({preventScroll:true});
  frame=requestAnimationFrame(tick)
 }
 function stop(){
- running=false;turn=0;cancelAnimationFrame(frame)
+ waiting=false;running=false;turn=0;cancelAnimationFrame(frame)
 }
 function pause(){
  if(running){stop();banner('Paused','Resume game');$('begin').focus({preventScroll:true})}
@@ -93,11 +89,13 @@ export function leaveGame(){
 }
 $('pauseGame').onclick=pause;
 function key(e:KeyboardEvent){
- if($('game').hidden||!board||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
- if(e.key==='Escape'||e.code==='KeyP'){
+ if((e.target as Element)?.closest?.('input,select,textarea,.plate')||$('game').hidden||($('zoom') as HTMLDialogElement).open||!board||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(waiting&&(e.key==='Enter'||e.key===' ')&&e.target===field){resume();e.preventDefault();return}
+ if(!waiting&&(e.key==='Escape'||e.code==='KeyP')){
    if(running)pause();else if(board.ram[0]===1)resume();return;
  }
  const dir=e.key==='ArrowLeft'||e.code==='KeyA'?-1:e.key==='ArrowRight'||e.code==='KeyD'?1:0;
+ if(dir&&waiting)resume();
  if(!dir||!running)return;
  turn=dir;target=board.ram[1]+dir*7;e.preventDefault()
 }
@@ -109,11 +107,13 @@ function steer(e:PointerEvent){
  if(!running)return;
  const box=field.getBoundingClientRect();turn=0;target=(e.clientX-box.left)*240/box.width
 }
-field.onpointerdown=e=>{field.setPointerCapture(e.pointerId);steer(e)};
+field.onpointerdown=e=>{if(waiting)resume();field.setPointerCapture(e.pointerId);steer(e)};
 field.onpointermove=e=>{if(e.buttons||e.pointerType==='mouse')steer(e)};
 for(const side of [-1,1]){
  const b=$(side<0?'left':'right');
- b.onpointerdown=e=>{if(running){e.preventDefault();b.setPointerCapture(e.pointerId);turn=side}};
- b.onpointerup=b.onlostpointercapture=b.onpointercancel=()=>{turn=0;if(board)target=board.ram[1]};
- b.onclick=e=>{if(!e.detail&&board&&running)target=board.ram[1]+side*18}
+ b.onpointerdown=e=>{if(waiting)resume();if(running){e.preventDefault();b.setPointerCapture(e.pointerId);turn=side;target=board!.ram[1]+side*16}};
+ b.onpointerup=b.onlostpointercapture=b.onpointercancel=()=>{turn=0};
+ b.onclick=e=>{if(waiting)resume();if(!e.detail&&board&&running)target=board.ram[1]+side*18}
 }
+
+$('zoom').addEventListener('paper-inspect',()=>{if(running)pause()});

@@ -16,5 +16,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Check the files and disk commands that this program needs."
+  "description": "Practice adding columns of digits, including the tricky business of carrying a one.",
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "78–79",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=39"
+    }
+  ],
+  "author": "CBS Software",
+  "dated": {
+    "year": 1984,
+    "label": "Program copyright"
+  },
+  "dateNote": "The lesson credits CBS Software and displays a 1984 copyright notice.",
+  "stripHeader": "000000e80f074144442e494e81000000",
+  "review": "Check the files and disk commands that this program needs."
 }

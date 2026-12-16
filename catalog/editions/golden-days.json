@@ -15,5 +15,20 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Check the files and disk commands that this program needs."
+  "description": "Enter a birthday to chart a month of supposed physical, emotional and mental cycles.",
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "22",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=11"
+    }
+  ],
+  "dated": {
+    "year": 1985,
+    "label": "Source book"
+  },
+  "dateNote": "Tim Hartnell’s Second Giant Book of Computer Games is the source credited in the sampler.",
+  "stripHeader": "000000e40740474f4c44454e01000000",
+  "review": "Check the files and disk commands that this program needs."
 }

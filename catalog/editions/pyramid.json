@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "description": "Watch a pyramid turn in three dimensions as the computer hides the edges at the back.",
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "25",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=12"
+    }
+  ],
+  "author": "Roy E. Myers",
+  "dated": {
+    "year": 1982,
+    "label": "Source book"
+  },
+  "dateNote": "Microcomputer Graphics for the Apple Computer is the source credited in the sampler.",
+  "stripHeader": "000000ab0967505952414d4901000000",
+  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
 }

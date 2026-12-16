@@ -78,5 +78,25 @@
       ],
       "caption": "MacUser reprinted the damaged page with the strips upside down. The left four belong to the music program."
     }
-  ]
+  ],
+  "printings": [
+    {
+      "publication": "MacUser",
+      "printed": "October 1986",
+      "page": "163",
+      "url": "https://vintageapple.org/macuser/pdf/MacUser_8610_October_1986.pdf#page=171"
+    },
+    {
+      "publication": "MacUser",
+      "printed": "December 1986",
+      "page": "198",
+      "url": "https://vintageapple.org/macuser/pdf/MacUser_8612_December_1986.pdf#page=206"
+    }
+  ],
+  "dated": {
+    "year": 1986,
+    "label": "Program copyright"
+  },
+  "dateNote": "The program displays a 1986 copyright and credits Steven Martin. The score is older.",
+  "stripHeader": "000000910bf7534f554e442e81000000"
 }

@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": true,
-  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "description": "Guide Bongo the gorilla through a maze of flashing coconuts and patrolling robots.",
+  "printings": [
+    {
+      "publication": "inCider",
+      "printed": "May 1986",
+      "page": "Clipping 26",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=26"
+    }
+  ],
+  "author": "John and Ralph Romero",
+  "dated": {
+    "year": 1985,
+    "label": "Program copyright"
+  },
+  "dateNote": "The recovered program carries this copyright year.",
+  "stripHeader": "000000d006af424f4e474f2e81000000",
+  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
 }

@@ -92,5 +92,25 @@
     }
   ],
   "barcodeCount": 4,
-  "trial": "It sorted 100 lists of numbers and 30 grids of colors."
+  "trial": "It sorted 100 lists of numbers and 30 grids of colors.",
+  "printings": [
+    {
+      "publication": "A+",
+      "printed": "April 1986",
+      "page": "69",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=7"
+    },
+    {
+      "publication": "inCider",
+      "printed": "May 1986",
+      "page": "Clipping 24",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=24"
+    }
+  ],
+  "dated": {
+    "year": 1985,
+    "label": "UpTime copyright"
+  },
+  "dateNote": "The program names UpTime volume 10, number 9. The inCider reprint credits the UpTime programs to Viking Technologies, 1985.",
+  "stripHeader": "000000490913425542424c4581000000"
 }

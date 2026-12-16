@@ -1,9 +1,8 @@
-import {onArchive} from '../sampler/archive';
 import {$,data,local,set,escape as esc,show,bytes,sha} from '../settings';
 import {runBasic,detokenize} from '../interpreter/index.js';
 import {pennantExample} from '../interpreter/example.js';
 import {available,recover} from '../sampler/index'
-import {viewRecord,storeScan,hasScan} from './scans';
+import {icon} from '../icons';
 import {inspectConversion} from '../red2blue/index.js';
 let basic:any,mp3:HTMLAudioElement|undefined,drawFrame=0;
 let frame:HTMLIFrameElement|undefined,playing='',frameReady=false;
@@ -25,7 +24,7 @@ export function dispose(){
 // A sandboxed frame cannot steal focus. Pass only the active player's
 // printable keys until the user moves keyboard focus into the machine.
 window.addEventListener('keydown',e=>{
- if(!playing||!frameReady||!frame||e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey||e.isComposing)return;
+ if(!playing||($('zoom') as HTMLDialogElement).open||!frameReady||!frame||e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey||e.isComposing)return;
  if(e.target!==document.body&&e.target!==$('content'))return;
  const key=({Enter:'\r',Backspace:'\b',ArrowLeft:'\b',ArrowRight:'\x15',Escape:'\x1b'} as Record<string,string>)[e.key]||e.key;
  if(key.length===1&&key.charCodeAt(0)<128){e.preventDefault();frame.contentWindow?.postMessage({type:'paper-key',key},'*')}
@@ -38,58 +37,45 @@ function privateScreen(r:any){
  }
  playing=title;frame.hidden=false;frame.title='Apple II · '+title;framePost()
 }
-export function runTitle(r:any,pennants=false){
+export function savedTitle(id:string){return opened.has(id)}
+export async function readBasic(r:any,file:Blob){
+ const fromScan=available(r.id)&&file.size>50000;
+ if(!fromScan&&file.size>50000)throw Error('Choose the exact edition.');
+ const {bytes:raw,image}=fromScan?await recover(file,r.id):{bytes:new Uint8Array(await file.arrayBuffer()),image:null};
+ if(!r.programHashes.includes(await sha(raw)))throw Error('No match.');
+ detokenize(raw);opened.set(r.id,raw);
+ return image
+}
+export function runTitle(r:any,pennants=false,focus=false){
  const player=$('panel');
- const title=r?.title||'Paper Pennants';
- player.innerHTML='<div class="entryTop"><a class="link" href="'+(r?'#item/'+r.id:'#collection')+'">← '+(r?'About this program':'Collection')+'</a><span class="mono">'+(r&&local?'Apple II Plus · Original program':r?'Applesoft text interpreter':'New BASIC example')+'</span></div>';
- if(r&&local){privateScreen(r);return}
- if(r&&hasScan(r.id)){
-   const look=document.createElement('button');look.className='secondary';look.textContent='Inspect scanned page';look.onclick=()=>viewRecord(r);
-   player.querySelector('.entryTop')!.append(look)
- }
+ const title=r.title;
+ show('play',true);show('work',false);player.replaceChildren();
+ if(!pennants&&local){privateScreen(r);return}
  const input=pennants?pennantExample():opened.get(r.id);
- if(!input){location.replace('#item/'+r.id);return}
- player.insertAdjacentHTML('beforeend','<h2 class="entryTitle">'+esc(title)+'</h2><div class="readerBox"><div class="monitorText" tabindex="0" aria-label="Program display"><pre id="console"></pre></div><div><h3>Keyboard</h3><p class="controlsHelp">'+esc(r?.hint||'Type one word and press Return. Your program runs on this page.')+'</p><form id="keyboard"><label for="line">Send a line</label><input id="line" type="text" autocomplete="off" spellcheck="false" autocapitalize="characters"><button class="cta" id="submitLine" type="submit">Return</button><button id="runAgain" type="button" class="secondary">Restart</button></form><p class="statusMsg" id="keyMode" role="status"></p><button class="quiet" id="listing">Save readable listing ↓</button></div></div><p class="note">This interpreter supports text only. Random choices, number formatting and timing may differ from Apple hardware.</p>');
+ if(!input)return;
+ player.innerHTML=`<div class="monitorText" role="group" aria-label="Program screen" tabindex="0"><pre id="console" aria-live="polite"></pre></div>
+ <form id="keyboard"><input id="line" type="text" aria-label="Type an answer" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="Type your answer">
+ <button class="cta" id="submitLine" type="submit">Return</button><button id="runAgain" type="button" class="secondary" title="Restart program">${icon('reset')} Restart</button></form>
+ <p id="keyMode" class="controlsHelp" role="status"></p>
+ <button class="quiet" id="listing">Save readable listing ${icon('down')}</button>`;
  const entry=$('line') as HTMLInputElement;let state='running';
  basic=runBasic(input,{onScreen:(screen:string,mode:string)=>{
   set('console',screen);state=mode;
-  set('keyMode',({key:'Press a key to respond immediately.',line:'Press Return after typing.',running:'Running…',done:'Program finished.'} as any)[mode]);
+  const line=r.hint||'Enter a word with up to 12 letters and press Return.';
+  const key=pennants?'Press any key to print another word.':'Press one key. Follow the prompt on the screen.';
+  set('keyMode',({key,line,running:'Working…',done:'Program finished. Choose Restart for another run.'} as any)[mode]);
+  entry.placeholder=mode==='key'?'Press a key':'Type your answer';
   set('submitLine',mode==='key'?'Space':'Return');
   ($('submitLine') as HTMLButtonElement).disabled=!['key','line'].includes(state);
   entry.readOnly=mode==='done';
  },onError:(message:string)=>set('keyMode',message)});
  entry.oninput=()=>{if(state==='key'&&entry.value){const s=entry.value;entry.value='';basic.send(s[0])}};
- $('keyboard').onsubmit=e=>{e.preventDefault();if(['line','key'].includes(state)){basic.send(state==='key'?' ':entry.value+'\r');entry.value='';entry.focus()}};
- $('runAgain').onclick=()=>{dispose();runTitle(r,pennants)};
+ $('keyboard').onsubmit=evt=>{evt.preventDefault();if(['line','key'].includes(state)){basic.send(state==='key'?' ':entry.value+'\r');entry.value='';entry.focus({preventScroll:true})}};
+ $('runAgain').onclick=()=>{dispose();runTitle(r,pennants,true)};
  $('listing').onclick=()=>{
   const a=document.createElement('a');a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(detokenize(input));a.download=title+'.txt';a.click()
  };
- entry.focus({preventScroll:true})
-}
-export function setupBasic(r:any){
- const input=$('loadFile') as HTMLInputElement;
- if(!input)return;
- async function checkFile(file:Blob){
-   const onPage=available(r.id)&&file.size>50000;
-   if(!onPage&&file.size>50000)throw Error('Check the selected file.');
-   const {bytes:raw,image}=onPage?await recover(file,r.id):{bytes:new Uint8Array(await file.arrayBuffer()),image:null};
-   if(!r.programHashes.includes(await sha(raw)))throw Error('No exact match for this edition. Please check the selected file.');
-   if(!input.isConnected)return;
-   detokenize(raw);opened.set(r.id,raw);
-   if(image){try{await storeScan(r,image,0,true)}catch{/* Small devices can run a verified file even when a full-page preview cannot fit. */}}
-   if(input.isConnected&&!$('record').hidden)location.hash='run/'+r.id
- }
- input.onchange=async()=>{
-  const file=input.files?.[0];if(!file)return;
-  try{
-   set('fileMessage','Reading the program on this device…');
-   await checkFile(file)
-  }catch(e){if(input.isConnected)set('fileMessage','Could not verify this file. Check the edition and use the original PDF or a matching reader output.')}
-  input.value=''
- }
- onArchive(r,checkFile);
-
- if(opened.has(r.id))show('reopen',true)
+ if(focus&&matchMedia('(pointer:fine)').matches)entry.focus({preventScroll:true});
 }
 export function pcDemo(){
  const form=$('convertForm') as HTMLFormElement;

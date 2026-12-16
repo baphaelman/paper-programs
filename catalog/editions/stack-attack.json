@@ -16,5 +16,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": true,
-  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "description": "Beat the computer to four in a row on a stack of four game boards.",
+  "printings": [
+    {
+      "publication": "inCider",
+      "printed": "June 1986",
+      "page": "Archive leaf 71",
+      "url": "https://archive.org/details/inCider_1986-06/page/n71/mode/1up"
+    }
+  ],
+  "author": "Subu Magge",
+  "dated": {
+    "year": 1984,
+    "label": "Program copyright"
+  },
+  "dateNote": "The program carries a 1984 inCider copyright. The June 1986 insert reprints it.",
+  "stripHeader": "00000086080a535441434b2e81000000",
+  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
 }

@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "description": "A field of stars and rows of stripes turn into a waving American flag.",
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "16",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=8"
+    }
+  ],
+  "author": "William H. DeWitt",
+  "dated": {
+    "year": 1985,
+    "label": "Source book"
+  },
+  "dateNote": "Art and Graphics on the Apple II/IIe is the source credited in the sampler.",
+  "stripHeader": "000000240476434f4d50554701000000",
+  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
 }

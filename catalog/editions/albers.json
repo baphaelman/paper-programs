@@ -37,5 +37,19 @@
       "caption": "One printed strip contains Albers."
     }
   ],
-  "barcodeCount": 1
+  "barcodeCount": 1,
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "63",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=31"
+    }
+  ],
+  "dated": {
+    "year": 1985,
+    "label": "Earlier publication"
+  },
+  "dateNote": "Credited to the February 1985 issue of Creative Computing.",
+  "stripHeader": "000000ed030f414c4245525301000000"
 }

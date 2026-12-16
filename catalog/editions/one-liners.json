@@ -15,5 +15,20 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "description": "Eight contest winners each fit a program on one line, from an alarm timer to a game.",
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "8",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=4"
+    }
+  ],
+  "dated": {
+    "year": 1985,
+    "label": "Earlier publication"
+  },
+  "dateNote": "The sampler describes a selection from January through August 1985 issues of Nibble.",
+  "stripHeader": "000000cb071c4f4e452e4c4901000000",
+  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
 }

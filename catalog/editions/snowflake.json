@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "description": "A single square spun at different sizes creates four colorful snowflake designs.",
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "45",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=22"
+    }
+  ],
+  "author": "Mitchell Waite",
+  "dated": {
+    "year": 1979,
+    "label": "Source book"
+  },
+  "dateNote": "Computer Graphics Primer by Mitchell Waite is the source credited in the sampler.",
+  "stripHeader": "0000002303fd534e4f57464c01000000",
+  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
 }

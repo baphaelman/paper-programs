@@ -37,5 +37,19 @@
       "caption": "One printed strip contains Mugwump."
     }
   ],
-  "barcodeCount": 1
+  "barcodeCount": 1,
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "49",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=24"
+    }
+  ],
+  "dated": {
+    "year": 1978,
+    "label": "Source book"
+  },
+  "dateNote": "A one-creature predecessor appeared in April 1973. This four-creature version credits BASIC Computer Games, edited by David H. Ahl. The exact date of the Apple II adaptation is unknown.",
+  "stripHeader": "0000009d056c4d554757554d01000000"
 }

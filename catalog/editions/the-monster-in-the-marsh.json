@@ -37,5 +37,19 @@
       "caption": "One printed strip contains The Monster in the Marsh."
     }
   ],
-  "barcodeCount": 1
+  "barcodeCount": 1,
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "34",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=17"
+    }
+  ],
+  "dated": {
+    "year": 1984,
+    "label": "Earlier publication"
+  },
+  "dateNote": "Credited to the 1984 K-Power Collection.",
+  "stripHeader": "00000005071a4d415253482e01000000"
 }

@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Check the files and disk commands that this program needs."
+  "description": "Steer a snake to catch ten mice in one game and dodge mousetraps in another.",
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "73",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=36"
+    }
+  ],
+  "author": "Clifford M. Wilcox",
+  "dated": {
+    "year": 1985,
+    "label": "Program copyright"
+  },
+  "dateNote": "The program credits Apple Fun and Games by Clifford M. Wilcox.",
+  "stripHeader": "000000040df44d4f5553452e01000000",
+  "review": "Check the files and disk commands that this program needs."
 }

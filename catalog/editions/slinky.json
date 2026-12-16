@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "description": "Lines join random dots, then pull them toward one point in a spring-like animation.",
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "46",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=23"
+    }
+  ],
+  "author": "Mitchell Waite",
+  "dated": {
+    "year": 1979,
+    "label": "Source book"
+  },
+  "dateNote": "Computer Graphics Primer by Mitchell Waite is the source credited in the sampler.",
+  "stripHeader": "000000ba02b4534c494e4b5901000000",
+  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
 }

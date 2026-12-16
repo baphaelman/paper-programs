@@ -37,5 +37,19 @@
       "caption": "The first strip holds Robot Minefield and the start of Grand Prix."
     }
   ],
-  "barcodeCount": 1
+  "barcodeCount": 1,
+  "printings": [
+    {
+      "publication": "inCider",
+      "printed": "May 1986",
+      "page": "Clipping 28",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=28"
+    }
+  ],
+  "dated": {
+    "year": 1983,
+    "label": "Source book"
+  },
+  "dateNote": "Tim Hartnell’s first Giant Book of Computer Games appeared in Britain in 1983. The insert cites 1983 and 1984.",
+  "stripHeader": "0000009c0c26524f424f542e81000000"
 }

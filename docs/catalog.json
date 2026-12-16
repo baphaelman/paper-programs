@@ -16,7 +16,18 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check how the program uses the computer’s memory and hardware."
+    "description": "An update lets BASIC programs call the In & Out extension with a single ampersand.",
+    "printings": [
+      {
+        "publication": "inCider",
+        "printed": "February 1987",
+        "page": "123",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=12"
+      }
+    ],
+    "dateNote": "The update appears in the February 1987 Hints/Techniques column. A separate creation date is unconfirmed.",
+    "stripHeader": "0000004d09a848494e54532f81000000",
+    "review": "Check how the program uses the computer’s memory and hardware."
   },
   {
     "id": "addition",
@@ -36,7 +47,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check the files and disk commands that this program needs."
+    "description": "Practice adding columns of digits, including the tricky business of carrying a one.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "78–79",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=39"
+      }
+    ],
+    "author": "CBS Software",
+    "dated": {
+      "year": 1984,
+      "label": "Program copyright"
+    },
+    "dateNote": "The lesson credits CBS Software and displays a 1984 copyright notice.",
+    "stripHeader": "000000e80f074144442e494e81000000",
+    "review": "Check the files and disk commands that this program needs."
   },
   {
     "id": "albers",
@@ -77,7 +104,21 @@
         "caption": "One printed strip contains Albers."
       }
     ],
-    "barcodeCount": 1
+    "barcodeCount": 1,
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "63",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=31"
+      }
+    ],
+    "dated": {
+      "year": 1985,
+      "label": "Earlier publication"
+    },
+    "dateNote": "Credited to the February 1985 issue of Creative Computing.",
+    "stripHeader": "000000ed030f414c4245525301000000"
   },
   {
     "id": "algebra",
@@ -136,7 +177,21 @@
       }
     ],
     "barcodeCount": 4,
-    "trial": "Two solution routes and all five equations worked. The lesson recorded both types of mistakes."
+    "trial": "Two solution routes and all five equations worked. The lesson recorded both types of mistakes.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "80–81",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=40"
+      }
+    ],
+    "dated": {
+      "year": 1983,
+      "label": "Program copyright"
+    },
+    "dateNote": "The title screen of the lesson credits Don Ross and shows a 1983 copyright.",
+    "stripHeader": "0000004012d34c494e45415281000000"
   },
   {
     "id": "amazing",
@@ -177,7 +232,21 @@
         "caption": "One printed strip contains Amazing."
       }
     ],
-    "barcodeCount": 1
+    "barcodeCount": 1,
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "48",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=24"
+      }
+    ],
+    "dated": {
+      "year": 1978,
+      "label": "Source book"
+    },
+    "dateNote": "The 1978 edition of BASIC Computer Games, edited by David H. Ahl is the source credited in the sampler.",
+    "stripHeader": "0000005409f6414d415a494e01000000"
   },
   {
     "id": "ant-race",
@@ -196,7 +265,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check the files and disk commands that this program needs."
+    "description": "Check the odds in the Antville Times, pick an ant and watch the race across the screen.",
+    "printings": [
+      {
+        "publication": "Nibble",
+        "printed": "May 1986",
+        "page": "Clipping 45",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=45"
+      }
+    ],
+    "author": "Bill Lazenby",
+    "dated": {
+      "year": 1984,
+      "label": "Program copyright"
+    },
+    "dateNote": "The recovered program carries this copyright year.",
+    "stripHeader": "0000001f0c6f414e542e524181000000",
+    "review": "Check the files and disk commands that this program needs."
   },
   {
     "id": "apple-badminton",
@@ -215,7 +300,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Two players use paddle controllers to rally in the finals of the Nibbleton Tournament.",
+    "printings": [
+      {
+        "publication": "Nibble",
+        "printed": "May 1986",
+        "page": "Clipping 45",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=45"
+      }
+    ],
+    "author": "Steven Wong",
+    "dated": {
+      "year": 1983,
+      "label": "Program copyright"
+    },
+    "dateNote": "The recovered program carries this copyright year.",
+    "stripHeader": "000000650d544150504c452e81000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "bar-graph",
@@ -255,7 +356,21 @@
       }
     ],
     "barcodeCount": 1,
-    "trial": "The graph passed checks at all 40 input levels."
+    "trial": "The graph passed checks at all 40 input levels.",
+    "printings": [
+      {
+        "publication": "The BASIC Apple IIc",
+        "printed": "1985",
+        "page": "PDF 5",
+        "url": "https://archive.org/details/Cauzin_SoftStrip_StripWare"
+      }
+    ],
+    "dated": {
+      "year": 1985,
+      "label": "Source book"
+    },
+    "dateNote": "The BASIC Apple IIc, by Gary Cornell and William Abikoff is the source credited in the sampler.",
+    "stripHeader": "000000a804174241522e475201000000"
   },
   {
     "id": "beep-customizer",
@@ -274,7 +389,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check the files and disk commands that this program needs."
+    "description": "Change the pitch and length of the Apple II beep, listen to it and save your favorite.",
+    "printings": [
+      {
+        "publication": "Nibble",
+        "printed": "May 1986",
+        "page": "Clipping 43",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=43"
+      }
+    ],
+    "author": "John Baumbach",
+    "dated": {
+      "year": 1985,
+      "label": "Program copyright"
+    },
+    "dateNote": "The recovered program carries this copyright year.",
+    "stripHeader": "000000cd076c424545502e4301000000",
+    "review": "Check the files and disk commands that this program needs."
   },
   {
     "id": "big-zeez",
@@ -293,7 +424,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "One repeated shape creates the illusion of lines and flat surfaces floating in space.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "14",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=7"
+      }
+    ],
+    "author": "William H. DeWitt",
+    "dated": {
+      "year": 1985,
+      "label": "Source book"
+    },
+    "dateNote": "Art and Graphics on the Apple II/IIe is the source credited in the sampler.",
+    "stripHeader": "000000a201454249472e5a4501000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "black-mask",
@@ -312,7 +459,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check how the program uses the computer’s memory and hardware."
+    "description": "A black mask fills the screen with eyes that dart back and forth and sometimes cross.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "33",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=16"
+      }
+    ],
+    "author": "Joey Latimer",
+    "dated": {
+      "year": 1984,
+      "label": "Earlier publication"
+    },
+    "dateNote": "The program names the October 1984 issue of Family Computing. The page also cites its 1985 anthology.",
+    "stripHeader": "000000650438424c41434b2e01000000",
+    "review": "Check how the program uses the computer’s memory and hardware."
   },
   {
     "id": "bongo-bash",
@@ -331,7 +494,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": true,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Guide Bongo the gorilla through a maze of flashing coconuts and patrolling robots.",
+    "printings": [
+      {
+        "publication": "inCider",
+        "printed": "May 1986",
+        "page": "Clipping 26",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=26"
+      }
+    ],
+    "author": "John and Ralph Romero",
+    "dated": {
+      "year": 1985,
+      "label": "Program copyright"
+    },
+    "dateNote": "The recovered program carries this copyright year.",
+    "stripHeader": "000000d006af424f4e474f2e81000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "bubble-sort",
@@ -427,7 +606,27 @@
       }
     ],
     "barcodeCount": 4,
-    "trial": "It sorted 100 lists of numbers and 30 grids of colors."
+    "trial": "It sorted 100 lists of numbers and 30 grids of colors.",
+    "printings": [
+      {
+        "publication": "A+",
+        "printed": "April 1986",
+        "page": "69",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=7"
+      },
+      {
+        "publication": "inCider",
+        "printed": "May 1986",
+        "page": "Clipping 24",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=24"
+      }
+    ],
+    "dated": {
+      "year": 1985,
+      "label": "UpTime copyright"
+    },
+    "dateNote": "The program names UpTime volume 10, number 9. The inCider reprint credits the UpTime programs to Viking Technologies, 1985.",
+    "stripHeader": "000000490913425542424c4581000000"
   },
   {
     "id": "car-cost",
@@ -468,7 +667,21 @@
         "caption": "One printed strip contains Car Cost."
       }
     ],
-    "barcodeCount": 1
+    "barcodeCount": 1,
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "66",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=33"
+      }
+    ],
+    "dated": {
+      "year": 1985,
+      "label": "Source book"
+    },
+    "dateNote": "Home Applications and Games for the Apple II Computers by Timothy P. Banse is the source credited in the sampler.",
+    "stripHeader": "0000005907ed4341522e434f01000000"
   },
   {
     "id": "cash-budget",
@@ -489,7 +702,29 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check the files and disk commands that this program needs."
+    "description": "Plan a small business budget and spot cash shortages across as many as 20 periods.",
+    "printings": [
+      {
+        "publication": "A+",
+        "printed": "February 1986",
+        "page": "9",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=9"
+      },
+      {
+        "publication": "II Computing",
+        "printed": "February–March 1986",
+        "page": "Clipping 36",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=36"
+      }
+    ],
+    "author": "Michael Kilpatrick",
+    "dated": {
+      "year": 1985,
+      "label": "Source book"
+    },
+    "dateNote": "The ad credits Michael Kilpatrick’s 1985 Essential Programs for Small Business Planning. The A+ clippings duplicate the same page.",
+    "stripHeader": "000000750c75434153482e4281000000",
+    "review": "Check the files and disk commands that this program needs."
   },
   {
     "id": "castle-game",
@@ -508,7 +743,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Build a castle by identifying shapes or choosing the right formula for each area.",
+    "printings": [
+      {
+        "publication": "II Computing",
+        "printed": "August–September 1986",
+        "page": "Clipping 32",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=32"
+      }
+    ],
+    "author": "Tracy and Lori Hershey",
+    "dated": {
+      "year": 1986,
+      "label": "Program copyright"
+    },
+    "dateNote": "The recovered program carries this copyright year.",
+    "stripHeader": "000000eb09ef434153544c4581000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "cauzin-demo",
@@ -529,7 +780,24 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Cauzin’s store demo includes eight tiny programs, from a timer to the game Space Pilot.",
+    "printings": [
+      {
+        "publication": "A+",
+        "printed": "February 1986",
+        "page": "9",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=9"
+      },
+      {
+        "publication": "II Computing",
+        "printed": "February–March 1986",
+        "page": "Clipping 36",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=36"
+      }
+    ],
+    "dateNote": "The demo collects several short programs. The two February A+ clippings come from the same issue.",
+    "stripHeader": "000000890bf64341555a494e01000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "cider-zap",
@@ -548,7 +816,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": true,
-    "description": "Check the files and disk commands that this program needs."
+    "description": "Inspect a floppy disk one sector at a time, check for damage or recover deleted files.",
+    "printings": [
+      {
+        "publication": "inCider",
+        "printed": "June 1986",
+        "page": "Clipping 18",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=18"
+      }
+    ],
+    "author": "Michael Petersen",
+    "dated": {
+      "year": 1985,
+      "label": "Program copyright"
+    },
+    "dateNote": "The recovered program carries this copyright year.",
+    "stripHeader": "0000008608a743494445522e81000000",
+    "review": "Check the files and disk commands that this program needs."
   },
   {
     "id": "circle",
@@ -567,7 +851,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Watch straight lines connecting points around a circle build a string-art pattern.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "55",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=27"
+      }
+    ],
+    "author": "Jeanette Sullivan and Dave Sullivan",
+    "dated": {
+      "year": 1985,
+      "label": "Source book"
+    },
+    "dateNote": "Applesoft BASIC Subroutines & Secrets is the source credited in the sampler.",
+    "stripHeader": "0000004e02ae434952434c4501000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "codes-master",
@@ -608,7 +908,21 @@
         "caption": "One printed strip contains Codes Master."
       }
     ],
-    "barcodeCount": 1
+    "barcodeCount": 1,
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "38",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=19"
+      }
+    ],
+    "dated": {
+      "year": 1984,
+      "label": "Earlier publication"
+    },
+    "dateNote": "Credited to the June 1984 issue of Enter.",
+    "stripHeader": "000000b00352434f4445532e01000000"
   },
   {
     "id": "comet-halley",
@@ -627,7 +941,22 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Trace Halley’s orbit and record a 1986 sighting, from sky conditions to brightness.",
+    "printings": [
+      {
+        "publication": "inCider",
+        "printed": "June 1986",
+        "page": "Clipping 20",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=20"
+      }
+    ],
+    "dated": {
+      "year": 1985,
+      "label": "UpTime copyright"
+    },
+    "dateNote": "The inCider insert credits the UpTime programs to Viking Technologies, 1985.",
+    "stripHeader": "0000002d0a7e434f4d45542e81000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "comet-quiz",
@@ -646,7 +975,22 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Each correct answer about comets earns a chance to land a lunar module on the Moon.",
+    "printings": [
+      {
+        "publication": "inCider",
+        "printed": "June 1986",
+        "page": "Clipping 19",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=19"
+      }
+    ],
+    "dated": {
+      "year": 1985,
+      "label": "UpTime copyright"
+    },
+    "dateNote": "The inCider insert credits the UpTime programs to Viking Technologies, 1985.",
+    "stripHeader": "0000005e09e2434f4d45542e81000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "compuglory",
@@ -665,7 +1009,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "A field of stars and rows of stripes turn into a waving American flag.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "16",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=8"
+      }
+    ],
+    "author": "William H. DeWitt",
+    "dated": {
+      "year": 1985,
+      "label": "Source book"
+    },
+    "dateNote": "Art and Graphics on the Apple II/IIe is the source credited in the sampler.",
+    "stripHeader": "000000240476434f4d50554701000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "concentration",
@@ -685,7 +1045,29 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Two players match hidden pairs, then solve a math problem to earn full credit.",
+    "printings": [
+      {
+        "publication": "Nibble",
+        "printed": "April 1986",
+        "page": "Clipping 49",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=49"
+      },
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "9",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=4"
+      }
+    ],
+    "author": "Steven Wong",
+    "dated": {
+      "year": 1984,
+      "label": "Program copyright"
+    },
+    "dateNote": "The sampler cites the December 1984 issue of Nibble.",
+    "stripHeader": "000000a30d11434f4e43454e81000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "demo",
@@ -704,7 +1086,18 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Hi-Res Packer compresses pictures to fit more on a floppy disk and unpacks them again.",
+    "printings": [
+      {
+        "publication": "The Apple II Review",
+        "printed": "Spring 1986",
+        "page": "Clipping 53",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=53"
+      }
+    ],
+    "dateNote": "The ad describes a short demonstration of Michael Ackerman’s Hi-res Packer, published in October 1985. The demonstration itself is undated.",
+    "stripHeader": "000000fd03d844454d4f2e7301000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "digital-diamond",
@@ -745,7 +1138,21 @@
         "caption": "One printed strip contains Digital Diamond."
       }
     ],
-    "barcodeCount": 1
+    "barcodeCount": 1,
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "37",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=18"
+      }
+    ],
+    "dated": {
+      "year": 1985,
+      "label": "Earlier publication"
+    },
+    "dateNote": "Credited to the May 1985 issue of Enter.",
+    "stripHeader": "0000009c0dd544494749544101000000"
   },
   {
     "id": "dino-math",
@@ -764,7 +1171,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": true,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Count dinosaurs or use them to practice addition and subtraction.",
+    "printings": [
+      {
+        "publication": "inCider",
+        "printed": "June 1986",
+        "page": "Clipping 22",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=22"
+      }
+    ],
+    "author": "Michael A. Seeds",
+    "dated": {
+      "year": 1984,
+      "label": "Program copyright"
+    },
+    "dateNote": "The recovered program carries this copyright year.",
+    "stripHeader": "000000aa057144494e4f2e4d81000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "disk-doctor",
@@ -783,7 +1206,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check the files and disk commands that this program needs."
+    "description": "Examine the contents of a floppy disk and try to recover deleted files.",
+    "printings": [
+      {
+        "publication": "Nibble Disk Doctor",
+        "printed": "1985",
+        "page": "PDF 11–12",
+        "url": "https://archive.org/details/Cauzin_SoftStrip_StripWare"
+      }
+    ],
+    "author": "Ben E. Colley",
+    "dated": {
+      "year": 1981,
+      "label": "Program copyright"
+    },
+    "dateNote": "The program lists a 1981 copyright and January 1982 date. Its StripWare page credits Nibble volume III, 1983.",
+    "stripHeader": "000000bd0aaa4449534b204481000000",
+    "review": "Check the files and disk commands that this program needs."
   },
   {
     "id": "ecto-blaster",
@@ -802,7 +1241,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Drive off the ghosts invading your home with the keyboard or a joystick.",
+    "printings": [
+      {
+        "publication": "II Computing",
+        "printed": "April–May 1986",
+        "page": "Clipping 35",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=35"
+      }
+    ],
+    "author": "Stephan Schwirzke",
+    "dated": {
+      "year": 1985,
+      "label": "Program copyright"
+    },
+    "dateNote": "The recovered program carries this copyright year.",
+    "stripHeader": "0000004c0dec4543544f2e4201000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "electric-abacus",
@@ -821,7 +1276,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check how the program uses the computer’s memory and hardware."
+    "description": "Watch beads move across an abacus as you add, subtract, multiply or divide.",
+    "printings": [
+      {
+        "publication": "Nibble",
+        "printed": "May 1986",
+        "page": "Clipping 47",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=47"
+      }
+    ],
+    "author": "Paul Raymer",
+    "dated": {
+      "year": 1982,
+      "label": "Program copyright"
+    },
+    "dateNote": "The recovered program carries this copyright year.",
+    "stripHeader": "000000e20d54454c4543545201000000",
+    "review": "Check how the program uses the computer’s memory and hardware."
   },
   {
     "id": "fastermind",
@@ -841,7 +1312,29 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check how the program uses the computer’s memory and hardware."
+    "description": "Crack a four-digit code in nine guesses, keeping an eye out for repeated digits.",
+    "printings": [
+      {
+        "publication": "A+",
+        "printed": "September 1986",
+        "page": "Clipping 3",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=3"
+      },
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "20",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=10"
+      }
+    ],
+    "author": "Tim Hartnell",
+    "dated": {
+      "year": 1983,
+      "label": "Source book"
+    },
+    "dateNote": "Tim Hartnell’s Giant Book of Computer Games, first published in Britain in 1983 is the source credited in the sampler.",
+    "stripHeader": "0000003a05e746415354455201000000",
+    "review": "Check how the program uses the computer’s memory and hardware."
   },
   {
     "id": "flash-math",
@@ -860,7 +1353,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Choose a number range and a time limit, then practice with flashcards or take a quiz.",
+    "printings": [
+      {
+        "publication": "II Computing",
+        "printed": "October–November 1986",
+        "page": "Clipping 31",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=31"
+      }
+    ],
+    "author": "Michael J. Biancalana",
+    "dated": {
+      "year": 1986,
+      "label": "Program copyright"
+    },
+    "dateNote": "The recovered program carries this copyright year.",
+    "stripHeader": "000000aa0a27424c4f434b2e81000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "golden-days",
@@ -879,7 +1388,22 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check the files and disk commands that this program needs."
+    "description": "Enter a birthday to chart a month of supposed physical, emotional and mental cycles.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "22",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=11"
+      }
+    ],
+    "dated": {
+      "year": 1985,
+      "label": "Source book"
+    },
+    "dateNote": "Tim Hartnell’s Second Giant Book of Computer Games is the source credited in the sampler.",
+    "stripHeader": "000000e40740474f4c44454e01000000",
+    "review": "Check the files and disk commands that this program needs."
   },
   {
     "id": "grand-prix",
@@ -926,7 +1450,21 @@
         "caption": "Grand Prix begins in the first strip and ends in the second. It shares this pair with two other games."
       }
     ],
-    "barcodeCount": 2
+    "barcodeCount": 2,
+    "printings": [
+      {
+        "publication": "inCider",
+        "printed": "May 1986",
+        "page": "Clipping 28",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=28"
+      }
+    ],
+    "dated": {
+      "year": 1985,
+      "label": "Source book"
+    },
+    "dateNote": "The insert credits Tim Hartnell’s Second Giant Book of Computer Games, published in 1985.",
+    "stripHeader": "0000009c0c26524f424f542e81000000"
   },
   {
     "id": "hammurabi",
@@ -967,7 +1505,21 @@
         "caption": "One printed strip contains Hammurabi."
       }
     ],
-    "barcodeCount": 1
+    "barcodeCount": 1,
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "61",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=30"
+      }
+    ],
+    "dated": {
+      "year": 1983,
+      "label": "Earlier publication"
+    },
+    "dateNote": "This version is credited to Computers in Science and Social Studies (1983). Earlier versions of the game exist.",
+    "stripHeader": "000000340e8e48414d4d555201000000"
   },
   {
     "id": "happy-birthday",
@@ -986,7 +1538,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check the files and disk commands that this program needs."
+    "description": "Set a name to the tune of Happy Birthday and choose how the letters appear.",
+    "printings": [
+      {
+        "publication": "Nibble",
+        "printed": "May 1986",
+        "page": "Clipping 43",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=43"
+      }
+    ],
+    "author": "Jonathan Cohen",
+    "dated": {
+      "year": 1985,
+      "label": "Program copyright"
+    },
+    "dateNote": "The recovered program carries this copyright year.",
+    "stripHeader": "000000440a2a48415050592e01000000",
+    "review": "Check the files and disk commands that this program needs."
   },
   {
     "id": "heading",
@@ -1005,7 +1573,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check the files and disk commands that this program needs."
+    "description": "Replace the standard Disk Volume heading in an Apple DOS disk catalog with your own.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "54",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=27"
+      }
+    ],
+    "author": "Jeanette Sullivan and Dave Sullivan",
+    "dated": {
+      "year": 1985,
+      "label": "Source book"
+    },
+    "dateNote": "Applesoft BASIC Subroutines & Secrets is the source credited in the sampler.",
+    "stripHeader": "000000b3024b48454144494e01000000",
+    "review": "Check the files and disk commands that this program needs."
   },
   {
     "id": "home-on-range",
@@ -1024,7 +1608,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check how the program uses the computer’s memory and hardware."
+    "description": "Hear the Apple II play Home on the Range, one note at a time.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "32",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=16"
+      }
+    ],
+    "author": "Michael Howard and Alan Arthur",
+    "dated": {
+      "year": 1984,
+      "label": "Earlier publication"
+    },
+    "dateNote": "Credited to Family Computing, December 1984.",
+    "stripHeader": "000000c80357484f4d452e4f01000000",
+    "review": "Check how the program uses the computer’s memory and hardware."
   },
   {
     "id": "hour-glass",
@@ -1085,7 +1685,27 @@
       }
     ],
     "barcodeCount": 1,
-    "trial": "The timer completed all eight tests. A minute took about 68 seconds at the original speed."
+    "trial": "The timer completed all eight tests. A minute took about 68 seconds at the original speed.",
+    "printings": [
+      {
+        "publication": "Nibble",
+        "printed": "May 1986",
+        "page": "Clipping 48",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=48"
+      },
+      {
+        "publication": "Nibble",
+        "printed": "June 1986",
+        "page": "Clipping 37",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=37"
+      }
+    ],
+    "dated": {
+      "year": 1982,
+      "label": "Program copyright"
+    },
+    "dateNote": "The instruction file credits Nibble, volume 3, number 5. Both 1986 printings contain the same program.",
+    "stripHeader": "0000006407f1484f55522e4781000000"
   },
   {
     "id": "i-ching",
@@ -1104,7 +1724,22 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check how the program uses the computer’s memory and hardware."
+    "description": "Each keypress simulates six coin tosses and displays the results as colored bars.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "67",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=33"
+      }
+    ],
+    "dated": {
+      "year": 1985,
+      "label": "Source book"
+    },
+    "dateNote": "Home Applications and Games for the Apple II Computers by Timothy P. Banse is the source credited in the sampler.",
+    "stripHeader": "000000af0445492e4348494e01000000",
+    "review": "Check how the program uses the computer’s memory and hardware."
   },
   {
     "id": "jumble",
@@ -1145,7 +1780,21 @@
         "caption": "One printed strip contains Jumble."
       }
     ],
-    "barcodeCount": 1
+    "barcodeCount": 1,
+    "printings": [
+      {
+        "publication": "The BASIC Apple IIc",
+        "printed": "1985",
+        "page": "PDF 9",
+        "url": "https://archive.org/details/Cauzin_SoftStrip_StripWare"
+      }
+    ],
+    "dated": {
+      "year": 1985,
+      "label": "Source book"
+    },
+    "dateNote": "The BASIC Apple IIc, by Gary Cornell and William Abikoff is the source credited in the sampler.",
+    "stripHeader": "000000fd07fd4a554d424c4501000000"
   },
   {
     "id": "jumping-fallout",
@@ -1186,7 +1835,21 @@
         "caption": "One printed strip contains Jumping Fallout."
       }
     ],
-    "barcodeCount": 1
+    "barcodeCount": 1,
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "21",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=10"
+      }
+    ],
+    "dated": {
+      "year": 1985,
+      "label": "Source book"
+    },
+    "dateNote": "Tim Hartnell’s Second Giant Book of Computer Games is the source credited in the sampler.",
+    "stripHeader": "0000006a06e04a554d50494e01000000"
   },
   {
     "id": "kaleidoscope",
@@ -1226,7 +1889,21 @@
       }
     ],
     "barcodeCount": 1,
-    "trial": "Twelve different patterns appeared in 90 seconds of Apple II time."
+    "trial": "Twelve different patterns appeared in 90 seconds of Apple II time.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "40",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=20"
+      }
+    ],
+    "dated": {
+      "year": 1985,
+      "label": "Earlier publication"
+    },
+    "dateNote": "Credited to the March 1985 issue of Enter.",
+    "stripHeader": "0000005901634b414c45494401000000"
   },
   {
     "id": "kentucky-derby",
@@ -1267,7 +1944,21 @@
         "caption": "The second strip holds the end of Grand Prix and all of Kentucky Derby."
       }
     ],
-    "barcodeCount": 1
+    "barcodeCount": 1,
+    "printings": [
+      {
+        "publication": "inCider",
+        "printed": "May 1986",
+        "page": "Clipping 28",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=28"
+      }
+    ],
+    "dated": {
+      "year": 1985,
+      "label": "Source book"
+    },
+    "dateNote": "The insert credits Tim Hartnell’s Second Giant Book of Computer Games, published in 1985.",
+    "stripHeader": "0000009c0c26524f424f542e81000000"
   },
   {
     "id": "ladybug",
@@ -1286,7 +1977,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Steer a ladybug with the keyboard or joystick to draw a trail of color.",
+    "printings": [
+      {
+        "publication": "II Computing",
+        "printed": "April–May 1986",
+        "page": "Clipping 35",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=35"
+      }
+    ],
+    "author": "Steve Koepke",
+    "dated": {
+      "year": 1985,
+      "label": "Program copyright"
+    },
+    "dateNote": "The printed page credits Steve Koepke, abbreviated S. R. Koepke in the program.",
+    "stripHeader": "000000a606e34c414459425501000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "loan-reduction",
@@ -1305,7 +2012,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check how the program uses the computer’s memory and hardware."
+    "description": "See how much of each loan payment goes toward interest and how much pays down the loan.",
+    "printings": [
+      {
+        "publication": "Nibble",
+        "printed": "June 1986",
+        "page": "Clipping 39",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=39"
+      }
+    ],
+    "author": "Larry Abrams",
+    "dated": {
+      "year": 1980,
+      "label": "Program copyright"
+    },
+    "dateNote": "The recovered program carries this copyright year.",
+    "stripHeader": "0000007106304c4f414e2e5281000000",
+    "review": "Check how the program uses the computer’s memory and hardware."
   },
   {
     "id": "love",
@@ -1324,7 +2047,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check the files and disk commands that this program needs."
+    "description": "Print a tribute to Robert Indiana’s LOVE design using a message of your own.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "60",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=30"
+      }
+    ],
+    "author": "David H. Ahl",
+    "dated": {
+      "year": 1976,
+      "label": "Source book"
+    },
+    "dateNote": "The Best of Creative Computing, volume 1 is the source credited in the sampler.",
+    "stripHeader": "000000b405384c4f56452e5301000000",
+    "review": "Check the files and disk commands that this program needs."
   },
   {
     "id": "lunatic",
@@ -1343,7 +2082,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Use a joystick to bring a lunar lander down gently in the middle of a landing pad.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "74",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=37"
+      }
+    ],
+    "author": "Clifford M. Wilcox",
+    "dated": {
+      "year": 1985,
+      "label": "Program copyright"
+    },
+    "dateNote": "The program credits Apple Fun and Games by Clifford M. Wilcox.",
+    "stripHeader": "000000bb10f14c554e41544901000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "m-battleship",
@@ -1362,7 +2117,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check the files and disk commands that this program needs."
+    "description": "Two players connect their Apple IIs by modem for a long-distance game of Battleship.",
+    "printings": [
+      {
+        "publication": "inCider",
+        "printed": "March 1986",
+        "page": "Clipping 30",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=30"
+      }
+    ],
+    "author": "Kerry J. Lanz and Robert M. Ryan",
+    "dated": {
+      "year": 1985,
+      "label": "Earlier publication"
+    },
+    "dateNote": "The page cites the May 1985 issue of inCider.",
+    "stripHeader": "0000000c0c854d2e4241545481000000",
+    "review": "Check the files and disk commands that this program needs."
   },
   {
     "id": "mailing-list",
@@ -1381,7 +2152,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": true,
-    "description": "Check the files and disk commands that this program needs."
+    "description": "Keep an address book on disk, update entries and print addresses on envelopes.",
+    "printings": [
+      {
+        "publication": "inCider",
+        "printed": "June 1986",
+        "page": "Clipping 21",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=21"
+      }
+    ],
+    "author": "George Duffey",
+    "dated": {
+      "year": 1985,
+      "label": "Program date"
+    },
+    "dateNote": "The Envelope Addresser header is dated January 23, 1985.",
+    "stripHeader": "000000e208844d41494c494e81000000",
+    "review": "Check the files and disk commands that this program needs."
   },
   {
     "id": "marble-mania",
@@ -1400,7 +2187,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Jump marbles over one another until a single marble remains in the center.",
+    "printings": [
+      {
+        "publication": "II Computing",
+        "printed": "April–May 1986",
+        "page": "Clipping 35",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=35"
+      }
+    ],
+    "author": "Bill Marquardt",
+    "dated": {
+      "year": 1985,
+      "label": "Program copyright"
+    },
+    "dateNote": "The recovered program carries this copyright year.",
+    "stripHeader": "0000006a0ae54d4152424c4581000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "masterguess",
@@ -1418,7 +2221,20 @@
     "trial": "Its 14,848 bytes of resources agree with an independent Boston Computer Society disk. The original distribution notice remains intact.",
     "programHashes": [
       "218fe0bc26ef28e4c5d1c6492387604a753a479bf6d8f9c08b04c5936d94c578"
-    ]
+    ],
+    "printings": [
+      {
+        "publication": "Nibble Mac",
+        "printed": "May–June 1986",
+        "page": "Archive leaves 16–17",
+        "url": "https://archive.org/details/nibble-mac-may-june-1986/page/n16/mode/1up"
+      }
+    ],
+    "dated": {
+      "year": 1985,
+      "label": "Author credit"
+    },
+    "dateNote": "The preserved application credits Bob Arning, 1985."
   },
   {
     "id": "menumaker",
@@ -1437,7 +2253,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check the files and disk commands that this program needs."
+    "description": "Choose programs from a floppy disk and build a numbered menu to launch them.",
+    "printings": [
+      {
+        "publication": "inCider",
+        "printed": "October 1986",
+        "page": "Clipping 14",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=14"
+      }
+    ],
+    "author": "Ken Watters",
+    "dated": {
+      "year": 1985,
+      "label": "Reprint credit"
+    },
+    "dateNote": "The page credits the Apple Puget Sound Program Library Exchange, 1985.",
+    "stripHeader": "000000a505dd4d454e554d4181000000",
+    "review": "Check the files and disk commands that this program needs."
   },
   {
     "id": "moire",
@@ -1456,7 +2288,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Fans of colored lines overlap to create rippling patterns like watered silk.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "28",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=14"
+      }
+    ],
+    "author": "Roy E. Myers",
+    "dated": {
+      "year": 1982,
+      "label": "Source book"
+    },
+    "dateNote": "Microcomputer Graphics for the Apple Computer is the source credited in the sampler.",
+    "stripHeader": "000000bc013a4d4f4952452e01000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "mouse-busters",
@@ -1475,7 +2323,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check the files and disk commands that this program needs."
+    "description": "Steer a snake to catch ten mice in one game and dodge mousetraps in another.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "73",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=36"
+      }
+    ],
+    "author": "Clifford M. Wilcox",
+    "dated": {
+      "year": 1985,
+      "label": "Program copyright"
+    },
+    "dateNote": "The program credits Apple Fun and Games by Clifford M. Wilcox.",
+    "stripHeader": "000000040df44d4f5553452e01000000",
+    "review": "Check the files and disk commands that this program needs."
   },
   {
     "id": "mugwump",
@@ -1516,7 +2380,21 @@
         "caption": "One printed strip contains Mugwump."
       }
     ],
-    "barcodeCount": 1
+    "barcodeCount": 1,
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "49",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=24"
+      }
+    ],
+    "dated": {
+      "year": 1978,
+      "label": "Source book"
+    },
+    "dateNote": "A one-creature predecessor appeared in April 1973. This four-creature version credits BASIC Computer Games, edited by David H. Ahl. The exact date of the Apple II adaptation is unknown.",
+    "stripHeader": "0000009d056c4d554757554d01000000"
   },
   {
     "id": "music-composer",
@@ -1535,7 +2413,22 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check how the program uses the computer’s memory and hardware."
+    "description": "Play three octaves of music on three rows of the Apple II keyboard.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "65",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=32"
+      }
+    ],
+    "dated": {
+      "year": 1985,
+      "label": "Source book"
+    },
+    "dateNote": "Home Applications and Games for the Apple II Computers by Timothy P. Banse is the source credited in the sampler.",
+    "stripHeader": "00000060067c4d555349432e01000000",
+    "review": "Check how the program uses the computer’s memory and hardware."
   },
   {
     "id": "one-liners",
@@ -1554,7 +2447,22 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Eight contest winners each fit a program on one line, from an alarm timer to a game.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "8",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=4"
+      }
+    ],
+    "dated": {
+      "year": 1985,
+      "label": "Earlier publication"
+    },
+    "dateNote": "The sampler describes a selection from January through August 1985 issues of Nibble.",
+    "stripHeader": "000000cb071c4f4e452e4c4901000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "organ-apple",
@@ -1573,7 +2481,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Turn the Apple II into an organ with two rows of keys and a space bar for rests.",
+    "printings": [
+      {
+        "publication": "Nibble",
+        "printed": "May 1986",
+        "page": "Clipping 43",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=43"
+      }
+    ],
+    "author": "Joseph Youngblood",
+    "dated": {
+      "year": 1984,
+      "label": "Program copyright"
+    },
+    "dateNote": "The recovered program carries this copyright year.",
+    "stripHeader": "0000009606934f5247414e2e81000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "orrery",
@@ -1592,7 +2516,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Choose a date and a range of planets to see how their positions change over time.",
+    "printings": [
+      {
+        "publication": "II Computing",
+        "printed": "August–September 1986",
+        "page": "Clipping 32",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=32"
+      }
+    ],
+    "author": "Donald Tattersfield",
+    "dated": {
+      "year": 1986,
+      "label": "Program copyright"
+    },
+    "dateNote": "The recovered program carries this copyright year.",
+    "stripHeader": "000000eb09ef434153544c4581000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "paint-brush",
@@ -1632,7 +2572,21 @@
       }
     ],
     "barcodeCount": 1,
-    "trial": "The sample drawing matched all 1,600 expected pixels."
+    "trial": "The sample drawing matched all 1,600 expected pixels.",
+    "printings": [
+      {
+        "publication": "The BASIC Apple IIc",
+        "printed": "1985",
+        "page": "PDF 8",
+        "url": "https://archive.org/details/Cauzin_SoftStrip_StripWare"
+      }
+    ],
+    "dated": {
+      "year": 1985,
+      "label": "Source book"
+    },
+    "dateNote": "The BASIC Apple IIc, by Gary Cornell and William Abikoff is the source credited in the sampler.",
+    "stripHeader": "0000008a06835041494e544201000000"
   },
   {
     "id": "perpetual-calendar",
@@ -1673,7 +2627,21 @@
         "caption": "One printed strip contains Perpetual Calendar."
       }
     ],
-    "barcodeCount": 1
+    "barcodeCount": 1,
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "31",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=15"
+      }
+    ],
+    "dated": {
+      "year": 1985,
+      "label": "Earlier publication"
+    },
+    "dateNote": "Credited to Family Computing, January 1985.",
+    "stripHeader": "0000001d07fd50455250455401000000"
   },
   {
     "id": "polar-coords",
@@ -1692,7 +2660,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Turn trigonometry into drawings of hearts, roses and four-leaf clovers.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "15",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=7"
+      }
+    ],
+    "author": "Gary Cornell and William Abikoff",
+    "dated": {
+      "year": 1985,
+      "label": "Source book"
+    },
+    "dateNote": "The BASIC Apple IIc, by Gary Cornell and William Abikoff is the source credited in the sampler.",
+    "stripHeader": "0000001c064e504f4c41522e01000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "polar-hex-sign",
@@ -1711,7 +2695,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Circles and looping figure eights form a pattern inspired by Pennsylvania Dutch hex signs.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "27",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=13"
+      }
+    ],
+    "author": "Roy E. Myers",
+    "dated": {
+      "year": 1982,
+      "label": "Source book"
+    },
+    "dateNote": "Microcomputer Graphics for the Apple Computer is the source credited in the sampler.",
+    "stripHeader": "000000a80222504f4c41522e01000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "poster-printer",
@@ -1731,7 +2731,29 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": true,
-    "description": "Check the files and disk commands that this program needs."
+    "description": "Turn a short message into a poster by stretching the letters taller or wider.",
+    "printings": [
+      {
+        "publication": "A+",
+        "printed": "May 1986",
+        "page": "Clipping 6",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=6"
+      },
+      {
+        "publication": "inCider",
+        "printed": "May 1986",
+        "page": "Clipping 25",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=25"
+      }
+    ],
+    "author": "Jeffery Mills and John Fedak",
+    "dated": {
+      "year": 1984,
+      "label": "Program copyright"
+    },
+    "dateNote": "The program carries a 1984 inCider copyright. The 1986 ad gives a separate 1985 reprint credit.",
+    "stripHeader": "000000ae0787504f5354455281000000",
+    "review": "Check the files and disk commands that this program needs."
   },
   {
     "id": "pyramid",
@@ -1750,7 +2772,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Watch a pyramid turn in three dimensions as the computer hides the edges at the back.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "25",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=12"
+      }
+    ],
+    "author": "Roy E. Myers",
+    "dated": {
+      "year": 1982,
+      "label": "Source book"
+    },
+    "dateNote": "Microcomputer Graphics for the Apple Computer is the source credited in the sampler.",
+    "stripHeader": "000000ab0967505952414d4901000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "r-for-red",
@@ -1769,7 +2807,22 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check how the program uses the computer’s memory and hardware."
+    "description": "Repeat a growing sequence of colored flashes, each paired with its own musical note.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "68",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=34"
+      }
+    ],
+    "dated": {
+      "year": 1985,
+      "label": "Source book"
+    },
+    "dateNote": "Home Applications and Games for the Apple II Computers by Timothy P. Banse is the source credited in the sampler.",
+    "stripHeader": "000000f30761522e464f522e01000000",
+    "review": "Check how the program uses the computer’s memory and hardware."
   },
   {
     "id": "red2blue",
@@ -1786,7 +2839,22 @@
     "trial": "Two editions of BYTE yielded exactly the same program. Both instruction files identify the utility as public domain.",
     "programHashes": [
       "ab860f14250d9c32333325bd0a11a9dbc96bc0436ff9ed01885e90f7d68ef6d0"
-    ]
+    ],
+    "printings": [
+      {
+        "publication": "BYTE",
+        "printed": "July 1986",
+        "page": "183",
+        "url": "https://archive.org/details/byte-magazine-1986-07/page/n186/mode/1up"
+      },
+      {
+        "publication": "BYTE",
+        "printed": "August 1986",
+        "page": "293",
+        "url": "https://archive.org/details/byte-magazine-1986-08/page/n326/mode/1up"
+      }
+    ],
+    "dateNote": "The same utility was recovered from both BYTE issues. Its original creation date is unconfirmed."
   },
   {
     "id": "robot-minefield",
@@ -1827,7 +2895,21 @@
         "caption": "The first strip holds Robot Minefield and the start of Grand Prix."
       }
     ],
-    "barcodeCount": 1
+    "barcodeCount": 1,
+    "printings": [
+      {
+        "publication": "inCider",
+        "printed": "May 1986",
+        "page": "Clipping 28",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=28"
+      }
+    ],
+    "dated": {
+      "year": 1983,
+      "label": "Source book"
+    },
+    "dateNote": "Tim Hartnell’s first Giant Book of Computer Games appeared in Britain in 1983. The insert cites 1983 and 1984.",
+    "stripHeader": "0000009c0c26524f424f542e81000000"
   },
   {
     "id": "rotating-fan",
@@ -1846,7 +2928,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Lines sweep across the screen in a fan of randomly sized and colored segments.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "43",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=21"
+      }
+    ],
+    "author": "Mitchell Waite",
+    "dated": {
+      "year": 1979,
+      "label": "Source book"
+    },
+    "dateNote": "Computer Graphics Primer by Mitchell Waite is the source credited in the sampler.",
+    "stripHeader": "000000890278524f5441544901000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "scramble",
@@ -1866,7 +2964,29 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Slide fifteen numbered tiles back into order and see how many moves it takes.",
+    "printings": [
+      {
+        "publication": "Nibble",
+        "printed": "June 1986",
+        "page": "Clipping 38",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=38"
+      },
+      {
+        "publication": "Nibble",
+        "printed": "May 1986",
+        "page": "Clipping 44",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=44"
+      }
+    ],
+    "author": "Donald W. Miller Jr.",
+    "dated": {
+      "year": 1982,
+      "label": "Program copyright"
+    },
+    "dateNote": "The recovered program carries this copyright year.",
+    "stripHeader": "000000ca0667534352414d4281000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "scroll-demo",
@@ -1885,7 +3005,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check the files and disk commands that this program needs."
+    "description": "See how the Apple II can slide a whole screen of text down, left or right.",
+    "printings": [
+      {
+        "publication": "Nibble",
+        "printed": "June 1986",
+        "page": "Clipping 39",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=39"
+      }
+    ],
+    "author": "Bill Fortenberry",
+    "dated": {
+      "year": 1982,
+      "label": "Program copyright"
+    },
+    "dateNote": "The instruction file credits Apple Scroller in Nibble, volume 3, number 7.",
+    "stripHeader": "000000850a345343524f4c4c81000000",
+    "review": "Check the files and disk commands that this program needs."
   },
   {
     "id": "sheep-station",
@@ -1926,7 +3062,21 @@
         "caption": "One printed strip contains Sheep Station."
       }
     ],
-    "barcodeCount": 1
+    "barcodeCount": 1,
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "19",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=9"
+      }
+    ],
+    "dated": {
+      "year": 1985,
+      "label": "Source book"
+    },
+    "dateNote": "Tim Hartnell’s Second Giant Book of Computer Games is the source credited in the sampler.",
+    "stripHeader": "00000033102753484545502e01000000"
   },
   {
     "id": "slinky",
@@ -1945,7 +3095,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Lines join random dots, then pull them toward one point in a spring-like animation.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "46",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=23"
+      }
+    ],
+    "author": "Mitchell Waite",
+    "dated": {
+      "year": 1979,
+      "label": "Source book"
+    },
+    "dateNote": "Computer Graphics Primer by Mitchell Waite is the source credited in the sampler.",
+    "stripHeader": "000000ba02b4534c494e4b5901000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "snowflake",
@@ -1964,7 +3130,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "A single square spun at different sizes creates four colorful snowflake designs.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "45",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=22"
+      }
+    ],
+    "author": "Mitchell Waite",
+    "dated": {
+      "year": 1979,
+      "label": "Source book"
+    },
+    "dateNote": "Computer Graphics Primer by Mitchell Waite is the source credited in the sampler.",
+    "stripHeader": "0000002303fd534e4f57464c01000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "softball-stats",
@@ -1983,7 +3165,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": true,
-    "description": "Check the files and disk commands that this program needs."
+    "description": "Enter a team’s results after each game and print batting and fielding averages.",
+    "printings": [
+      {
+        "publication": "inCider",
+        "printed": "May 1986",
+        "page": "Clipping 23",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=23"
+      }
+    ],
+    "author": "Bob Ryan",
+    "dated": {
+      "year": 1985,
+      "label": "Program copyright"
+    },
+    "dateNote": "The recovered program carries this copyright year.",
+    "stripHeader": "00000049077f534f4654424181000000",
+    "review": "Check the files and disk commands that this program needs."
   },
   {
     "id": "sound-of-pascal",
@@ -2065,7 +3263,27 @@
         ],
         "caption": "MacUser reprinted the damaged page with the strips upside down. The left four belong to the music program."
       }
-    ]
+    ],
+    "printings": [
+      {
+        "publication": "MacUser",
+        "printed": "October 1986",
+        "page": "163",
+        "url": "https://vintageapple.org/macuser/pdf/MacUser_8610_October_1986.pdf#page=171"
+      },
+      {
+        "publication": "MacUser",
+        "printed": "December 1986",
+        "page": "198",
+        "url": "https://vintageapple.org/macuser/pdf/MacUser_8612_December_1986.pdf#page=206"
+      }
+    ],
+    "dated": {
+      "year": 1986,
+      "label": "Program copyright"
+    },
+    "dateNote": "The program displays a 1986 copyright and credits Steven Martin. The score is older.",
+    "stripHeader": "000000910bf7534f554e442e81000000"
   },
   {
     "id": "speed-drills",
@@ -2084,7 +3302,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check the files and disk commands that this program needs."
+    "description": "Set a time limit for each math problem and decide how close an estimate must be.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "71",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=35"
+      }
+    ],
+    "author": "George Stewart",
+    "dated": {
+      "year": 1984,
+      "label": "Source book"
+    },
+    "dateNote": "The Apple Program Factory by George Stewart is the source credited in the sampler.",
+    "stripHeader": "000000560d2753504545442e01000000",
+    "review": "Check the files and disk commands that this program needs."
   },
   {
     "id": "spinner-demo1",
@@ -2103,7 +3337,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check the files and disk commands that this program needs."
+    "description": "Send a message spinning around the edges of the screen like a theater marquee.",
+    "printings": [
+      {
+        "publication": "Nibble",
+        "printed": "March 1986",
+        "page": "Clipping 50",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=50"
+      }
+    ],
+    "author": "Steven Kearns",
+    "dated": {
+      "year": 1985,
+      "label": "Program copyright"
+    },
+    "dateNote": "The program carries a 1985 copyright. The page cites an earlier Screen Spinner article from November 1984.",
+    "stripHeader": "0000005d0b635350494e4e4501000000",
+    "review": "Check the files and disk commands that this program needs."
   },
   {
     "id": "stack-attack",
@@ -2123,7 +3373,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": true,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Beat the computer to four in a row on a stack of four game boards.",
+    "printings": [
+      {
+        "publication": "inCider",
+        "printed": "June 1986",
+        "page": "Archive leaf 71",
+        "url": "https://archive.org/details/inCider_1986-06/page/n71/mode/1up"
+      }
+    ],
+    "author": "Subu Magge",
+    "dated": {
+      "year": 1984,
+      "label": "Program copyright"
+    },
+    "dateNote": "The program carries a 1984 inCider copyright. The June 1986 insert reprints it.",
+    "stripHeader": "00000086080a535441434b2e81000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "starwatch",
@@ -2143,7 +3409,28 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Follow Halley’s Comet through the constellations and test how many you can recognize.",
+    "printings": [
+      {
+        "publication": "A+",
+        "printed": "May 1986",
+        "page": "Clipping 6",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=6"
+      },
+      {
+        "publication": "inCider",
+        "printed": "May 1986",
+        "page": "Clipping 27",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=27"
+      }
+    ],
+    "dated": {
+      "year": 1985,
+      "label": "UpTime copyright"
+    },
+    "dateNote": "The inCider insert credits the UpTime programs to Viking Technologies, 1985.",
+    "stripHeader": "0000000a0c3a53544152574181000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "sunrise",
@@ -2162,7 +3449,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check the files and disk commands that this program needs."
+    "description": "Choose a location and starting date to make a table of sunrise and sunset times.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "56",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=28"
+      }
+    ],
+    "author": "Wayne Overbeck and James A. Steffen",
+    "dated": {
+      "year": 1984,
+      "label": "Source book"
+    },
+    "dateNote": "Computer Programs for Amateur Radio is the source credited in the sampler.",
+    "stripHeader": "00000030104f53554e52495301000000",
+    "review": "Check the files and disk commands that this program needs."
   },
   {
     "id": "surface-plane",
@@ -2181,7 +3484,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "A flat vertical sheet slices through a curved surface in a three-dimensional drawing.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "26",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=13"
+      }
+    ],
+    "author": "Roy E. Myers",
+    "dated": {
+      "year": 1982,
+      "label": "Source book"
+    },
+    "dateNote": "Microcomputer Graphics for the Apple Computer is the source credited in the sampler.",
+    "stripHeader": "0000001f081953555246414301000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "switch",
@@ -2200,7 +3519,20 @@
     "trial": "All 1,798 bytes in the resource fork match the author’s 1985 online release. The source comes from the author’s separate posting.",
     "programHashes": [
       "b3111226c26937c48b8a695e9ad450289f644d99f97e59e44f9a1bb11edb8690"
-    ]
+    ],
+    "printings": [
+      {
+        "publication": "Nibble Mac",
+        "printed": "May–June 1986",
+        "page": "Archive leaf 19",
+        "url": "https://archive.org/details/nibble-mac-may-june-1986/page/n19/mode/1up"
+      }
+    ],
+    "dated": {
+      "year": 1985,
+      "label": "Author release"
+    },
+    "dateNote": "Scott Gillespie posted the program and source on November 2, 1985."
   },
   {
     "id": "telephone-suite",
@@ -2224,7 +3556,19 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check the files and disk commands that this program needs."
+    "description": "Store names and phone numbers in a directory and let the computer dial a contact.",
+    "printings": [
+      {
+        "publication": "inCider",
+        "printed": "February 1987",
+        "page": "121",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=13"
+      }
+    ],
+    "author": "Abdulreza Maleki",
+    "dateNote": "The six related files accompany The Automatic Dialer on printed page 62.",
+    "stripHeader": "0000004d092d46454154555281000000",
+    "review": "Check the files and disk commands that this program needs."
   },
   {
     "id": "telephones",
@@ -2243,7 +3587,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check the files and disk commands that this program needs."
+    "description": "Find words hidden in a seven-digit phone number or turn a word into a number.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "72",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=36"
+      }
+    ],
+    "author": "George Stewart",
+    "dated": {
+      "year": 1984,
+      "label": "Source book"
+    },
+    "dateNote": "The Apple Program Factory by George Stewart is the source credited in the sampler.",
+    "stripHeader": "000000f407db54454c45504801000000",
+    "review": "Check the files and disk commands that this program needs."
   },
   {
     "id": "temperature",
@@ -2284,7 +3644,21 @@
         "caption": "One printed strip contains Temperature."
       }
     ],
-    "barcodeCount": 1
+    "barcodeCount": 1,
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "62",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=31"
+      }
+    ],
+    "dated": {
+      "year": 1982,
+      "label": "Source book"
+    },
+    "dateNote": "Computers for Sea & Sky by Stephen J. Rogowski is the source credited in the sampler.",
+    "stripHeader": "0000001c05ef54454d50455201000000"
   },
   {
     "id": "the-monster-in-the-marsh",
@@ -2325,7 +3699,21 @@
         "caption": "One printed strip contains The Monster in the Marsh."
       }
     ],
-    "barcodeCount": 1
+    "barcodeCount": 1,
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "34",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=17"
+      }
+    ],
+    "dated": {
+      "year": 1984,
+      "label": "Earlier publication"
+    },
+    "dateNote": "Credited to the 1984 K-Power Collection.",
+    "stripHeader": "00000005071a4d415253482e01000000"
   },
   {
     "id": "tiny-typer",
@@ -2344,7 +3732,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check the files and disk commands that this program needs."
+    "description": "Write, edit and print a document with a compact text editor built around single-letter commands.",
+    "printings": [
+      {
+        "publication": "Nibble",
+        "printed": "May 1986",
+        "page": "Clipping 46",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=46"
+      }
+    ],
+    "author": "Glenn Teman",
+    "dated": {
+      "year": 1983,
+      "label": "Program copyright"
+    },
+    "dateNote": "The recovered program carries this copyright year.",
+    "stripHeader": "0000005408a054494e592e5481000000",
+    "review": "Check the files and disk commands that this program needs."
   },
   {
     "id": "tornado",
@@ -2363,7 +3767,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Catch three chickens in a basket and get them to the barn before the tornado arrives.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "57",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=28"
+      }
+    ],
+    "author": "Brenda Artis, Ann Claire Johnson, Brack Dunn and Andy Dornbush",
+    "dated": {
+      "year": 1985,
+      "label": "Source book"
+    },
+    "dateNote": "Apple Building Blocks by Fred D’Ignazio is the source credited in the sampler.",
+    "stripHeader": "000000d90c3e544f524e414401000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "tower-puzzle",
@@ -2383,7 +3803,29 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Move a tower of rings between three posts without placing a larger ring on a smaller one.",
+    "printings": [
+      {
+        "publication": "A+",
+        "printed": "April 1986",
+        "page": "69",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=7"
+      },
+      {
+        "publication": "inCider",
+        "printed": "May 1986",
+        "page": "Clipping 25",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=25"
+      }
+    ],
+    "author": "Chris Koeritz",
+    "dated": {
+      "year": 1985,
+      "label": "UpTime copyright"
+    },
+    "dateNote": "The program credits Chris Koeritz. The May inCider insert identifies UpTime and Viking Technologies, 1985.",
+    "stripHeader": "000000df0982544f5745522e81000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "triangle",
@@ -2402,7 +3844,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Choose a color and decide how tightly each new triangle spirals inside the last.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "13",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=6"
+      }
+    ],
+    "author": "Gary Cornell and William Abikoff",
+    "dated": {
+      "year": 1985,
+      "label": "Source book"
+    },
+    "dateNote": "The BASIC Apple IIc, by Gary Cornell and William Abikoff is the source credited in the sampler.",
+    "stripHeader": "000000ac0378545249414e4701000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "tv-plot",
@@ -2443,7 +3901,21 @@
         "caption": "One printed strip contains TV Plot."
       }
     ],
-    "barcodeCount": 1
+    "barcodeCount": 1,
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "50",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=25"
+      }
+    ],
+    "dated": {
+      "year": 1979,
+      "label": "Source book"
+    },
+    "dateNote": "More BASIC Computer Games, edited by David H. Ahl is the source credited in the sampler.",
+    "stripHeader": "000000df08ce54562e504c4f01000000"
   },
   {
     "id": "typeright",
@@ -2462,7 +3934,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "Hit the matching key before each falling letter reaches the bottom of the screen.",
+    "printings": [
+      {
+        "publication": "II Computing",
+        "printed": "October–November 1986",
+        "page": "Clipping 31",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=31"
+      }
+    ],
+    "author": "Bill Marquardt",
+    "dated": {
+      "year": 1986,
+      "label": "Program copyright"
+    },
+    "dateNote": "The recovered program carries this copyright year.",
+    "stripHeader": "000000aa0a27424c4f434b2e81000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "typing-trainer",
@@ -2481,7 +3969,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check how the program uses the computer’s memory and hardware."
+    "description": "Type each letter to clear it from the screen before the line of letters grows.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "39",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=19"
+      }
+    ],
+    "author": "Daniel E. Cohn",
+    "dated": {
+      "year": 1984,
+      "label": "Earlier publication"
+    },
+    "dateNote": "Credited to the October 1984 issue of Enter.",
+    "stripHeader": "000000d902eb545950494e4701000000",
+    "review": "Check how the program uses the computer’s memory and hardware."
   },
   {
     "id": "vortex",
@@ -2500,7 +4004,23 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+    "description": "One shape turns, grows and shrinks to create the illusion of a swirling whirlpool.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "44",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=22"
+      }
+    ],
+    "author": "Mitchell Waite",
+    "dated": {
+      "year": 1979,
+      "label": "Source book"
+    },
+    "dateNote": "Computer Graphics Primer by Mitchell Waite is the source credited in the sampler.",
+    "stripHeader": "0000002e0388564f5254455801000000",
+    "review": "Uses high-resolution graphics. The current viewer supports low resolution."
   },
   {
     "id": "word-search",
@@ -2519,6 +4039,22 @@
     "permission": "catalog",
     "status": "wait",
     "diskMatch": false,
-    "description": "Check the files and disk commands that this program needs."
+    "description": "Choose a grid size and supply a list of words to hide in a word-search puzzle.",
+    "printings": [
+      {
+        "publication": "Apple Sampler Library",
+        "printed": "1985",
+        "page": "51",
+        "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=25"
+      }
+    ],
+    "author": "Leor Zolman",
+    "dated": {
+      "year": 1979,
+      "label": "Source book"
+    },
+    "dateNote": "More BASIC Computer Games, edited by David H. Ahl is the source credited in the sampler.",
+    "stripHeader": "0000002d0fbb574f52442e5301000000",
+    "review": "Check the files and disk commands that this program needs."
   }
 ]

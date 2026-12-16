@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "description": "Jump marbles over one another until a single marble remains in the center.",
+  "printings": [
+    {
+      "publication": "II Computing",
+      "printed": "April–May 1986",
+      "page": "Clipping 35",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=35"
+    }
+  ],
+  "author": "Bill Marquardt",
+  "dated": {
+    "year": 1985,
+    "label": "Program copyright"
+  },
+  "dateNote": "The recovered program carries this copyright year.",
+  "stripHeader": "0000006a0ae54d4152424c4581000000",
+  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
 }

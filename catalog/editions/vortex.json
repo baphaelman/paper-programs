@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "description": "One shape turns, grows and shrinks to create the illusion of a swirling whirlpool.",
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "44",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=22"
+    }
+  ],
+  "author": "Mitchell Waite",
+  "dated": {
+    "year": 1979,
+    "label": "Source book"
+  },
+  "dateNote": "Computer Graphics Primer by Mitchell Waite is the source credited in the sampler.",
+  "stripHeader": "0000002e0388564f5254455801000000",
+  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
 }

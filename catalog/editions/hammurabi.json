@@ -37,5 +37,19 @@
       "caption": "One printed strip contains Hammurabi."
     }
   ],
-  "barcodeCount": 1
+  "barcodeCount": 1,
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "61",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=30"
+    }
+  ],
+  "dated": {
+    "year": 1983,
+    "label": "Earlier publication"
+  },
+  "dateNote": "This version is credited to Computers in Science and Social Studies (1983). Earlier versions of the game exist.",
+  "stripHeader": "000000340e8e48414d4d555201000000"
 }

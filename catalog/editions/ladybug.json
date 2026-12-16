@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "description": "Steer a ladybug with the keyboard or joystick to draw a trail of color.",
+  "printings": [
+    {
+      "publication": "II Computing",
+      "printed": "April–May 1986",
+      "page": "Clipping 35",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=35"
+    }
+  ],
+  "author": "Steve Koepke",
+  "dated": {
+    "year": 1985,
+    "label": "Program copyright"
+  },
+  "dateNote": "The printed page credits Steve Koepke, abbreviated S. R. Koepke in the program.",
+  "stripHeader": "000000a606e34c414459425501000000",
+  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
 }

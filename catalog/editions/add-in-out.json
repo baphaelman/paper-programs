@@ -15,5 +15,16 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Check how the program uses the computer’s memory and hardware."
+  "description": "An update lets BASIC programs call the In & Out extension with a single ampersand.",
+  "printings": [
+    {
+      "publication": "inCider",
+      "printed": "February 1987",
+      "page": "123",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=12"
+    }
+  ],
+  "dateNote": "The update appears in the February 1987 Hints/Techniques column. A separate creation date is unconfirmed.",
+  "stripHeader": "0000004d09a848494e54532f81000000",
+  "review": "Check how the program uses the computer’s memory and hardware."
 }

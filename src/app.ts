@@ -1,38 +1,57 @@
-import { $,data,local,entries,repo,show } from './settings'
-import {library,list,find,record} from './museum/library'
-import {inkExample,inspect} from './museum/scans'
-import {runTitle,dispose} from './museum/play'
-import {about,contribute} from './museum/help'
-import {showGame,leaveGame,scan} from './arcade/play'
+import {$,repo} from './settings';
+import {library,list,find,record,pennants} from './museum/library';
+import {inkExample,inspect} from './museum/scans';
+import {dispose} from './museum/play';
+import {about,contribute} from './museum/help';
+import {showGame,leaveGame,scan} from './arcade/play';
+import {stopSource} from './print/view';
+import {icon} from './icons';
 
-const panel=document.createElement('div');panel.id='panel';$('play').prepend(panel);
 document.querySelectorAll<HTMLAnchorElement>('[data-repo]').forEach(link=>{link.href=repo+'/'+link.dataset.repo;link.target='_blank';link.rel='noreferrer'});
 document.querySelectorAll<HTMLButtonElement>('[data-action]').forEach(b=>b.onclick=b.dataset.action==='scan'?scan:inspect);
 document.querySelector<HTMLAnchorElement>('.skip')!.onclick=e=>{e.preventDefault();$('content').focus()};
 const labels:any={collection:'Collection',home:'The printed software archive',help:'Contribute',how:'How it works',about:'Credits',game:'Star Catch',pennants:'Paper Pennants'};
-library();inkExample();
-let prior='',oldY=0;
+library();
+document.fonts?.ready.then(()=>inkExample());
+if(!document.fonts)inkExample();
+
+let prior='',oldY=0,explicit='',previousTitle='';
+document.addEventListener('click',e=>{
+ const a=(e.target as Element)?.closest<HTMLAnchorElement>('a[data-open]');
+ if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+ // Only a named archive link counts as a request. Pasting or sharing the URL
+ // opens the same workspace with a local header preview and the load button.
+ explicit=a.dataset.open||'';
+ if(a.closest('#shelf'))previousTitle=explicit;
+});
 function route(){
  const [key,slug]=location.hash.slice(1).split('/');
- if(key==='libraryHead')return;
- const r=find(slug);
+ const r=key==='pennants'?pennants:find(slug);
+ const request=!!explicit&&key==='item'&&slug===explicit;
+ explicit='';
  if(prior==='collection'&&key==='item')oldY=window.scrollY;
- const back=prior==='item'&&key==='collection'&&!slug;
- const root=key==='item'&&r?'record':(key==='pennants'||key==='run'&&r&&['trial','tested'].includes(r.status))?'play':key==='about'?'help':['home','collection','help','how','game'].includes(key)?key:'home';
- const dialog=$('zoom') as HTMLDialogElement;if(dialog.open)dialog.close();
- dispose();if(root!=='game')leaveGame();
+ const back=['item','run'].includes(prior)&&key==='collection'&&!slug;
+ const root=(key==='item'||key==='run'||key==='pennants')&&r?'record':key==='about'?'help':['home','collection','help','how','game'].includes(key)?key:'home';
+ const dialog=$('zoom') as HTMLDialogElement;
+ if(dialog.open)dialog.close();
+ stopSource();dispose();if(root!=='game')leaveGame();
  for(const p of document.querySelectorAll<HTMLElement>('.page'))p.hidden=p.id!==root;
  for(const a of document.querySelectorAll<HTMLAnchorElement>('.mast nav a')){
    if(a.hash==='#'+(root==='record'?'collection':root))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
  }
- document.title=(r?.title||labels[key]||'The printed software archive')+' · Paper Programs';
+ document.title=((root==='record'?r.title:'')||labels[key]||'The printed software archive')+' · Paper Programs';
  window.scrollTo(0,0);
  if(prior)$('content').focus({preventScroll:true});
- if(root==='record')record(r);
- if(root==='collection'){list(slug);if(back)window.scrollTo(0,oldY)}
+ if(root==='record')record(r,request);
+ if(root==='collection'){
+  list(back?undefined:slug);
+  if(back){
+   window.scrollTo(0,oldY);
+   document.querySelector<HTMLElement>('#shelf [data-open="'+previousTitle+'"]')?.focus({preventScroll:true})
+  }
+ }
  if(root==='game')showGame();
- if(root==='play')runTitle(r,key==='pennants');
  if(root==='help'){if(key==='about')about();else contribute(r)}
  prior=key||'home';
 }
-window.addEventListener('hashchange',route);route();
+window.addEventListener('hashchange',route);route()

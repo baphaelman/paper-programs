@@ -14,5 +14,18 @@
   "trial": "Its 14,848 bytes of resources agree with an independent Boston Computer Society disk. The original distribution notice remains intact.",
   "programHashes": [
     "218fe0bc26ef28e4c5d1c6492387604a753a479bf6d8f9c08b04c5936d94c578"
-  ]
+  ],
+  "printings": [
+    {
+      "publication": "Nibble Mac",
+      "printed": "May–June 1986",
+      "page": "Archive leaves 16–17",
+      "url": "https://archive.org/details/nibble-mac-may-june-1986/page/n16/mode/1up"
+    }
+  ],
+  "dated": {
+    "year": 1985,
+    "label": "Author credit"
+  },
+  "dateNote": "The preserved application credits Bob Arning, 1985."
 }

@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "description": "Choose a date and a range of planets to see how their positions change over time.",
+  "printings": [
+    {
+      "publication": "II Computing",
+      "printed": "August–September 1986",
+      "page": "Clipping 32",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=32"
+    }
+  ],
+  "author": "Donald Tattersfield",
+  "dated": {
+    "year": 1986,
+    "label": "Program copyright"
+  },
+  "dateNote": "The recovered program carries this copyright year.",
+  "stripHeader": "000000eb09ef434153544c4581000000",
+  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
 }

@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "description": "Lines sweep across the screen in a fan of randomly sized and colored segments.",
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "43",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=21"
+    }
+  ],
+  "author": "Mitchell Waite",
+  "dated": {
+    "year": 1979,
+    "label": "Source book"
+  },
+  "dateNote": "Computer Graphics Primer by Mitchell Waite is the source credited in the sampler.",
+  "stripHeader": "000000890278524f5441544901000000",
+  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
 }

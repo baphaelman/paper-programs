@@ -15,5 +15,18 @@
   "trial": "All 1,798 bytes in the resource fork match the author’s 1985 online release. The source comes from the author’s separate posting.",
   "programHashes": [
     "b3111226c26937c48b8a695e9ad450289f644d99f97e59e44f9a1bb11edb8690"
-  ]
+  ],
+  "printings": [
+    {
+      "publication": "Nibble Mac",
+      "printed": "May–June 1986",
+      "page": "Archive leaf 19",
+      "url": "https://archive.org/details/nibble-mac-may-june-1986/page/n19/mode/1up"
+    }
+  ],
+  "dated": {
+    "year": 1985,
+    "label": "Author release"
+  },
+  "dateNote": "Scott Gillespie posted the program and source on November 2, 1985."
 }

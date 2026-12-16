@@ -37,5 +37,19 @@
       "caption": "One printed strip contains Sheep Station."
     }
   ],
-  "barcodeCount": 1
+  "barcodeCount": 1,
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "19",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=9"
+    }
+  ],
+  "dated": {
+    "year": 1985,
+    "label": "Source book"
+  },
+  "dateNote": "Tim Hartnell’s Second Giant Book of Computer Games is the source credited in the sampler.",
+  "stripHeader": "00000033102753484545502e01000000"
 }

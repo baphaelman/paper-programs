@@ -37,5 +37,19 @@
       "caption": "One printed strip contains Amazing."
     }
   ],
-  "barcodeCount": 1
+  "barcodeCount": 1,
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "48",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=24"
+    }
+  ],
+  "dated": {
+    "year": 1978,
+    "label": "Source book"
+  },
+  "dateNote": "The 1978 edition of BASIC Computer Games, edited by David H. Ahl is the source credited in the sampler.",
+  "stripHeader": "0000005409f6414d415a494e01000000"
 }

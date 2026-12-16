@@ -20,5 +20,17 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Check the files and disk commands that this program needs."
+  "description": "Store names and phone numbers in a directory and let the computer dial a contact.",
+  "printings": [
+    {
+      "publication": "inCider",
+      "printed": "February 1987",
+      "page": "121",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=13"
+    }
+  ],
+  "author": "Abdulreza Maleki",
+  "dateNote": "The six related files accompany The Automatic Dialer on printed page 62.",
+  "stripHeader": "0000004d092d46454154555281000000",
+  "review": "Check the files and disk commands that this program needs."
 }

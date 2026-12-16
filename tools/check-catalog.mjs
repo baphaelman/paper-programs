@@ -11,7 +11,7 @@ const positive = n => Number.isSafeInteger(n) && n > 0;
 const digest = x => typeof x === 'string' && /^[a-f0-9]{64}$/.test(x);
 const object = x => x && typeof x === 'object' && !Array.isArray(x);
 const fields = new Set([
-  'id', 'title', 'platform', 'category', 'source', 'url', 'sources', 'description',
+  'id', 'title', 'printings', 'dated', 'dateNote', 'review', 'stripHeader', 'platform', 'category', 'source', 'url', 'sources', 'description',
   'author', 'credit', 'creditNote', 'hint', 'trial', 'edition', 'diskMatch',
   'programHashes', 'permission', 'status', 'pageRefs', 'barcodeCount', 'notice',
   'evidence', 'sourceCode'
@@ -62,9 +62,22 @@ export function checkRecords(entries) {
     for (const key of ['sourceCode','evidence']) {
       if (key in r && !publicLink(r[key])) fail('Invalid ' + key + ' URL.');
     }
-    for (const key of ['author','credit','creditNote','hint','trial','notice']) {
+    for (const key of ['author','credit','creditNote','hint','trial','review','notice']) {
       if (key in r && !(key === 'author' && r[key] === null) && !text(r[key])) fail('Expected text for ' + key);
     }
+    if ('stripHeader' in r && !/^000000[0-9a-f]{18}(01|81)000000$/.test(r.stripHeader)){
+      fail('Expected only a 16-byte Softstrip header, without directory or file content.');
+    }
+    if ('dated' in r && (!object(r.dated) || !Number.isInteger(r.dated.year) ||
+        r.dated.year<1800 || r.dated.year>2100 || !text(r.dated.label) || Object.keys(r.dated).length!==2)){
+      fail('Provide a dated credit with a year and an evidence label.');
+    }
+    if ('printings' in r && (!Array.isArray(r.printings) || !r.printings.length ||
+        r.printings.some(p=>!object(p)||!text(p.publication)||!text(p.printed)||!text(p.page)||!publicLink(p.url)||
+          Object.keys(p).some(k=>!['publication','printed','page','url'].includes(k))))){
+      fail('Check the publication, printing date, page and public source URL.');
+    }
+    if ('dateNote' in r && !text(r.dateNote)) fail('The date note must be text.');
     if ('sources' in r && (!Array.isArray(r.sources) || !r.sources.length || !r.sources.every(text))) {
       fail('Provide a nonempty list of source references.');
     }

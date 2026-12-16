@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Check how the program uses the computer’s memory and hardware."
+  "description": "See how much of each loan payment goes toward interest and how much pays down the loan.",
+  "printings": [
+    {
+      "publication": "Nibble",
+      "printed": "June 1986",
+      "page": "Clipping 39",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=39"
+    }
+  ],
+  "author": "Larry Abrams",
+  "dated": {
+    "year": 1980,
+    "label": "Program copyright"
+  },
+  "dateNote": "The recovered program carries this copyright year.",
+  "stripHeader": "0000007106304c4f414e2e5281000000",
+  "review": "Check how the program uses the computer’s memory and hardware."
 }

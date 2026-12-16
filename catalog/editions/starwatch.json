@@ -16,5 +16,26 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "description": "Follow Halley’s Comet through the constellations and test how many you can recognize.",
+  "printings": [
+    {
+      "publication": "A+",
+      "printed": "May 1986",
+      "page": "Clipping 6",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=6"
+    },
+    {
+      "publication": "inCider",
+      "printed": "May 1986",
+      "page": "Clipping 27",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=27"
+    }
+  ],
+  "dated": {
+    "year": 1985,
+    "label": "UpTime copyright"
+  },
+  "dateNote": "The inCider insert credits the UpTime programs to Viking Technologies, 1985.",
+  "stripHeader": "0000000a0c3a53544152574181000000",
+  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
 }

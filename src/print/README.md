@@ -1,0 +1,24 @@
+# Showing a program in context
+
+The catalog and the printed source stay together when a program starts. The date beside the publication identifies the printing. A source book, a copyright notice and an author’s release can have other dates. Each is labeled separately.
+
+## How a page arrives
+
+- A link in the collection identifies its source and estimated page transfer before the click. No page requests run on startup, search, hover or a shared deep link. On a deep link a visitor can request the page in the print panel.
+- The Apple II mirror at mirrors.apple2.org.za supports byte ranges. Only the selected image data is requested, with no credentials or referring page. The client expects a partial response of the recorded length and verifies its SHA-256 before reading any pixels. [Apple Sampler](../sampler/README.md) uses JPEG. The magazine anthology uses two grayscale JPEG 2000 layers and a JBIG2 mask. We combine them and apply the page’s recorded transform. The decoder accepts only these fingerprinted ranges.
+- The Internet Archive serves some pages as cross-origin images. The browser displays the source via an image element and uses CSS to frame each strip. No canvas reads the remote pixels. Cleaned mode applies a high-contrast filter. Those views do not claim program verification.
+- A small in-memory cache keeps recent images in the tab. The public repository contains coordinates, source links and fingerprints. A file the visitor chooses stays on their device. If a source is unavailable, follow the source link or choose a matching local image where supported.
+
+## What the panels mean
+
+The original is a rendering of the archive’s page. The colored box identifies the active strip. Cleaned is a display aid. On a color image available for pixel processing, the brightest color channel can separate black printing from colored overprint. On calibrated sampler titles the barcode detail follows the actual measured rows, including upside-down ones. For other pages it shows a crop in reading order. The scan line moves a magnified view across the strip. Its arrow keys never send commands to the game.
+
+Before a page loads, the small preview can show a normalized drawing of the first 16 identifying bytes. The preview contains no file directory or program body. For the three independently shareable programs we also provide [fresh strip drawings](../../assets/strips/manifest.json). Red to Blue and MasterGuess reproduce the recovered packets. The original Switch shared space with a separate manual, so we encoded the program on its own and label this version explicitly. These graphics are still available when the external provider is offline.
+
+## Verification and maintenance
+
+[Print positions](../../catalog/locations.json) use fractions of the page width and height in the order left, top, width, height. Rotation is in degrees. One program can span several printed pages. Several programs may occupy a single strip. The number of scan views and the number of editions can therefore differ.
+
+For a new source, verify the issue, image dimensions, direction, page, region, identifier and complete file separately. Keep an edition without a confirmed release year if necessary. Link to the source instead of uploading the page. A source change requires fresh verification against the printing before updating a fingerprint or location.
+
+With the reader dependencies installed, run `python assets/strips/build_strips.py` from the repository root to recreate and re-read the shareable strips. `python tools/draw-pennants.py` generates the strip for Paper Pennants, a new example. Neither command needs any downloaded magazine page.

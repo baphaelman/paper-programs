@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Check the files and disk commands that this program needs."
+  "description": "Send a message spinning around the edges of the screen like a theater marquee.",
+  "printings": [
+    {
+      "publication": "Nibble",
+      "printed": "March 1986",
+      "page": "Clipping 50",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=50"
+    }
+  ],
+  "author": "Steven Kearns",
+  "dated": {
+    "year": 1985,
+    "label": "Program copyright"
+  },
+  "dateNote": "The program carries a 1985 copyright. The page cites an earlier Screen Spinner article from November 1984.",
+  "stripHeader": "0000005d0b635350494e4e4501000000",
+  "review": "Check the files and disk commands that this program needs."
 }

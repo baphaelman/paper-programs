@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Check the files and disk commands that this program needs."
+  "description": "Choose programs from a floppy disk and build a numbered menu to launch them.",
+  "printings": [
+    {
+      "publication": "inCider",
+      "printed": "October 1986",
+      "page": "Clipping 14",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=14"
+    }
+  ],
+  "author": "Ken Watters",
+  "dated": {
+    "year": 1985,
+    "label": "Reprint credit"
+  },
+  "dateNote": "The page credits the Apple Puget Sound Program Library Exchange, 1985.",
+  "stripHeader": "000000a505dd4d454e554d4181000000",
+  "review": "Check the files and disk commands that this program needs."
 }

@@ -15,5 +15,20 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "description": "Each correct answer about comets earns a chance to land a lunar module on the Moon.",
+  "printings": [
+    {
+      "publication": "inCider",
+      "printed": "June 1986",
+      "page": "Clipping 19",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=19"
+    }
+  ],
+  "dated": {
+    "year": 1985,
+    "label": "UpTime copyright"
+  },
+  "dateNote": "The inCider insert credits the UpTime programs to Viking Technologies, 1985.",
+  "stripHeader": "0000005e09e2434f4d45542e81000000",
+  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
 }

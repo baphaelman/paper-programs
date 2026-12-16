@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Check how the program uses the computer’s memory and hardware."
+  "description": "Hear the Apple II play Home on the Range, one note at a time.",
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "32",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=16"
+    }
+  ],
+  "author": "Michael Howard and Alan Arthur",
+  "dated": {
+    "year": 1984,
+    "label": "Earlier publication"
+  },
+  "dateNote": "Credited to Family Computing, December 1984.",
+  "stripHeader": "000000c80357484f4d452e4f01000000",
+  "review": "Check how the program uses the computer’s memory and hardware."
 }

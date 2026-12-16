@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Check the files and disk commands that this program needs."
+  "description": "Set a time limit for each math problem and decide how close an estimate must be.",
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "71",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=35"
+    }
+  ],
+  "author": "George Stewart",
+  "dated": {
+    "year": 1984,
+    "label": "Source book"
+  },
+  "dateNote": "The Apple Program Factory by George Stewart is the source credited in the sampler.",
+  "stripHeader": "000000560d2753504545442e01000000",
+  "review": "Check the files and disk commands that this program needs."
 }

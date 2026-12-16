@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Check the files and disk commands that this program needs."
+  "description": "Print a tribute to Robert Indiana’s LOVE design using a message of your own.",
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "60",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=30"
+    }
+  ],
+  "author": "David H. Ahl",
+  "dated": {
+    "year": 1976,
+    "label": "Source book"
+  },
+  "dateNote": "The Best of Creative Computing, volume 1 is the source credited in the sampler.",
+  "stripHeader": "000000b405384c4f56452e5301000000",
+  "review": "Check the files and disk commands that this program needs."
 }

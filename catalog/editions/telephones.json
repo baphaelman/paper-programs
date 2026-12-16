@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Check the files and disk commands that this program needs."
+  "description": "Find words hidden in a seven-digit phone number or turn a word into a number.",
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "72",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=36"
+    }
+  ],
+  "author": "George Stewart",
+  "dated": {
+    "year": 1984,
+    "label": "Source book"
+  },
+  "dateNote": "The Apple Program Factory by George Stewart is the source credited in the sampler.",
+  "stripHeader": "000000f407db54454c45504801000000",
+  "review": "Check the files and disk commands that this program needs."
 }

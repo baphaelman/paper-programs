@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Check how the program uses the computer’s memory and hardware."
+  "description": "Type each letter to clear it from the screen before the line of letters grows.",
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "39",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=19"
+    }
+  ],
+  "author": "Daniel E. Cohn",
+  "dated": {
+    "year": 1984,
+    "label": "Earlier publication"
+  },
+  "dateNote": "Credited to the October 1984 issue of Enter.",
+  "stripHeader": "000000d902eb545950494e4701000000",
+  "review": "Check how the program uses the computer’s memory and hardware."
 }

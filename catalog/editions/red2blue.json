@@ -13,5 +13,20 @@
   "trial": "Two editions of BYTE yielded exactly the same program. Both instruction files identify the utility as public domain.",
   "programHashes": [
     "ab860f14250d9c32333325bd0a11a9dbc96bc0436ff9ed01885e90f7d68ef6d0"
-  ]
+  ],
+  "printings": [
+    {
+      "publication": "BYTE",
+      "printed": "July 1986",
+      "page": "183",
+      "url": "https://archive.org/details/byte-magazine-1986-07/page/n186/mode/1up"
+    },
+    {
+      "publication": "BYTE",
+      "printed": "August 1986",
+      "page": "293",
+      "url": "https://archive.org/details/byte-magazine-1986-08/page/n326/mode/1up"
+    }
+  ],
+  "dateNote": "The same utility was recovered from both BYTE issues. Its original creation date is unconfirmed."
 }

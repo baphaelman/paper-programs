@@ -36,5 +36,19 @@
     }
   ],
   "barcodeCount": 1,
-  "trial": "The sample drawing matched all 1,600 expected pixels."
+  "trial": "The sample drawing matched all 1,600 expected pixels.",
+  "printings": [
+    {
+      "publication": "The BASIC Apple IIc",
+      "printed": "1985",
+      "page": "PDF 8",
+      "url": "https://archive.org/details/Cauzin_SoftStrip_StripWare"
+    }
+  ],
+  "dated": {
+    "year": 1985,
+    "label": "Source book"
+  },
+  "dateNote": "The BASIC Apple IIc, by Gary Cornell and William Abikoff is the source credited in the sampler.",
+  "stripHeader": "0000008a06835041494e544201000000"
 }

@@ -55,5 +55,19 @@
     }
   ],
   "barcodeCount": 4,
-  "trial": "Two solution routes and all five equations worked. The lesson recorded both types of mistakes."
+  "trial": "Two solution routes and all five equations worked. The lesson recorded both types of mistakes.",
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "80–81",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=40"
+    }
+  ],
+  "dated": {
+    "year": 1983,
+    "label": "Program copyright"
+  },
+  "dateNote": "The title screen of the lesson credits Don Ross and shows a 1983 copyright.",
+  "stripHeader": "0000004012d34c494e45415281000000"
 }

@@ -15,6 +15,12 @@ In the 1980s you could buy a magazine, run a scanner down a line of ink and load
 - **[Trace Switch](https://baphaelman.github.io/paper-programs/#item/switch)** back to a [1985 author posting](https://usenet.trashworldnews.com/?thread=239484) and a separate magazine printing.
 - **[Play with text](https://baphaelman.github.io/paper-programs/#pennants)** in an original Applesoft BASIC example. Use the [reader](reader/README.md) to recover a matching historical text program from your own page.
 
+## See the paper while you play
+
+Open any title in the [collection](https://baphaelman.github.io/paper-programs/#collection). Each link names the external archive that will supply its page. The selected printing and its barcode remain on screen beside the activity. Try the Original, Cleaned and Barcode controls. Use the slider or arrow keys to follow the printed squares. The expand button opens a larger view without restarting the program.
+
+A shared link waits for a click before contacting the archive. The [viewer notes](src/print/README.md) explain how the two archives supply images, the local fallback, and the distinction between a scan and a reconstructed strip.
+
 ## How to help
 
 A public source link, a printed page number, a more accurate credit or a play test is valuable. Start with [the contributor guide](CONTRIBUTING.md). You can use the [guided forms](https://github.com/baphaelman/paper-programs/issues/new/choose) without changing code. Please omit private information and files you lack permission to share.

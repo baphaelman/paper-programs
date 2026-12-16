@@ -16,5 +16,27 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Check how the program uses the computer’s memory and hardware."
+  "description": "Crack a four-digit code in nine guesses, keeping an eye out for repeated digits.",
+  "printings": [
+    {
+      "publication": "A+",
+      "printed": "September 1986",
+      "page": "Clipping 3",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=3"
+    },
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "20",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=10"
+    }
+  ],
+  "author": "Tim Hartnell",
+  "dated": {
+    "year": 1983,
+    "label": "Source book"
+  },
+  "dateNote": "Tim Hartnell’s Giant Book of Computer Games, first published in Britain in 1983 is the source credited in the sampler.",
+  "stripHeader": "0000003a05e746415354455201000000",
+  "review": "Check how the program uses the computer’s memory and hardware."
 }

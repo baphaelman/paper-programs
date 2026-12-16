@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Uses high-resolution graphics. The current viewer supports low resolution."
+  "description": "Use a joystick to bring a lunar lander down gently in the middle of a landing pad.",
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "74",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=37"
+    }
+  ],
+  "author": "Clifford M. Wilcox",
+  "dated": {
+    "year": 1985,
+    "label": "Program copyright"
+  },
+  "dateNote": "The program credits Apple Fun and Games by Clifford M. Wilcox.",
+  "stripHeader": "000000bb10f14c554e41544901000000",
+  "review": "Uses high-resolution graphics. The current viewer supports low resolution."
 }

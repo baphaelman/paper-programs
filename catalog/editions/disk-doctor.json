@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Check the files and disk commands that this program needs."
+  "description": "Examine the contents of a floppy disk and try to recover deleted files.",
+  "printings": [
+    {
+      "publication": "Nibble Disk Doctor",
+      "printed": "1985",
+      "page": "PDF 11–12",
+      "url": "https://archive.org/details/Cauzin_SoftStrip_StripWare"
+    }
+  ],
+  "author": "Ben E. Colley",
+  "dated": {
+    "year": 1981,
+    "label": "Program copyright"
+  },
+  "dateNote": "The program lists a 1981 copyright and January 1982 date. Its StripWare page credits Nibble volume III, 1983.",
+  "stripHeader": "000000bd0aaa4449534b204481000000",
+  "review": "Check the files and disk commands that this program needs."
 }

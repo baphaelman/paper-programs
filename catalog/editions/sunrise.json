@@ -15,5 +15,21 @@
   "permission": "catalog",
   "status": "wait",
   "diskMatch": false,
-  "description": "Check the files and disk commands that this program needs."
+  "description": "Choose a location and starting date to make a table of sunrise and sunset times.",
+  "printings": [
+    {
+      "publication": "Apple Sampler Library",
+      "printed": "1985",
+      "page": "56",
+      "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=28"
+    }
+  ],
+  "author": "Wayne Overbeck and James A. Steffen",
+  "dated": {
+    "year": 1984,
+    "label": "Source book"
+  },
+  "dateNote": "Computer Programs for Amateur Radio is the source credited in the sampler.",
+  "stripHeader": "00000030104f53554e52495301000000",
+  "review": "Check the files and disk commands that this program needs."
 }
