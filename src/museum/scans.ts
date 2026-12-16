@@ -18,6 +18,7 @@ function controls(){
 function size(){
  holder.style.setProperty('--height',Math.max(120,holder.clientHeight-1)+'px')
 }
+holder.tabIndex=0;holder.setAttribute('role','region');holder.setAttribute('aria-label','Page image. Use the arrow keys to scroll when enlarged.');
 window.addEventListener('resize',()=>{if(modal.open)size()})
 function toggle(){
  const big=holder.classList.toggle('enlarged');set('magnify',big?'Fit page':'Enlarge')
@@ -45,11 +46,23 @@ export function viewRecord(r:any){
  const pages=data.local?.views?.[r.id]||sources.get(r.id);
  if(!pages?.length)return;
  let selected=0,mode='original',highlight=false,strip=0;
+ let previous='page',seq=0,drawn=false;
+ const positions={page:{x:0,y:0,big:false},strip:{x:0,y:0,big:false}};
+ function remember(){
+   const view=positions[previous];
+   view.big=holder.classList.contains('enlarged');
+   view.x=holder.scrollLeft/Math.max(1,holder.scrollWidth-holder.clientWidth);
+   view.y=holder.scrollTop/Math.max(1,holder.scrollHeight-holder.clientHeight)
+ }
  set('zoomName',r.title);
  const tabs=$('zoomControls'),end=$('zoomEnd');
  function draw(){
+  const current=++seq;
+  if(drawn)remember();
+  previous=mode==='straight'?'strip':'page';
+  const view=positions[previous];
   const z=pages[selected];
-  holder.classList.remove('enlarged');
+  holder.classList.toggle('enlarged',view.big);drawn=true;
   if(mode==='straight'){
    const image=z.strips[strip];
    const div=document.createElement('div');div.className='stripBig';
@@ -61,10 +74,16 @@ export function viewRecord(r:any){
    (mode==='straight'&&z.strips.length>1?'<button id="nextStrip" class="secondary">Strip '+(strip+1)+' of '+z.strips.length+' · Next →</button>':'')+
    (mode!=='straight'&&z.boxes.length?'<button id="markStrip" class="secondary" aria-pressed="'+highlight+'">'+(highlight?'Hide marks':'Locate program')+'</button>':'')+
    '<a class="secondary" href="'+esc(z.url)+'" target="_blank" rel="noreferrer">Source ↗</a>';
+  set('magnify',view.big?'Fit page':'Enlarge');
   $('magnify').onclick=toggle;
   if($('markStrip'))$('markStrip').onclick=()=>{highlight=!highlight;draw();$('markStrip').focus()};
   if($('nextStrip'))$('nextStrip').onclick=()=>{strip=(strip+1)%z.strips.length;draw();$('nextStrip').focus()};
-  holder.scrollTo(0,0)
+  const restore=()=>{
+   if(current!==seq||!modal.open)return;
+   holder.scrollTo(view.x*Math.max(0,holder.scrollWidth-holder.clientWidth),view.y*Math.max(0,holder.scrollHeight-holder.clientHeight))
+  };
+  const img=holder.querySelector('img')!;
+  if(img.complete)restore();else img.addEventListener('load',restore,{once:true})
  }
  const choices=!pages[0].strips.length?['Original','Clear ink']:pages[0].manual?['Original','Clear ink','Strip detail']:['Original','Clear ink','Straightened strip'];
  tabs.innerHTML='<div class="tabs">'+choices.map((label,i)=>'<button data-look="'+['original','clean','straight'][i]+'">'+label+'</button>').join('')+'</div>';
@@ -73,7 +92,16 @@ export function viewRecord(r:any){
   pages.forEach((p:any,i:number)=>sel.add(new Option(p.source,String(i))));
   sel.onchange=()=>{selected=+sel.value;strip=0;draw()};tabs.append(sel)
  }
- tabs.querySelectorAll<HTMLButtonElement>('[data-look]').forEach(b=>b.onclick=()=>{mode=b.dataset.look!;draw()});
+ const modes=Array.from(tabs.querySelectorAll<HTMLButtonElement>('[data-look]'));
+ modes.forEach((b,i)=>{
+   b.onclick=()=>{mode=b.dataset.look!;draw()};
+   b.onkeydown=e=>{
+    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+    e.preventDefault();
+    const next=modes[(i+(e.key==='ArrowLeft'?-1:1)+modes.length)%modes.length];
+    next.focus({preventScroll:true});next.click()
+   }
+ });
  draw();controls()
 }
 export const hasScan=(id:string)=>sources.has(id);

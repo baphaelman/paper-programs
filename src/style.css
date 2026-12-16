@@ -254,7 +254,7 @@ button:active:not(:disabled),a.cta:active,.feature:hover svg{transform:none}
 .entryRow .pill{justify-self:end}.archiveLaunch #archiveStatus{min-height:43px;margin:10px 0 0}
 #contributionStatus{min-height:48px}
 dialog{height:min(870px,96%);overflow:auto}
-dialog[open]{display:grid;grid-template-rows:auto auto minmax(54px,auto) minmax(140px,1fr) auto;align-content:stretch}
+dialog[open]{display:grid;grid-template-rows:auto auto 75px minmax(140px,1fr) auto;align-content:stretch}
 #zoomView{max-height:none;min-height:0}
 #zoomView .magazine{display:flex;justify-content:center;align-items:center}
 #zoomNote{min-height:50px}
@@ -277,3 +277,6 @@ dialog[open]{display:grid;grid-template-rows:auto auto minmax(54px,auto) minmax(
 
 #zoomView:not(.enlarged) .magazine img{max-height:var(--height,540px)}
 #zoomView .magazine{width:max-content;max-width:100%}
+
+#zoomNote{overflow:auto;margin-top:10px}#zoomEnd button:is(#nextStrip,#markStrip){min-width:150px}#zoomEnd{display:grid;grid-template-columns:max-content max-content auto;align-items:center}#zoomEnd>a:last-child{grid-column:3;justify-self:end}#zoomView{scrollbar-gutter:stable both-edges}#zoomView:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:580px){dialog[open]{grid-template-rows:auto auto 101px minmax(150px,1fr) auto}#zoomEnd{grid-template-columns:auto auto auto;gap:4px}#zoomEnd button:is(#nextStrip,#markStrip),#zoomEnd button{min-width:0}#zoomEnd .secondary{font-size:12px;padding:8px 6px}#zoomEnd>a:last-child{justify-self:stretch}#zoomView{scrollbar-gutter:auto}}
