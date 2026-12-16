@@ -11,7 +11,8 @@
 .housePick .mono,.nextDiscovery .over{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--blue);font-weight:500}
 .housePick .icon-star{color:#dc4d23;fill:currentColor;width:16px;height:16px}
 .housePick h2{font-size:27px;margin:6px 0}
-.housePick h2 .symbol,.nextDiscovery h3 .symbol{width:.85em;height:.85em;vertical-align:-.08em}
+.housePick h2,.nextDiscovery h3{display:flex;align-items:center;gap:.24em;text-wrap:balance}
+.housePick h2 .symbol,.nextDiscovery h3 .symbol{width:.85em;height:.85em;flex:0 0 .85em}
 .housePick p,.nextDiscovery p{font:450 14px/1.35 var(--sans);letter-spacing:-.014em}
 .housePick small,.nextDiscovery small{display:block;color:var(--muted);font-size:11px;margin-top:6px}
 .housePick:hover h2,.nextDiscovery:hover h3{color:var(--blue)}

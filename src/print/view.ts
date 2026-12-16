@@ -174,7 +174,7 @@ export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,loaded?
     }
   }catch(err){
     if(dead||id!==request)return;
-    message='Couldn’t read this copy. You can retry or use the source link below.';
+    message=controller.signal.aborted?'The archive took too long. Retry the scan or use the source link below.':'Couldn’t read this copy. You can retry or use the source link below.';
     opts.failed?.(message);
   }finally{
     clearTimeout(stop);

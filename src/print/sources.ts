@@ -90,10 +90,16 @@ async function archiveImage(info:any,signal:AbortSignal){
  const url=new URL(info.jpeg);
  if(url.origin!=='https://archive.org'||!url.pathname.startsWith('/download/'))throw Error('Unexpected archive location.');
  const img=new Image();img.referrerPolicy='no-referrer';
- const cancel=()=>img.removeAttribute('src');
- signal.addEventListener('abort',cancel,{once:true});
+ // Removing src does not necessarily settle an image decode promptly.
+ // Release the controls on timeout even if the image host never answers.
+ let cancel:()=>void=()=>{};
+ const stopped=new Promise<never>((_,reject)=>{
+  cancel=()=>{reject(Error('Cancelled'));img.removeAttribute('src')};
+  signal.addEventListener('abort',cancel,{once:true})
+ });
  try{
-  img.src=url.href;await img.decode();
+  if(signal.aborted)throw Error('Cancelled');
+  img.src=url.href;await Promise.race([img.decode(),stopped]);
   if(!img.naturalWidth||Math.abs(img.naturalWidth/img.naturalHeight-info.width/info.height)>.045)throw Error('Page layout changed.');
   return {width:img.naturalWidth,height:img.naturalHeight,original:img.src,clean:img.src,remote:true}
  }finally{signal.removeEventListener('abort',cancel)}
