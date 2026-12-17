@@ -13,7 +13,7 @@
   ],
   "edition": "314f2c98b6962b1eee19d1019ec6b4fc2eabd0fbb8ed67a102c03a0c9aa9d640",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Hit the matching key before each falling letter reaches the bottom of the screen.",
   "printings": [
@@ -31,6 +31,8 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "000000aa0a27424c4f434b2e81000000",
-  "review": "We need to check the timing of the falling letters and how the program reads a key while it draws.",
-  "question": "How does one wrong key affect the falling letter?"
+  "player": "graphics",
+  "engine": "apple2",
+  "hint": "Pick speed 1–4, then level 1–4. Press Space. Type each letter before it reaches the bottom.",
+  "trial": "One correct key triggered the little ghost. The final tally showed nine misses out of ten."
 }

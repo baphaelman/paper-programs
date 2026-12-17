@@ -8,11 +8,15 @@ import {readable} from './capabilities';
 import {hasTape,tapeHost} from '../tape/exhibit';
 
 export const inPlayer=(r:any)=>r.platform==='Apple II'&&!!localPages(r);
-export const playable=(r:any)=>inPlayer(r)||readable(r)||r.id==='red2blue'||r.status==='music'||hasTape(r);
+export const playable=(r:any)=>inPlayer(r)||readable(r)||r.engine==='mac68k'||r.id==='red2blue'||r.status==='music'||hasTape(r);
 export function origin(r:any){
  if(hasTape(r))return tapeHost();
  const src=printInfo(r);
- return src&&external(r)?'Scan from '+src.host+' · '+src.mb+' MB':'Scan stored locally'
+ if(!src||!external(r))return 'Scan stored locally';
+ const host=src.name||src.host;
+ if(r.id==='demo')return 'Apple II mirror + Internet Archive · 4 pages + system';
+ if(r.engine==='apple2')return (src.batch?'Internet Archive + Apple II mirror':'Apple II mirror')+' · '+(src.batch?.length===2?'Two pages':'Page')+' + system';
+ return 'Scan from '+host+' · '+src.mb+' MB'
 }
 const key='paper-programs.shelf.v1'+(local?'.owner':'');
 const shelf=openShelf(key,entries.map(r=>({id:r.id,runs:playable(r)})),browserStore('localStorage'),browserStore('sessionStorage'));

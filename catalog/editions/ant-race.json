@@ -13,7 +13,7 @@
   ],
   "edition": "a594728732c9e6b551f3134e85e0b81ee0e5d614dbd763f2a3847f83f83df453",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Check the odds in the Antville Times, pick an ant and watch the race across the screen.",
   "printings": [
@@ -31,6 +31,8 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "0000001f0c6f414e542e524181000000",
-  "review": "We need to check how the race reads its supporting files and handles the betting screen.",
-  "question": "What happens after you choose an ant and the race ends?"
+  "player": "text",
+  "engine": "apple2",
+  "hint": "Press Return. Enter the number of players, an ant from 1 to 8 and your wager, each with Return. Space races again. Q finishes.",
+  "trial": "A race reached the results and saved a high score. An 80-column display adapter stands in for the IIe text card."
 }

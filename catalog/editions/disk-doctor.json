@@ -13,7 +13,7 @@
   ],
   "edition": "560c13a16f89c04c973d18463f403079133df12ec99c456b5174432db9d9dead",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Examine the contents of a floppy disk and try to recover deleted files.",
   "printings": [
@@ -31,6 +31,8 @@
   },
   "dateNote": "The program lists a 1981 copyright and January 1982 date. Its StripWare page credits Nibble volume III, 1983.",
   "stripHeader": "000000bd0aaa4449534b204481000000",
-  "review": "The utility expects access to a disk directory and individual sectors. It needs a separate test disk image.",
-  "question": "What does the original manual say about the disk formats it supports?"
+  "player": "printer",
+  "engine": "apple2",
+  "hint": "Enter 1, then track 17 and sector 15, each with Return. Type Y and Return for a printout of this temporary disk’s directory sector.",
+  "trial": "Reassembled the three strips across two pages and compared all 256 bytes of a printed sector with the virtual disk."
 }

@@ -13,7 +13,7 @@
   ],
   "edition": "dc6790b447b052515837103985b9319570225bdeaac7571feda05726a482643e",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": true,
   "description": "Count dinosaurs or use them to practice addition and subtraction.",
   "printings": [
@@ -31,6 +31,8 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "000000aa057144494e4f2e4d81000000",
-  "review": "A disk copy confirms the BASIC file. We still need to check how the program loads and draws the dinosaurs.",
-  "question": "Which exercise shows a dinosaur first, and how many appear?"
+  "player": "graphics",
+  "engine": "apple2",
+  "hint": "Press any key, then 0 to count, 1 to add, 2 to subtract, 3 for a mix or 4 to exit. Answer with one digit. Escape goes back to the menu.",
+  "trial": "A wrong digit sounded an alert but kept the equation. A correct digit sounded a tune and advanced. Escape returned to the menu."
 }

@@ -13,7 +13,7 @@
   ],
   "edition": "8cff90c0c9053ea8ef7649f70fd1e9fd89efdb739d1ac9c1a83ca5696d114089",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Drive off the ghosts invading your home with the keyboard or a joystick.",
   "printings": [
@@ -31,6 +31,8 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "0000004c0dec4543544f2e4201000000",
-  "review": "The program reads game controls while it draws the ghosts. We need to compare keyboard and joystick behavior.",
-  "question": "What keys can you use in place of a joystick?"
+  "player": "graphics",
+  "engine": "apple2",
+  "hint": "Use the arrows to aim. Hold Space to fire. Press it again at the end to restart.",
+  "trial": "Moved the target with both axes, fired twice, saw changing targets and heard the blaster. This is the quick start with no title screen."
 }

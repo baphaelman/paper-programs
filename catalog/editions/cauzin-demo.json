@@ -15,7 +15,7 @@
   ],
   "edition": "32d6229f774c82d9775e6d99a501ced5fc758d22e578732ed80b103112bc245e",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Cauzin’s store demo includes eight tiny programs, from a timer to the game Space Pilot.",
   "printings": [
@@ -34,6 +34,8 @@
   ],
   "dateNote": "The demo collects several short programs. The two February A+ clippings come from the same issue.",
   "stripHeader": "000000890bf64341555a494e01000000",
-  "review": "The store demo launches several small programs. We need to test how to enter and leave each one.",
-  "question": "Which choices return you to the original menu?"
+  "player": "graphics",
+  "engine": "apple2",
+  "hint": "Press a key on each of the two welcome pages. Tap 1–8 to run a one-line program. Try 4 for the apple or 2 for sound.",
+  "trial": "Passed both introductory pages and used the original menu to draw an apple and play the flying saucer sound."
 }

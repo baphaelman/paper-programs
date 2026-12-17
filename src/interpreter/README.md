@@ -23,6 +23,8 @@ Low-resolution graphics support points, horizontal and vertical lines, and readi
 
 The interpreter recognizes selected keyboard and display switches, screen fills, text windows, and a 16-byte shape table. The player keeps the guest’s memory separate. The break handler works for the supported keyboard poll. Unsupported operations and bounds errors stop the session.
 
+The [Telephone suite adapter](../machine/directory.js) uses the same interpreter core with an 80-column text card, extended input and in-memory records. Editions marked `apple2` use a [separate 6502 and DOS player](../machine/README.md).
+
 ### Adapting the machines
 
 - [CBS lessons](../lessons/index.ts) verify both files and allow transfers within that pair. A simulated keyboard latch sleeps between polls. The title delays are shortened. Algebra keeps its last score visible until restart or a return to the introduction.

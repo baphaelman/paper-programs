@@ -63,7 +63,10 @@ export function previews(toolbar:string,region:string,records:any[]){
  bar.hidden=!records.length;
  if(!records.length)return;
  const unique=new Map<string,any>(),urls=new Map<string,string>();
- const needsReader=new Set(records.filter(r=>!sample(r)&&readable(r)).map(r=>printInfo(r).key));
+ // Silent samples only use the simple interpreter. Never fetch system
+ // software or initialize a writable disk for a group of gallery cards.
+ const canRead=(r:any)=>!sample(r)&&!r.engine&&r.id!=='telephone-suite'&&readable(r);
+ const needsReader=new Set(records.filter(canRead).map(r=>printInfo(r).key));
  const nodes=records.map(r=>{
   const key=printInfo(r).key;
   unique.set(key,r);
@@ -73,7 +76,6 @@ export function previews(toolbar:string,region:string,records:any[]){
  });
  const allLocal=records.every(r=>!!localThumbnail(r));
  const missing=()=>[...unique.entries()].filter(([key])=>!urls.has(key));
- const canRead=(r:any)=>!sample(r)&&readable(r);
  let showing=allLocal&&localPagesShown;
  let queue:AbortController|undefined,reading=false,finished=false;
  const errors=new Set<string>();
@@ -85,7 +87,7 @@ export function previews(toolbar:string,region:string,records:any[]){
  const compare=$('comparePages') as HTMLButtonElement,preview=$('previewPrograms') as HTMLButtonElement;
  const consent=()=>{
   const want=missing().map(([,r])=>printInfo(r));
-  const hosts=[...new Set(want.map(info=>info.host))].join(' and ');
+  const hosts=[...new Set(want.map(info=>info.name))].join(' and ');
   const size=(want.reduce((sum,x)=>sum+x.length,0)/1e6).toFixed(1);
   return want.length+(want.length===1?' scan':' scans')+' from '+hosts+' · ~'+size+' MB'
  };

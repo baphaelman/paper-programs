@@ -2,7 +2,7 @@
   "id": "tornado",
   "title": "Tornado",
   "platform": "Apple II",
-  "category": "Art",
+  "category": "Game",
   "source": "Apple Sampler Library p. 28",
   "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=28",
   "sources": [
@@ -13,7 +13,7 @@
   ],
   "edition": "f316be1e8b74a099b5245d67a02d9e8b7dcf7ed0e5ecc76fbc6d73cea1871028",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Catch three chickens in a basket and get them to the barn before the tornado arrives.",
   "printings": [
@@ -31,6 +31,8 @@
   },
   "dateNote": "Apple Building Blocks by Fred D’Ignazio is the source credited in the sampler.",
   "stripHeader": "000000d90c3e544f524e414401000000",
-  "review": "The game uses a separate shape table and checks for collisions as the objects move.",
-  "question": "What happens when the basket touches a chicken?"
+  "player": "graphics",
+  "engine": "apple2",
+  "hint": "Use the arrows to steer the basket, or I for up, J left, K right and M down. Save the chickens and return to the barn. Esc ends play.",
+  "trial": "Moved the basket through the high-resolution shapes and tested the end of a round."
 }

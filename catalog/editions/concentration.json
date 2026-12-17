@@ -14,7 +14,7 @@
   ],
   "edition": "e69c641eb0f6ad40939d3a5f1ce74275bcca37814b320befa29819abda8447ef",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Two players match hidden pairs, then solve a math problem to earn full credit.",
   "printings": [
@@ -38,6 +38,8 @@
   },
   "dateNote": "The sampler cites the December 1984 issue of Nibble.",
   "stripHeader": "000000a30d11434f4e43454e81000000",
-  "review": "We recovered the lesson and a second file of shapes. The player still needs to draw those shapes and handle the matching rules.",
-  "question": "How does the game score a matched pair if the player misses the math question?"
+  "player": "graphics",
+  "engine": "apple2",
+  "hint": "Press a key. Enter two different names and a level from 1–3, each with Return. Choose squares like A1 and B2, pressing Return after each.",
+  "trial": "Loaded M.SHAPES, entered two names, revealed two cards and saw the game score a mismatch."
 }

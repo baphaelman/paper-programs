@@ -235,7 +235,7 @@ dialog.paperDialog #zoomView{max-height:none;background:none;min-height:400px;ov
  .plate:not(.largePlate) .plateTabs button{font-size:11px;padding:4px;letter-spacing:-.02em;flex:1}
  .plate:not(.largePlate) .enlarge{background:#fffef7;position:absolute;z-index:2;top:4px;right:calc(100% + 15px);width:27px;height:27px;border-radius:50%;box-shadow:0 1px 3px #0003}
  .plate:not(.largePlate) .enlarge .symbol{width:15px;height:15px}
- .plate:not(.largePlate) .stripSteps button,.plate:not(.largePlate) .pageSteps button{height:23px;width:23px}
+ .plate:not(.largePlate) .stripSteps button,.plate:not(.largePlate) .pageSteps button:not(.pullSheet){height:23px;width:23px}
  .plate:not(.largePlate) .inspectLine:has(.stripSteps button){flex-direction:column;gap:2px}
  .plate:not(.largePlate) .inspectLine label{width:100%;min-height:18px}
  .plate:not(.largePlate) .plateFoot{font-size:12px}

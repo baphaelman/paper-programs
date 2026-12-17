@@ -13,7 +13,7 @@
   ],
   "edition": "55edf7461211fdaf896a64bcf7360d0df491d84e2f60b66d1f30ceccd91dc3f8",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Set a name to the tune of Happy Birthday and choose how the letters appear.",
   "printings": [
@@ -31,6 +31,8 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "000000440a2a48415050592e01000000",
-  "review": "We need to check the pitch and timing against the moving letters on the screen.",
-  "question": "At what point in the tune does the name appear?"
+  "player": "music",
+  "engine": "apple2",
+  "hint": "Enter a name with Return. Tap a digit for how many letters go on the first note. Type F, I or N and press Return.",
+  "trial": "A custom name appeared during the tune. Saving and playing it from disk produced the same 10,499 speaker changes."
 }

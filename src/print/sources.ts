@@ -7,7 +7,7 @@ import {dataStrip} from '../sampler/align';
 import {lessonPage,gridsForLesson,isLesson,recoverLesson} from '../lessons/index';
 import {calibration,recover,basicImage} from '../sampler/index';
 import october from '../pascal/iiif.json';
-import {recoverMagazine,supportsPage} from '../magazine/index';
+import {recoverMagazine,supportsPage,archiveScans,recoverPhotographs,programBlob} from '../magazine/index';
 
 const pages:Record<string,any>=index.pages;
 const locations:Record<string,any[]>=index.records;
@@ -21,6 +21,12 @@ export const printInfo=(r:any,n=0)=>{
  const [source,part]=ref.key.split('-'),info=source==='sampler'?(sampler as any)[part]:pages[ref.key];
  if(!info)return;
  const embedded=!!local?.scans?.[ref.key];
+ const batch=archiveScans(refs(r)[0]?.key);
+ const imagePage=batch.find(p=>p.key===ref.key);
+ if(imagePage)return {...info,...ref,source,part:imagePage.page,embedded,batch,iiif:imagePage.url,
+  width:imagePage.width,height:imagePage.height,sha256:imagePage.jpeg,length:imagePage.size,
+  name:embedded?'Your copy':'Internet Archive',host:embedded?'Stored locally':'iiif.archive.org',
+  mb:(batch.reduce((sum,p)=>sum+p.size,0)/1000000).toFixed(1)};
  const basic=basicImage(r.id);
  const image=ref.key==='mac10-171'?october:basic&&ref.key==='basic-'+basic.page?{...basic,sha256:basic.jpeg}:null;
  if(image&&!localPages(r))return {...info,...ref,source,part:Number(part),embedded:false,
@@ -183,12 +189,43 @@ export async function previewPrinting(r:any,signal:AbortSignal):Promise<string>{
  const uri=card.toDataURL('image/jpeg',.93);card.width=card.height=1;
  return uri
 }
+async function archivePicture(file:Blob){
+ const picture=processPage(await jpegSheet(file));
+ // Keep the archive JPEG for enlargement. Only the cleaned image uses a small canvas.
+ picture.original=await new Promise<string>((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsDataURL(file)
+ });
+ return picture
+}
 export async function fetchPrinting(r:any,n:number,signal:AbortSignal){
  const info=printInfo(r,n);
  if(!info)throw Error('No calibrated page');
  let photo=cache.get(info.key);
+ if(!photo&&info.batch){
+  const scans:Blob[]=[];
+  for(const scan of info.batch){
+   const body=info.embedded?bytes(local.scans[scan.key]):ranges.get(scan.key)??await fetchVerified({
+    iiif:scan.url,length:scan.size,sha256:scan.jpeg
+   },signal);
+   if(signal.aborted)throw Error('Cancelled');
+   if(info.embedded&&(body.length!==scan.size||await sha(body)!==scan.jpeg))throw Error('Different local page.');
+   scans.push(new Blob([body],{type:'image/jpeg'}))
+  }
+  const programs=await recoverPhotographs(info.batch[0].key,scans,entries).catch(()=>null);
+  for(const [i,scan] of info.batch.entries()){
+   const picture=await archivePicture(scans[i]);
+   if(signal.aborted)throw Error('Cancelled');
+   cache.set(scan.key,{...picture,programs});
+   if(cache.size>4)cache.delete(cache.keys().next().value!)
+  }
+  photo=cache.get(info.key)
+ }
  if(!photo){
-  if(info.jpeg&&!info.iiif)photo=await archiveImage(info,signal);
+  if(info.embedded&&info.source==='nibble'){
+   const file=new Blob([bytes(local.scans[info.key])],{type:'image/png'});
+   photo=await archivePicture(file)
+  }else if(info.jpeg&&!info.iiif)photo=await archiveImage(info,signal);
   else{
    const shared=info.key==='magazine-28'?clipping:undefined;
    const body=info.embedded?bytes(local.scans[info.key]):ranges.get(info.key)??await (shared??fetchVerified(info,signal));
@@ -196,15 +233,7 @@ export async function fetchPrinting(r:any,n:number,signal:AbortSignal){
    if(info.embedded&&(body.length!==info.length||await sha(body)!==info.sha256))throw Error('Different local page.');
    if(info.source==='sampler'||info.iiif){
     const file=new Blob([body],{type:'image/jpeg'});
-    photo={...processPage(await jpegSheet(file)),file};
-    if(info.iiif){
-     // Keep the lossless link to the archive's JPEG for enlargement and
-     // copying. Only the cleaned display uses a recompressed thumbnail.
-     photo.original=await new Promise<string>((resolve,reject)=>{
-      const reader=new FileReader();
-      reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsDataURL(file)
-     })
-    }
+    photo={...info.iiif?await archivePicture(file):processPage(await jpegSheet(file)),file};
    }else photo=await magazineSheet(body,info);
   }
   if(signal.aborted)throw Error('Cancelled');
@@ -217,7 +246,7 @@ export async function fetchPrinting(r:any,n:number,signal:AbortSignal){
 async function pageView(r:any,n:number,info:any,photo:any){
  const {programs,...picture}=photo;
  const calibrated=(info.source==='sampler'||info.source==='basic')&&(calibration(r.id)?.page??lessonPage(r.id))===info.part;
- const file=programs?.[r.id]?new Blob([programs[r.id]]):calibrated||info.iiif?photo.file:undefined;
+ const file=programs?.[r.id]?programBlob(programs[r.id]):calibrated||info.iiif?photo.file:undefined;
  const strips=calibrated?await alignedStrips(r.id,photo.file):[];
  return {...picture,file,index:n,boxes:info.boxes,rotations:info.rotations,sequence:info.sequence,strips,source:info.name,url:r.printings?.[n]?.url||r.url}
 }

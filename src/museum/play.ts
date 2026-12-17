@@ -1,10 +1,17 @@
 import {noteGraph} from './notes';
 import {pascalPlayer} from '../pascal/player';
 import {mountTape} from '../tape/exhibit';
-import {$,data,local,set,show,sha} from '../settings';
+import {$,data,local,set,show,sha,bytes} from '../settings';
 import {isLesson,recoverLesson} from '../lessons/index';
 import {startPoster} from '../printer/poster';
 import {startMusic} from '../speaker/player';
+import {playMasterGuess} from '../mac/player.js';
+import {runSwitch} from '../mac/accessory';
+import {playDirectory} from '../machine/directory-player';
+import {playMachine} from '../machine/player';
+import {diskFiles,needsSet} from '../magazine/index';
+import {refs} from '../print/sources';
+import type {DiskFile} from '../machine/computer';
 import {startTerminal} from './terminal';
 import {detokenize} from '../interpreter/index.js';
 import {pennantExample} from '../interpreter/example.js';
@@ -13,6 +20,7 @@ import {inspectConversion} from '../red2blue/index.js';
 let basic:any,clearConcert:(()=>void)|undefined;
 let eject:(()=>void)|undefined;
 let frame:HTMLIFrameElement|undefined,playing='',frameReady=false;
+const originalDisks=new Map<string,DiskFile[]>();
 const opened=new Map<string,Uint8Array>();
 const lessons=new Map<string,Map<string,Uint8Array>>();
 const target=$('play');
@@ -28,7 +36,19 @@ window.addEventListener('message',e=>{
 export function dispose(){
  eject?.();eject=undefined;
  basic?.dispose();basic=null;clearConcert?.();clearConcert=undefined;
+ $('panel').replaceChildren();
  if(frame){playing='';framePost();frame.hidden=true}
+}
+export function playMac(host:HTMLElement,r:any){
+ const original=bytes(data.files[r.id].data);
+ if(r.id==='masterguess'){
+  const program=playMasterGuess(host,original);
+  eject=()=>program.dispose();
+  return
+ }
+ void runSwitch(host,original).catch(()=>{
+  host.textContent='The original accessory could not open. Its preserved file and source notes are below.'
+ })
 }
 export function playTape(r:any,direct:boolean){
  eject=mountTape(r,direct,async file=>{
@@ -66,7 +86,14 @@ export async function readBasic(r:any,file:Blob){
  if(!fromScan&&file.size>50000)throw Error('Choose the exact edition.');
  const {bytes:raw,image}=fromScan?await recover(file,r.id):{bytes:new Uint8Array(await file.arrayBuffer()),image:null};
  if(!r.programHashes.includes(await sha(raw)))throw Error('No match.');
- detokenize(raw);opened.set(r.id,raw);
+ detokenize(raw);
+ if(r.engine==='apple2'||r.id==='telephone-suite'){
+  const disk=diskFiles(file);
+  if(!disk&&needsSet(r.id,refs(r)[0]?.key))throw Error('This program needs its companion files.');
+  const name=r.id==='disk-doctor'?'DISK DOCTOR':r.id.toUpperCase().replace(/-/g,'.');
+  originalDisks.set(r.id,disk??[{name,type:2,data:raw}])
+ }
+ opened.set(r.id,raw);
  return image
 }
 export function runTitle(r:any,pennants=false,focus=false){
@@ -76,7 +103,9 @@ export function runTitle(r:any,pennants=false,focus=false){
  const input=pennants?pennantExample():opened.get(r.id);
  if(!input)return;
  basic?.dispose();
- if(r.id==='poster-printer')basic=startPoster(r,input,focus);
+ if(r.id==='telephone-suite')basic=playDirectory(r,originalDisks.get(r.id)!,focus);
+ else if(r.engine==='apple2')basic=playMachine(r,originalDisks.get(r.id)!,focus);
+ else if(r.id==='poster-printer')basic=startPoster(r,input,focus);
  else if(r.player==='music')basic=startMusic(r,input,focus);
  else basic=startTerminal(r,input,lessons.get(r.id),focus);
 }

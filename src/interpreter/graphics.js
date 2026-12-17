@@ -13,7 +13,7 @@ function within(n, limit) {
 
 // Seven data bits share a color phase bit. The four colored inks are
 // alternating patterns, so repainting one dot can also change its neighbors.
-function renderHigh(page, image) {
+export function renderHigh(page, image) {
   const bits = new Uint8Array(282);
   for (let y=0; y<192; y++) {
     for (let col=0; col<40; col++) {

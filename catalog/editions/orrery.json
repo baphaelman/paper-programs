@@ -13,7 +13,7 @@
   ],
   "edition": "bf343a700b8436192c2cb6851a64fe882fad8119f4c55ecbbcefd19a08cf18b9",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Choose a date and a range of planets to see how their positions change over time.",
   "printings": [
@@ -31,6 +31,8 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "000000eb09ef434153544c4581000000",
-  "review": "The program draws planet positions with its own shapes. We need a reference picture for a known date.",
-  "question": "Can you point to a published example with a date and the planets it shows?"
+  "player": "graphics",
+  "engine": "apple2",
+  "hint": "Enter two planets from 1–9, pressing Return after each. Try a date like 1986,5,12, then 365 days in steps of 7. A key stops the motion.",
+  "trial": "Watched two different planet ranges advance at seven-day and one-day intervals. Short spans can end before the first picture."
 }

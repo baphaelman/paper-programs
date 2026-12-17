@@ -13,7 +13,7 @@
   ],
   "edition": "a3d1eff1f8f3ed463ec0bceff849730c486500f280bec9dec272a3491807cd00",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Steer a ladybug with the keyboard or joystick to draw a trail of color.",
   "printings": [
@@ -31,6 +31,8 @@
   },
   "dateNote": "The printed page credits Steve Koepke, abbreviated S. R. Koepke in the program.",
   "stripHeader": "000000a606e34c414459425501000000",
-  "review": "We need to test how the drawing follows the joystick and which keys can replace it.",
-  "question": "How do you change direction and stop drawing with the keyboard?"
+  "player": "graphics",
+  "engine": "apple2",
+  "hint": "Draw with the arrow keys. Space changes color, minus changes the stamp, Return clears the picture and Esc exits.",
+  "trial": "Moved with the joystick and a key, switched color and shape, then cleared back to the identical starting picture and exited."
 }

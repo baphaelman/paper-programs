@@ -83,7 +83,10 @@ export function stopSource(){
 }
 function hintSource(r:any,n:number){
  const s=printInfo(r,n);
- return s?s.host+' · '+s.mb+' MB':'';
+ if(!s)return '';
+ if(r.id==='demo'&&!s.embedded)return 'Apple II mirror + Internet Archive · 4 pages + system';
+ if(r.engine==='apple2'&&!s.embedded)return (s.batch?s.batch.length+' page'+(s.batch.length===1?'':'s')+' · ':'')+s.mb+' MB + system from Apple II mirror';
+ return s.host+' · '+s.mb+' MB';
 }
 export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,firstStrip?:number,pageChanged?:(index:number,pending:number,original?:string,failure?:string)=>void,loaded?:(file?:Blob)=>void|Promise<void>,failed?:(msg:string)=>void,started?:(host:string,index:number)=>void}={}){
  const runnable=readable(r)||r.status==='music';

@@ -13,9 +13,9 @@
   ],
   "edition": "84484c8213b9fda1428704c70dc0e530caacb2530f133a4e07356d70f5f64b63",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
-  "description": "Two players connect their Apple IIs by modem for a long-distance game of Battleship.",
+  "description": "In Modem Battleship, two Apple IIs exchange shots over a phone line. Here the link stays inside this tab. Two players take turns on one screen.",
   "printings": [
     {
       "publication": "inCider",
@@ -31,6 +31,8 @@
   },
   "dateNote": "The page cites the May 1985 issue of inCider.",
   "stripHeader": "0000000c0c854d2e4241545481000000",
-  "review": "The game expects two computers connected by modem. A single screen cannot confirm whether the turns stay in sync.",
-  "question": "What information did each player see when the computers first connected?"
+  "player": "graphics",
+  "engine": "apple2",
+  "hint": "Two people share this device. Use the arrows to aim, K to mark each end of a ship or fire. Pass the screen when prompted.",
+  "trial": "Two copies exchanged shots through a simulated modem. Both agreed on the winner and exchanged rematch messages. No phone call or network connection is made."
 }

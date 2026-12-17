@@ -13,9 +13,9 @@
   ],
   "edition": "42dffb59ddc7790c13ba5827950f65e72d161824350cabcacd4eae507b658713",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
-  "description": "Hi-Res Packer compresses pictures to fit more on a floppy disk and unpacks them again.",
+  "description": "The strip holds the controls for Hi-res Packer. The compressor itself was printed as 780 digits in another magazine. Read both and try a picture.",
   "printings": [
     {
       "publication": "The Apple II Review",
@@ -26,6 +26,9 @@
   ],
   "dateNote": "The ad describes a short demonstration of Michael Ackerman’s Hi-res Packer, published in October 1985. The demonstration itself is undated.",
   "stripHeader": "000000fd03d844454d4f2e7301000000",
-  "review": "Hi-Res Packer needs a picture and somewhere to store the compressed file. We need to compare the picture before and after.",
-  "question": "Does the article name a test picture or a companion disk?"
+  "player": "graphics",
+  "hint": "Tap P, type PAGE and press Return. Tap Y to save. To unpack, tap U, enter PAGE and Return, then Y.",
+  "trial": "The strip and Michael Ackerman’s October 1985 listing worked together. The author’s reconstructed test image packed into 164 bytes and came back with all 8,192 bytes intact. No independent disk copy was found.",
+  "engine": "apple2",
+  "credit": "Michael Ackerman · Hi-res Packer, Call-A.P.P.L.E., October 1985, pp. 29–32"
 }

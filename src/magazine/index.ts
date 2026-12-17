@@ -1,20 +1,51 @@
 // A magazine page may carry multiple files across several strips. Verify
 // the complete printed set before releasing even the first program.
 import geometry from './geometry.json';
-import { readPacket } from '../sampler/index';
+import sets from './sets.json';
+import type {DiskFile} from '../machine/computer';
+import { readPacket, samplePlane } from '../sampler/index';
 import { detokenize } from '../interpreter/index.js';
 
-type Sheet = typeof geometry['magazine-28'] & {turn?:number};
 type Packet = {bytes:number, sha256:string};
-type Directory = {titles:string[], strips:Packet[],textFile?:{name:string,sha256:string}};
+type Member = {name:string,type:number[],id?:string,sha256?:string,index?:number};
+type Directory = {titles:string[],strips:Packet[],textFile?:{name:string,sha256:string},files?:Member[]};
+type Scan = {key:string,page:number,url:string,size:number,jpeg:string,width:number,height:number};
+type Sheet = Directory & Omit<typeof geometry['magazine-28'],'strips'> & {
+  turn?:number, pages?:Scan[], url?:string, size?:number, jpeg?:string,
+  strips:(typeof geometry['magazine-28']['strips'][number]&{page?:number})[]
+};
 type Rendered = {image:Uint8Array | Uint8ClampedArray, width:number, height:number};
 type Catalog = ReadonlyArray<{id:string, programHashes?:readonly string[]}>;
 const pages:Record<string,Sheet> = geometry;
-const titles = new Set(Object.values(pages).flatMap(s => s.titles));
-export function availableMagazine(id:string,key?:string) {
-  return key===undefined?titles.has(id):supportsPage(key)&&pages[key].titles.includes(id)
+const extra=sets as unknown as Record<string,Sheet[]>;
+function sheets(key:string) {
+  return [...(Object.hasOwn(pages,key)?[pages[key]]:[]),...(Object.hasOwn(extra,key)?extra[key]:[])];
 }
-export function supportsPage(key:string) { return Object.prototype.hasOwnProperty.call(pages,key) }
+const titles = new Set([...Object.values(pages),...Object.values(extra).flat()].flatMap(s => s.titles));
+export function availableMagazine(id:string,key?:string) {
+  return key===undefined?titles.has(id):sheets(key).some(sheet=>sheet.titles.includes(id))
+}
+export function supportsPage(key:string) { return sheets(key).length>0 }
+export function archiveScans(key:string):Scan[] {
+  const sheet=sheets(key)[0];
+  if(sheet?.pages)return sheet.pages;
+  if(!sheet?.url)return [];
+  return [{key,page:Number(key.split('-')[1]),width:sheet.width,height:sheet.height,
+    url:sheet.url,size:sheet.size!,jpeg:sheet.jpeg!}]
+}
+
+// Keep companions attached only to an optically verified set. A loose BASIC
+// file with the same name can never supply the code, shapes or text beside it.
+const groups=new WeakMap<Uint8Array|Blob,DiskFile[]>();
+export const diskFiles=(file:Uint8Array|Blob)=>groups.get(file);
+export function programBlob(raw:Uint8Array){
+  const blob=new Blob([raw]),group=diskFiles(raw);
+  if(group)groups.set(blob,group);
+  return blob
+}
+export function needsSet(id:string,key:string){
+  return sheets(key).some(s=>s.titles.includes(id)&&(s.files?.length??0)>1)
+}
 
 function check(ok:unknown, reason:string):asserts ok {
   if (!ok) throw Error(reason);
@@ -50,30 +81,39 @@ export async function assembleMagazine(raw:Uint8Array[], sheet:Directory, catalo
   const first = strips[0];
   const tag = first.subarray(6,12);
   check(strips.every(b=>tag.every((ch,i)=>b[6+i]===ch)),'Inconsistent strip identifiers.');
-  const names=[...sheet.titles,...(sheet.textFile?[sheet.textFile.name]:[])];
-  check(first[16]===16 && first[17]===names.length && first[17]>0,
+  const members:Member[]=sheet.files?.slice()??sheet.titles.map(id=>({id,type:[4,2],name:id.toUpperCase().replace(/-/g,'.')}));
+  if(sheet.textFile)members.push({...sheet.textFile,type:[1,0]});
+  check(first[16]===16 && first[17]===members.length && first[17]>0,
         'Unexpected platform or file count.');
 
-  // All directory entries must fit inside strip one. The 24-bit file sizes
-  // count the complete DOS files, including their two-byte length prefixes.
+  // All directory entries must fit inside strip one. The size counts the
+  // complete DOS file, including length or load-address headers if present.
   let cursor=18;
-  const directory=names.map((id,j)=>{
-    const note=j===sheet.titles.length;
-    check(cursor+7<=first.length && first[cursor]===(note?1:4) && first[cursor+1]===(note?0:2),
-      note?'Expected a text companion.':'Expected an Applesoft file.');
+  const names=new Set<string>();
+  const directory=members.map(member=>{
+    const [format,type]=member.type;
+    check(cursor+7<=first.length && first[cursor]===format && first[cursor+1]===type,
+      member.id?'Expected an Applesoft file.':'Unexpected companion format.');
     const size=word(first,cursor+2)+65536*first[cursor+4];
     const start=cursor+5;
     let end=start;
     while(end<first.length && first[end]!==0 && first[end]!==255) end++;
     check(end>start && end-start<=30 && end+1<first.length,'Malformed filename.');
     const name=String.fromCharCode(...first.subarray(start,end));
-    check(name===id.toUpperCase().replace(/-/g,'.'),'Unexpected directory entry.');
+    check(name===member.name&&!names.has(name),'Unexpected directory entry.');
+    names.add(name);
     cursor=end+2+first[end+1];
     check(cursor<=first.length,'Truncated directory.');
-    if(note)return {id,size,digest:sheet.textFile!.sha256,note:true};
+    const {id}=member;
+    if(!id){
+      check((type===0&&format===1||type===4&&format===2)&&member.sha256,'Unknown companion file.');
+      return {name,type,size,digest:member.sha256}
+    }
     const hashes=catalog.find(item=>item.id===id)?.programHashes;
-    check(hashes?.length===1,'Missing single-file edition fingerprint.');
-    return {id,size,digest:hashes[0],note:false};
+    const digest=hashes?.[member.index??0];
+    check(type===2&&format===4&&sheet.titles.includes(id)&&digest&&
+      (hashes?.length===1||member.index!==undefined),'Missing edition fingerprint.');
+    return {name,id,type,size,digest}
   });
   const fragments=strips.map((b,i)=>b.subarray(i===0?cursor:16));
   const total=fragments.reduce((sum,b)=>sum+b.length,0);
@@ -84,26 +124,54 @@ export async function assembleMagazine(raw:Uint8Array[], sheet:Directory, catalo
 
   cursor=0;
   const result:Record<string,Uint8Array>=Object.create(null);
-  for(const {id,size,digest,note} of directory){
+  const disk:DiskFile[]=[];
+  for(const {id,name,type,size,digest} of directory){
     const file=stream.slice(cursor,cursor+size);
     cursor+=size;
-    if(note){
-      check(await hash(file)===digest,'The accompanying text did not match.');
-      continue; // Verify the entire set but never run or expose a text file as BASIC.
+    if(id){
+      check(size>=9&&word(file,0)===size-2,'Duplicate or truncated program.');
+      check(await hash(file)===digest,'Recovered file differs from the catalog.');
+      detokenize(file);
+      result[id]??=file; // The first member is the loader for a multi-file title.
+    }else{
+      check(type!==4||size>=4&&word(file,2)===size-4,'Truncated binary companion.');
+      check(await hash(file)===digest,'The accompanying file did not match.');
     }
-    check(!Object.prototype.hasOwnProperty.call(result,id) && size>=9 && word(file,0)===size-2,
-          'Duplicate or truncated program.');
-    check(await hash(file)===digest,'Recovered file differs from the catalog.');
-    detokenize(file); // Validate the original line links and tokens. Never execute here.
-    result[id]=file;
+    disk.push({name,type,data:file})
+  }
+  for(const id of sheet.titles){
+    check(result[id],'Missing entry program.');
+    groups.set(result[id],disk)
   }
   return result;
 }
 
+export async function recoverPhotographs(key:string,images:Blob[],catalog:Catalog){
+  const sheet=sheets(key)[0],scans=archiveScans(key);
+  check(sheet&&images.length===scans.length&&scans.length,'Missing source page.');
+  const packets=[];
+  for(const grid of sheet.strips){
+    const index=grid.page?scans.findIndex(s=>s.page===grid.page):0;
+    const plane=await samplePlane(images[index],grid);
+    packets.push(readPacket(plane,grid,grid.aperture))
+  }
+  return assembleMagazine(packets,sheet,catalog)
+}
+
 /** Pass the untouched grayscale render, before any canvas resizing or recompression. */
 export async function recoverMagazine(key:string,page:Rendered,catalog:Catalog) {
-  check(supportsPage(key),'No reader for this magazine page.');
-  const sheet=pages[key];
+  const sets=sheets(key);
+  check(sets.length&&!archiveScans(key).length,'No reader for this magazine page.');
+  if(sets.length===1)return recoverSet(sets[0],page,catalog);
+  // Independent strip sets can start with the same sequence number. Never
+  // combine their packets, or let one damaged set suppress a healthy one.
+  const results=await Promise.allSettled(sets.map(sheet=>recoverSet(sheet,page,catalog)));
+  const programs:Record<string,Uint8Array>=Object.create(null);
+  for(const result of results)if(result.status==='fulfilled')Object.assign(programs,result.value);
+  check(Object.keys(programs).length,'No set passed verification.');
+  return programs
+}
+async function recoverSet(sheet:Sheet,page:Rendered,catalog:Catalog){
   const turn=sheet.turn===90;
   check(page.width===(turn?sheet.height:sheet.width) && page.height===(turn?sheet.width:sheet.height) &&
         page.image.length===page.width*page.height,'Unexpected page dimensions.');

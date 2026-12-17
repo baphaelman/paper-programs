@@ -14,7 +14,7 @@
   ],
   "edition": "1c364412d3b2e1937947e6410f8b61e3c362ebc01d3415f2be06dd9e08e05f5d",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": true,
   "description": "Beat the computer to four in a row on a stack of four game boards.",
   "printings": [
@@ -32,6 +32,8 @@
   },
   "dateNote": "The program carries a 1984 inCider copyright. The June 1986 insert reprints it.",
   "stripHeader": "00000086080a535441434b2e81000000",
-  "review": "A disk copy confirms the BASIC file. We need to check the drawing and scoring across all four boards.",
-  "question": "How does the program indicate a winning line that crosses boards?"
+  "player": "graphics",
+  "engine": "apple2",
+  "hint": "Y to play first, N for the computer. Tap three digits from 1–4 for level, column and row. The computer takes time to reply.",
+  "trial": "Played on two levels, received replies and tested an occupied square. The first reply took around 18 seconds at normal speed."
 }

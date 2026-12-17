@@ -13,7 +13,7 @@
   ],
   "edition": "a41932f670489fdfebb57265d5f9f49696a5140f39207c04720d92443202007b",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Build a castle by identifying shapes or choosing the right formula for each area.",
   "printings": [
@@ -31,6 +31,8 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "000000eb09ef434153544c4581000000",
-  "review": "The program reserves space in Apple II memory before drawing. We need to check the pictures and scoring together.",
-  "question": "What changes on the castle after one correct answer?"
+  "player": "graphics",
+  "engine": "apple2",
+  "hint": "Press a key, then 1 for shapes or 2 for formulas. Let the castle draw. Enter a number and Return. Enter 8 for help.",
+  "trial": "Opened help and tried correct and incorrect answers. The castle takes about 27 seconds to draw at normal speed."
 }

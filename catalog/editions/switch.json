@@ -11,8 +11,8 @@
   "notice": "The DA and source are public domain.",
   "evidence": "https://usenet.trashworldnews.com/?thread=239485",
   "sourceCode": "https://usenet.trashworldnews.com/?thread=239484",
-  "description": "A small desk accessory that let Macintosh owners switch the application acting as their Finder.",
-  "trial": "All 1,798 bytes in the resource fork match the author’s 1985 online release. The source comes from the author’s separate posting.",
+  "description": "On an early Macintosh, quitting a program usually brought back the Finder desktop. Switch let you pick another application to open instead.",
+  "trial": "The original accessory recognized applications on a simulated disk, changed the Finder name, and refused a 16-character name. Its 1,798-byte resource fork matches the author’s release. The source comes from a separate post.",
   "programHashes": [
     "b3111226c26937c48b8a695e9ad450289f644d99f97e59e44f9a1bb11edb8690"
   ],
@@ -28,5 +28,7 @@
     "year": 1985,
     "label": "Author release"
   },
-  "dateNote": "Scott Gillespie posted the program and source on November 2, 1985."
+  "dateNote": "Scott Gillespie posted the program and source on November 2, 1985.",
+  "engine": "mac68k",
+  "hint": "Choose a name in the Switch menu. The tiny window on the right shows what the Mac would open next."
 }

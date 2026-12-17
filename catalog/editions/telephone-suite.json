@@ -18,9 +18,9 @@
   ],
   "edition": "070b4d1871a3e131fd85deb5a944dcf014b4548ff41307e7f45fec15d81bc174",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
-  "description": "Store names and phone numbers in a directory and let the computer dial a contact.",
+  "description": "Keep an address book, print a list and see how a modem would dial. Only fictional contacts are needed. Nothing calls out.",
   "printings": [
     {
       "publication": "inCider",
@@ -32,6 +32,7 @@
   "author": "Abdulreza Maleki",
   "dateNote": "The six related files accompany The Automatic Dialer on printed page 62.",
   "stripHeader": "0000004d092d46454154555281000000",
-  "review": "The directory and dialing functions depend on extra software and telephone hardware. We need to establish the file set.",
-  "question": "Which files or accessories does the manual list? Please leave out real phone numbers."
+  "player": "printer",
+  "hint": "Press Esc to accept the settings, then 2 to open the directory. Choose A–Z and tap 1 to add a fictional contact.",
+  "trial": "The six programs set up a directory, saved changes, searched, printed and removed contacts. The virtual modem only displays commands. The optional clock is unavailable."
 }

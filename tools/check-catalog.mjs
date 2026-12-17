@@ -14,7 +14,7 @@ const fields = new Set([
   'id', 'title', 'printings', 'dated', 'dateNote', 'review', 'question', 'stripHeader', 'platform', 'category', 'source', 'url', 'sources', 'description',
   'author', 'credit', 'creditNote', 'hint', 'trial', 'edition', 'diskMatch',
   'programHashes', 'permission', 'status', 'pageRefs', 'barcodeCount', 'notice',
-  'evidence', 'sourceCode', 'player', 'medium'
+  'evidence', 'sourceCode', 'player', 'medium', 'engine'
 ]);
 
 function publicLink(value) {
@@ -84,6 +84,12 @@ export function checkRecords(entries) {
     }
     if ('diskMatch' in r && typeof r.diskMatch !== 'boolean') fail('diskMatch must be true or false.');
     if (r.status !== 'wait' && !text(r.trial)) fail('Describe the test or comparison in trial.');
+    if ('engine' in r) {
+      const apple=r.engine==='apple2'&&r.player&&r.medium!=='cassette';
+      const mac=r.engine==='mac68k'&&r.status==='archive'&&r.platform==='Macintosh'&&
+        ['switch','masterguess'].includes(r.id)&&text(r.hint)&&!r.player;
+      if(!apple&&!mac)fail('Invalid emulator edition.');
+    }
     if ('player' in r && (!['text','graphics','printer','music'].includes(r.player) ||
         r.platform !== 'Apple II' || !['trial','tested'].includes(r.status) || !text(r.hint))) {
       fail('A browser player needs a checked Apple II edition, screen type and controls.');

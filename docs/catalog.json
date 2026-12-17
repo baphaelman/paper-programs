@@ -14,7 +14,7 @@
     ],
     "edition": "49e0ba83ec5e87bb0b29d07443515550d385cf2f8a8a57241c9afeae25c9aa65",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "An update lets BASIC programs call the In & Out extension with a single ampersand.",
     "printings": [
@@ -27,8 +27,10 @@
     ],
     "dateNote": "The update appears in the February 1987 Hints/Techniques column. A separate creation date is unconfirmed.",
     "stripHeader": "0000004d09a848494e54532f81000000",
-    "review": "This update depends on a separate BASIC extension. We need to test the two together.",
-    "question": "Which version of In & Out does the printed update expect?"
+    "player": "text",
+    "engine": "apple2",
+    "hint": "At the ] prompt, try the word wrap comparison or type a BASIC command. Put & before PRINT to keep whole words together.",
+    "trial": "After installation, printing the same sentence with and without & moved the last word intact to the next line."
   },
   {
     "id": "addition",
@@ -270,7 +272,7 @@
     ],
     "edition": "a594728732c9e6b551f3134e85e0b81ee0e5d614dbd763f2a3847f83f83df453",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Check the odds in the Antville Times, pick an ant and watch the race across the screen.",
     "printings": [
@@ -288,8 +290,10 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "0000001f0c6f414e542e524181000000",
-    "review": "We need to check how the race reads its supporting files and handles the betting screen.",
-    "question": "What happens after you choose an ant and the race ends?"
+    "player": "text",
+    "engine": "apple2",
+    "hint": "Press Return. Enter the number of players, an ant from 1 to 8 and your wager, each with Return. Space races again. Q finishes.",
+    "trial": "A race reached the results and saved a high score. An 80-column display adapter stands in for the IIe text card."
   },
   {
     "id": "apple-badminton",
@@ -306,7 +310,7 @@
     ],
     "edition": "c79b209b3f806374829f5a028fc21f1f763ef83f62afa219eb4c4bf689b50da0",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Two players use paddle controllers to rally in the finals of the Nibbleton Tournament.",
     "printings": [
@@ -324,8 +328,10 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "000000650d544150504c452e81000000",
-    "review": "The game reads two paddle controllers. We need to check how their positions and buttons affect the rally.",
-    "question": "Which paddle controls each player, and how do you serve?"
+    "player": "graphics",
+    "engine": "apple2",
+    "hint": "Press a key. Enter two names and a four-digit year, each with Return. H or T calls the toss. The blinking player serves.",
+    "trial": "Entered two names and the year, tossed a coin, served, moved both paddles and used both buttons through the next serve."
   },
   {
     "id": "bar-graph",
@@ -398,7 +404,7 @@
     ],
     "edition": "01ec1209a749438c50c302357beafab08f04c3f1c41820a7f077e33733b9dc52",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Change the pitch and length of the Apple II beep, listen to it and save your favorite.",
     "printings": [
@@ -416,8 +422,10 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "000000cd076c424545502e4301000000",
-    "review": "This program changes the computer’s beep. Saving the change depends on the Apple II’s disk system.",
-    "question": "What does the original program call the saved sound?"
+    "player": "music",
+    "engine": "apple2",
+    "hint": "A changes length and pitch. Enter 1–255 with Return for each. B plays the beep, C saves and quits, D quits without saving.",
+    "trial": "Changed the beep length, saved the result, then checked the new system beep. The program rejects zero."
   },
   {
     "id": "big-zeez",
@@ -508,7 +516,7 @@
     ],
     "edition": "2f8525e0f09841f7a4995515b7fc9c42d63b804cb472f2afd4a9daf435e8f1e0",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": true,
     "description": "Guide Bongo the gorilla through a maze of flashing coconuts and patrolling robots.",
     "printings": [
@@ -526,8 +534,10 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "000000d006af424f4e474f2e81000000",
-    "review": "A disk copy confirms the BASIC file. We still need to check the maze, controls and movement.",
-    "question": "Which keys move Bongo, and what happens at the edge of the maze?"
+    "player": "graphics",
+    "engine": "apple2",
+    "hint": "Press a key at both titles. Space shows instructions, Return starts. Level 6 is easiest. Arrows move, Space drops a tree and Return retrieves it.",
+    "trial": "Moved in two directions, dropped a tree and quit through the original farewell."
   },
   {
     "id": "brians-theme",
@@ -746,7 +756,7 @@
     ],
     "edition": "8dc2509621638d1d394cab2ee2ed754e96b89f470e4d44ae4e22ea7813d7b098",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Plan a small business budget and spot cash shortages across as many as 20 periods.",
     "printings": [
@@ -770,8 +780,10 @@
     },
     "dateNote": "The ad credits Michael Kilpatrick’s 1985 Essential Programs for Small Business Planning. The A+ clippings duplicate the same page.",
     "stripHeader": "000000750c75434153482e4281000000",
-    "review": "The budget depends on how the program stores information between uses.",
-    "question": "Which prompts appear when you save a budget and reopen it?"
+    "player": "printer",
+    "engine": "apple2",
+    "hint": "Tap 1 to make a budget, then enter 1–20 periods. Press Return after each amount. Use slot 6 and drive 1 to save or reopen a file.",
+    "trial": "Made a two-period budget, saved it, restarted and read it back. The printout matched, and a missing file returned to the menu."
   },
   {
     "id": "castle-game",
@@ -788,7 +800,7 @@
     ],
     "edition": "a41932f670489fdfebb57265d5f9f49696a5140f39207c04720d92443202007b",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Build a castle by identifying shapes or choosing the right formula for each area.",
     "printings": [
@@ -806,8 +818,10 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "000000eb09ef434153544c4581000000",
-    "review": "The program reserves space in Apple II memory before drawing. We need to check the pictures and scoring together.",
-    "question": "What changes on the castle after one correct answer?"
+    "player": "graphics",
+    "engine": "apple2",
+    "hint": "Press a key, then 1 for shapes or 2 for formulas. Let the castle draw. Enter a number and Return. Enter 8 for help.",
+    "trial": "Opened help and tried correct and incorrect answers. The castle takes about 27 seconds to draw at normal speed."
   },
   {
     "id": "cauzin-demo",
@@ -826,7 +840,7 @@
     ],
     "edition": "32d6229f774c82d9775e6d99a501ced5fc758d22e578732ed80b103112bc245e",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Cauzin’s store demo includes eight tiny programs, from a timer to the game Space Pilot.",
     "printings": [
@@ -845,8 +859,10 @@
     ],
     "dateNote": "The demo collects several short programs. The two February A+ clippings come from the same issue.",
     "stripHeader": "000000890bf64341555a494e01000000",
-    "review": "The store demo launches several small programs. We need to test how to enter and leave each one.",
-    "question": "Which choices return you to the original menu?"
+    "player": "graphics",
+    "engine": "apple2",
+    "hint": "Press a key on each of the two welcome pages. Tap 1–8 to run a one-line program. Try 4 for the apple or 2 for sound.",
+    "trial": "Passed both introductory pages and used the original menu to draw an apple and play the flying saucer sound."
   },
   {
     "id": "cider-zap",
@@ -863,7 +879,7 @@
     ],
     "edition": "390593f52f4822a3cca6f5a926e4cabbd9db1f1d4b50d52aa72ef2c45aab3e61",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": true,
     "description": "Inspect a floppy disk one sector at a time, check for damage or recover deleted files.",
     "printings": [
@@ -881,8 +897,10 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "0000008608a743494445522e81000000",
-    "review": "This utility expects a floppy drive and direct access to disk sectors. We need a disposable disk image for testing.",
-    "question": "Which disk formats does the printed manual say the utility can read?"
+    "player": "printer",
+    "engine": "apple2",
+    "hint": "Press a key, then 1. Accept slot 6 and drive 1 with Return. Try track 17 and sector 15 to see the directory of this temporary disk.",
+    "trial": "Read the directory, edited a blank sector, rebooted and checked that only the intended byte changed."
   },
   {
     "id": "circle",
@@ -1018,7 +1036,7 @@
     ],
     "edition": "ffbc09e4011088ca190d2aa03f4d420354276c16daff27c66e7f7273b9bd4d4a",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Trace Halley’s orbit and record a 1986 sighting, from sky conditions to brightness.",
     "printings": [
@@ -1035,8 +1053,10 @@
     },
     "dateNote": "The inCider insert credits the UpTime programs to Viking Technologies, 1985.",
     "stripHeader": "0000002d0a7e434f4d45542e81000000",
-    "review": "The orbit drawing and sighting log need to work together, including the commands that use a disk.",
-    "question": "What information does the sighting log ask you to enter?"
+    "player": "graphics",
+    "engine": "apple2",
+    "hint": "Press Return. Y selects color, N monochrome. Choose an option by number. D draws when offered. Enter dates as four digits, month first.",
+    "trial": "Saved and reopened a sighting, then used the orbit display. The original drawing takes about half a minute at normal speed."
   },
   {
     "id": "comet-quiz",
@@ -1053,7 +1073,7 @@
     ],
     "edition": "b518001e7b3a1469c41b6bfb5fbf84e2811cc4c9dca1dda23d7d5919138ed196",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Each correct answer about comets earns a chance to land a lunar module on the Moon.",
     "printings": [
@@ -1070,8 +1090,10 @@
     },
     "dateNote": "The inCider insert credits the UpTime programs to Viking Technologies, 1985.",
     "stripHeader": "0000005e09e2434f4d45542e81000000",
-    "review": "The quiz and the landing sequence use different controls. Both need to be checked in one run.",
-    "question": "What keys does the landing sequence accept after a correct answer?"
+    "player": "graphics",
+    "engine": "apple2",
+    "hint": "Press Return. Answer with A–D. After a correct answer, press Return and use the arrows to land on the marker.",
+    "trial": "Answered one question wrong and one correctly, flew into junk on the landing stage and returned to the quiz with one correct. Questions may vary."
   },
   {
     "id": "compuglory",
@@ -1126,7 +1148,7 @@
     ],
     "edition": "e69c641eb0f6ad40939d3a5f1ce74275bcca37814b320befa29819abda8447ef",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Two players match hidden pairs, then solve a math problem to earn full credit.",
     "printings": [
@@ -1150,8 +1172,10 @@
     },
     "dateNote": "The sampler cites the December 1984 issue of Nibble.",
     "stripHeader": "000000a30d11434f4e43454e81000000",
-    "review": "We recovered the lesson and a second file of shapes. The player still needs to draw those shapes and handle the matching rules.",
-    "question": "How does the game score a matched pair if the player misses the math question?"
+    "player": "graphics",
+    "engine": "apple2",
+    "hint": "Press a key. Enter two different names and a level from 1–3, each with Return. Choose squares like A1 and B2, pressing Return after each.",
+    "trial": "Loaded M.SHAPES, entered two names, revealed two cards and saw the game score a mismatch."
   },
   {
     "id": "demo",
@@ -1168,9 +1192,9 @@
     ],
     "edition": "42dffb59ddc7790c13ba5827950f65e72d161824350cabcacd4eae507b658713",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
-    "description": "Hi-Res Packer compresses pictures to fit more on a floppy disk and unpacks them again.",
+    "description": "The strip holds the controls for Hi-res Packer. The compressor itself was printed as 780 digits in another magazine. Read both and try a picture.",
     "printings": [
       {
         "publication": "The Apple II Review",
@@ -1181,8 +1205,11 @@
     ],
     "dateNote": "The ad describes a short demonstration of Michael Ackerman’s Hi-res Packer, published in October 1985. The demonstration itself is undated.",
     "stripHeader": "000000fd03d844454d4f2e7301000000",
-    "review": "Hi-Res Packer needs a picture and somewhere to store the compressed file. We need to compare the picture before and after.",
-    "question": "Does the article name a test picture or a companion disk?"
+    "player": "graphics",
+    "hint": "Tap P, type PAGE and press Return. Tap Y to save. To unpack, tap U, enter PAGE and Return, then Y.",
+    "trial": "The strip and Michael Ackerman’s October 1985 listing worked together. The author’s reconstructed test image packed into 164 bytes and came back with all 8,192 bytes intact. No independent disk copy was found.",
+    "engine": "apple2",
+    "credit": "Michael Ackerman · Hi-res Packer, Call-A.P.P.L.E., October 1985, pp. 29–32"
   },
   {
     "id": "digital-diamond",
@@ -1255,7 +1282,7 @@
     ],
     "edition": "dc6790b447b052515837103985b9319570225bdeaac7571feda05726a482643e",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": true,
     "description": "Count dinosaurs or use them to practice addition and subtraction.",
     "printings": [
@@ -1273,8 +1300,10 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "000000aa057144494e4f2e4d81000000",
-    "review": "A disk copy confirms the BASIC file. We still need to check how the program loads and draws the dinosaurs.",
-    "question": "Which exercise shows a dinosaur first, and how many appear?"
+    "player": "graphics",
+    "engine": "apple2",
+    "hint": "Press any key, then 0 to count, 1 to add, 2 to subtract, 3 for a mix or 4 to exit. Answer with one digit. Escape goes back to the menu.",
+    "trial": "A wrong digit sounded an alert but kept the equation. A correct digit sounded a tune and advanced. Escape returned to the menu."
   },
   {
     "id": "disk-doctor",
@@ -1291,7 +1320,7 @@
     ],
     "edition": "560c13a16f89c04c973d18463f403079133df12ec99c456b5174432db9d9dead",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Examine the contents of a floppy disk and try to recover deleted files.",
     "printings": [
@@ -1309,8 +1338,10 @@
     },
     "dateNote": "The program lists a 1981 copyright and January 1982 date. Its StripWare page credits Nibble volume III, 1983.",
     "stripHeader": "000000bd0aaa4449534b204481000000",
-    "review": "The utility expects access to a disk directory and individual sectors. It needs a separate test disk image.",
-    "question": "What does the original manual say about the disk formats it supports?"
+    "player": "printer",
+    "engine": "apple2",
+    "hint": "Enter 1, then track 17 and sector 15, each with Return. Type Y and Return for a printout of this temporary disk’s directory sector.",
+    "trial": "Reassembled the three strips across two pages and compared all 256 bytes of a printed sector with the virtual disk."
   },
   {
     "id": "ecto-blaster",
@@ -1327,7 +1358,7 @@
     ],
     "edition": "8cff90c0c9053ea8ef7649f70fd1e9fd89efdb739d1ac9c1a83ca5696d114089",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Drive off the ghosts invading your home with the keyboard or a joystick.",
     "printings": [
@@ -1345,8 +1376,10 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "0000004c0dec4543544f2e4201000000",
-    "review": "The program reads game controls while it draws the ghosts. We need to compare keyboard and joystick behavior.",
-    "question": "What keys can you use in place of a joystick?"
+    "player": "graphics",
+    "engine": "apple2",
+    "hint": "Use the arrows to aim. Hold Space to fire. Press it again at the end to restart.",
+    "trial": "Moved the target with both axes, fired twice, saw changing targets and heard the blaster. This is the quick start with no title screen."
   },
   {
     "id": "electric-abacus",
@@ -1444,7 +1477,7 @@
     ],
     "edition": "613b4f9366748c1faec48f4575cd942d9d20bb62be7f0e75df0b7e219eddd64c",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Choose a number range and a time limit, then practice with flashcards or take a quiz.",
     "printings": [
@@ -1462,8 +1495,10 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "000000aa0a27424c4f434b2e81000000",
-    "review": "Different versions of Flash Math survive. We need to compare the pictures, prompts and scoring for this printing.",
-    "question": "What version or credit appears on the title screen of your copy?"
+    "player": "graphics",
+    "engine": "apple2",
+    "hint": "Tap 1 or 2 for the display. Pick an operation, then enter each limit with Return. Timer 0 gives you unlimited time.",
+    "trial": "Tried ten addition problems, missed one and received a score of 90 percent. Returned to the menu and quit."
   },
   {
     "id": "golden-days",
@@ -1634,7 +1669,7 @@
     ],
     "edition": "55edf7461211fdaf896a64bcf7360d0df491d84e2f60b66d1f30ceccd91dc3f8",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Set a name to the tune of Happy Birthday and choose how the letters appear.",
     "printings": [
@@ -1652,8 +1687,10 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "000000440a2a48415050592e01000000",
-    "review": "We need to check the pitch and timing against the moving letters on the screen.",
-    "question": "At what point in the tune does the name appear?"
+    "player": "music",
+    "engine": "apple2",
+    "hint": "Enter a name with Return. Tap a digit for how many letters go on the first note. Type F, I or N and press Return.",
+    "trial": "A custom name appeared during the tune. Saving and playing it from disk produced the same 10,499 speaker changes."
   },
   {
     "id": "heading",
@@ -1670,7 +1707,7 @@
     ],
     "edition": "02640052787f3cf721ba095bf1de3b80a24338afb2765ad6f64784272dd32c05",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Replace the standard Disk Volume heading in an Apple DOS disk catalog with your own.",
     "printings": [
@@ -1688,8 +1725,10 @@
     },
     "dateNote": "Applesoft BASIC Subroutines & Secrets is the source credited in the sampler.",
     "stripHeader": "000000b3024b48454144494e01000000",
-    "review": "This utility changes the heading in an Apple DOS disk catalog. We need to reproduce the catalog display.",
-    "question": "How does the printed example show a heading shorter than twelve characters?"
+    "player": "text",
+    "engine": "apple2",
+    "hint": "Enter a heading and press Return. Try 11 characters or fewer. The printed program drops the first letter of a 12-character heading.",
+    "trial": "Replaced the heading above the directory in Apple DOS. At twelve characters the original shifts the heading by one."
   },
   {
     "id": "home-on-range",
@@ -2086,7 +2125,7 @@
     ],
     "edition": "a3d1eff1f8f3ed463ec0bceff849730c486500f280bec9dec272a3491807cd00",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Steer a ladybug with the keyboard or joystick to draw a trail of color.",
     "printings": [
@@ -2104,8 +2143,10 @@
     },
     "dateNote": "The printed page credits Steve Koepke, abbreviated S. R. Koepke in the program.",
     "stripHeader": "000000a606e34c414459425501000000",
-    "review": "We need to test how the drawing follows the joystick and which keys can replace it.",
-    "question": "How do you change direction and stop drawing with the keyboard?"
+    "player": "graphics",
+    "engine": "apple2",
+    "hint": "Draw with the arrow keys. Space changes color, minus changes the stamp, Return clears the picture and Esc exits.",
+    "trial": "Moved with the joystick and a key, switched color and shape, then cleared back to the identical starting picture and exited."
   },
   {
     "id": "loan-reduction",
@@ -2196,7 +2237,7 @@
     ],
     "edition": "fed98691b8ee1bf3ef96d30fb1944b29498c60d497ca01bc4c6d3c3c32665455",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Use a joystick to bring a lunar lander down gently in the middle of a landing pad.",
     "printings": [
@@ -2214,8 +2255,10 @@
     },
     "dateNote": "The program credits Apple Fun and Games by Clifford M. Wilcox.",
     "stripHeader": "000000bb10f14c554e41544901000000",
-    "review": "The lander reads the joystick, plays sounds and checks the terrain as it moves. These actions need to stay in time.",
-    "question": "Which joystick movements and buttons control the landing?"
+    "player": "graphics",
+    "engine": "apple2",
+    "hint": "Press a key to launch. Use left and right to steer, up and down to adjust thrust. Aim for the flat landing pad and watch your fuel.",
+    "trial": "Changing both paddles in flight changed the reported speed, direction and fuel."
   },
   {
     "id": "m-battleship",
@@ -2232,9 +2275,9 @@
     ],
     "edition": "84484c8213b9fda1428704c70dc0e530caacb2530f133a4e07356d70f5f64b63",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
-    "description": "Two players connect their Apple IIs by modem for a long-distance game of Battleship.",
+    "description": "In Modem Battleship, two Apple IIs exchange shots over a phone line. Here the link stays inside this tab. Two players take turns on one screen.",
     "printings": [
       {
         "publication": "inCider",
@@ -2250,8 +2293,10 @@
     },
     "dateNote": "The page cites the May 1985 issue of inCider.",
     "stripHeader": "0000000c0c854d2e4241545481000000",
-    "review": "The game expects two computers connected by modem. A single screen cannot confirm whether the turns stay in sync.",
-    "question": "What information did each player see when the computers first connected?"
+    "player": "graphics",
+    "engine": "apple2",
+    "hint": "Two people share this device. Use the arrows to aim, K to mark each end of a ship or fire. Pass the screen when prompted.",
+    "trial": "Two copies exchanged shots through a simulated modem. Both agreed on the winner and exchanged rematch messages. No phone call or network connection is made."
   },
   {
     "id": "mailing-list",
@@ -2268,7 +2313,7 @@
     ],
     "edition": "518825fbabbeb78a6c5dd8563478b03a69d64d85dea92e5ce2f46541cb908739",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": true,
     "description": "Keep an address book on disk, update entries and print addresses on envelopes.",
     "printings": [
@@ -2286,8 +2331,10 @@
     },
     "dateNote": "The Envelope Addresser header is dated January 23, 1985.",
     "stripHeader": "000000e208844d41494c494e81000000",
-    "review": "A disk copy confirms the program. It still needs a test address book and a check of the printed envelopes.",
-    "question": "What fields does the program ask for when you create a fictional address?"
+    "player": "printer",
+    "engine": "apple2",
+    "hint": "Tap 1 to create a list. Try fictional names and addresses, pressing Return after each line. A blank name finishes the list. Tap 4 for envelopes.",
+    "trial": "Saved an address, reopened it after a restart, printed an envelope, then added and edited a second address."
   },
   {
     "id": "marble-mania",
@@ -2304,7 +2351,7 @@
     ],
     "edition": "897980d16027c9e58cf31e2cd68a3d1af53efcee34968fc9e952d8f7c7fe0bfa",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Jump marbles over one another until a single marble remains in the center.",
     "printings": [
@@ -2322,8 +2369,10 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "0000006a0ae54d4152424c4581000000",
-    "review": "We need to check how the graphics follow a move and how the program decides whether a jump is legal.",
-    "question": "How do you select a marble and its destination?"
+    "player": "graphics",
+    "engine": "apple2",
+    "hint": "Move with I up, J left, K right and M down. Space selects a marble. Choose the jump direction with the same keys. Escape restarts.",
+    "trial": "Made a legal jump into the empty center, saw the jumped marble disappear, and reset to the original board."
   },
   {
     "id": "masterguess",
@@ -2337,8 +2386,8 @@
     "permission": "redistributable",
     "notice": "MasterGuess, by Bob Arning, 1985. This program may be freely copied and distributed.",
     "evidence": "https://n-1.nl/mac/bcs/index.html",
-    "description": "A Macintosh deduction game. Its printed edition took more than one magazine page to recover.",
-    "trial": "Its 14,848 bytes of resources agree with an independent Boston Computer Society disk. The original distribution notice remains intact.",
+    "description": "Crack a hidden pattern of five pegs, or set a pattern and let the Macintosh try to guess it.",
+    "trial": "The original game scored guesses and checked our feedback. Its solo mode solved 80 different test positions. The 14,848-byte resource fork matches the Boston Computer Society disk.",
     "programHashes": [
       "218fe0bc26ef28e4c5d1c6492387604a753a479bf6d8f9c08b04c5936d94c578"
     ],
@@ -2354,7 +2403,9 @@
       "year": 1985,
       "label": "Author credit"
     },
-    "dateNote": "The preserved application credits Bob Arning, 1985."
+    "dateNote": "The preserved application credits Bob Arning, 1985.",
+    "engine": "mac68k",
+    "hint": "Choose five patterns and press OK. Black marks a correct peg in the right spot. White marks a match in a different spot."
   },
   {
     "id": "menumaker",
@@ -2371,9 +2422,9 @@
     ],
     "edition": "64c60e0154524a5f2aaa7c328e99a7d230137bc07ff57e65c2fe3ab966568357",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
-    "description": "Choose programs from a floppy disk and build a numbered menu to launch them.",
+    "description": "Turn titles on a floppy disk into a menu and launch them by letter.",
     "printings": [
       {
         "publication": "inCider",
@@ -2389,8 +2440,10 @@
     },
     "dateNote": "The page credits the Apple Puget Sound Program Library Exchange, 1985.",
     "stripHeader": "000000a505dd4d454e554d4181000000",
-    "review": "MenuMaker reads a disk directory and starts other programs. We need to test both actions with a sample disk.",
-    "question": "Does the menu show every file or only programs it can launch?"
+    "player": "text",
+    "engine": "apple2",
+    "hint": "Press Return. For this disk, enter 1 and then MENUMAKER, each with Return. At the ] prompt, type RUN MENU and press Return.",
+    "trial": "Created a one-item menu on the virtual disk. A launched the original program from the new menu."
   },
   {
     "id": "moire",
@@ -2444,7 +2497,7 @@
     ],
     "edition": "f87b19e3fb6bcc3baf2f49930f81b2e8e7678bb6e9bfedbab06926de220654e3",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Steer a snake to catch ten mice in one game and dodge mousetraps in another.",
     "printings": [
@@ -2462,8 +2515,10 @@
     },
     "dateNote": "The program credits Apple Fun and Games by Clifford M. Wilcox.",
     "stripHeader": "000000040df44d4f5553452e01000000",
-    "review": "The program checks the keyboard repeatedly while objects move. We need to verify the speed and controls of both games.",
-    "question": "Can you change direction with one key, or do you hold it down?"
+    "player": "graphics",
+    "engine": "apple2",
+    "hint": "M starts Mouse Buster, T starts Trap Attack. Use the arrows to steer or A for up and Z for down. A new direction replaces the previous one.",
+    "trial": "Steered the snake in two directions, saw the clock change and tested the second game."
   },
   {
     "id": "mugwump",
@@ -2572,7 +2627,7 @@
     ],
     "edition": "f913501ae46124b901569f73f93ad0360721a25b18245af7032f7c1b7730d2ce",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Eight contest winners each fit a program on one line, from an alarm timer to a game.",
     "printings": [
@@ -2589,8 +2644,10 @@
     },
     "dateNote": "The sampler describes a selection from January through August 1985 issues of Nibble.",
     "stripHeader": "000000cb071c4f4e452e4c4901000000",
-    "review": "These eight programs use different combinations of graphics, keys, sound and timing. We need to check each choice.",
-    "question": "Which menu number did you try, and what did it do?"
+    "player": "graphics",
+    "engine": "apple2",
+    "hint": "Tap 1–8. Try 4 for a picture or 2 for sound. Use left and right in Space Pilot. Some entries take a while to draw.",
+    "trial": "Exercised the original selection menu, graphics, countdown, steering and speaker."
   },
   {
     "id": "organ-apple",
@@ -2607,7 +2664,7 @@
     ],
     "edition": "e3ffc6b42c5a0a860b1892950e95013fa627c6bc38c4c7471054df7eb5bc7147",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Turn the Apple II into an organ with two rows of keys and a space bar for rests.",
     "printings": [
@@ -2625,8 +2682,10 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "0000009606934f5247414e2e81000000",
-    "review": "The program draws the keys and plays sounds. We need to check how key releases and rests affect the tune.",
-    "question": "How does the space bar change a note that is already playing?"
+    "player": "music",
+    "engine": "apple2",
+    "hint": "Press a key to start. Try Z, X and C or Q, W and E. Space silences the organ. Esc then Y quits.",
+    "trial": "Different marked keys moved the cursor and produced different pitches. Space silenced the tone and Esc opened the quit prompt."
   },
   {
     "id": "orrery",
@@ -2643,7 +2702,7 @@
     ],
     "edition": "bf343a700b8436192c2cb6851a64fe882fad8119f4c55ecbbcefd19a08cf18b9",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Choose a date and a range of planets to see how their positions change over time.",
     "printings": [
@@ -2661,8 +2720,10 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "000000eb09ef434153544c4581000000",
-    "review": "The program draws planet positions with its own shapes. We need a reference picture for a known date.",
-    "question": "Can you point to a published example with a date and the planets it shows?"
+    "player": "graphics",
+    "engine": "apple2",
+    "hint": "Enter two planets from 1–9, pressing Return after each. Try a date like 1986,5,12, then 365 days in steps of 7. A key stops the motion.",
+    "trial": "Watched two different planet ranges advance at seven-day and one-day intervals. Short spans can end before the first picture."
   },
   {
     "id": "paint-brush",
@@ -3108,7 +3169,7 @@
     ],
     "edition": "0f84d8470cd8a642de5f0dce9eea910a5cc47131f6481ba0965517fea7bc318e",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Slide fifteen numbered tiles back into order and see how many moves it takes.",
     "printings": [
@@ -3132,8 +3193,10 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "000000ca0667534352414d4281000000",
-    "review": "The tiles use a table of shapes in Apple II memory. We need to check how they move and how the puzzle ends.",
-    "question": "Which key slides a tile next to the empty space?"
+    "player": "graphics",
+    "engine": "apple2",
+    "hint": "Tap Y or N, then 1–3. Type a tile number beside the gap and press Return. Or move the gap with BU, BD, BL or BR and Return.",
+    "trial": "Loaded the tile shapes and moved the blank. A valid move raised the counter and a blocked move left it unchanged."
   },
   {
     "id": "scroll-demo",
@@ -3150,7 +3213,7 @@
     ],
     "edition": "08d0af1116a9160d40d5ec70971fb17768ea9f5737cc96697fc7989014285149",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "See how the Apple II can slide a whole screen of text down, left or right.",
     "printings": [
@@ -3168,8 +3231,10 @@
     },
     "dateNote": "The instruction file credits Apple Scroller in Nibble, volume 3, number 7.",
     "stripHeader": "000000850a345343524f4c4c81000000",
-    "review": "This demonstration changes the contents of the text screen directly. We need to check the edges of each animation.",
-    "question": "What happens when a letter reaches the last column?"
+    "player": "text",
+    "engine": "apple2",
+    "hint": "Watch the text slide. At the first flashing prompt, press any key for the moving exit and the original program listing.",
+    "trial": "Watched text move in multiple directions and continued to the original listing."
   },
   {
     "id": "sheep-station",
@@ -3316,7 +3381,7 @@
     ],
     "edition": "ed24e405c704f661b4d21f404ffb04fe290051d2e4f7f607cf128856d9048810",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": true,
     "description": "Enter a team’s results after each game and print batting and fielding averages.",
     "printings": [
@@ -3334,8 +3399,10 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "00000049077f534f4654424181000000",
-    "review": "A disk copy confirms the program. The season file and the printed averages still need a combined test.",
-    "question": "What does the report show for a player who has no at-bats?"
+    "player": "printer",
+    "engine": "apple2",
+    "hint": "Tap 4 to create a team. Type a team name and player names with Return. Confirm with Y. A blank name ends the roster. Use printer slot 1.",
+    "trial": "Created a team, restarted, added a game and printed batting and fielding statistics."
   },
   {
     "id": "sound-of-pascal",
@@ -3491,7 +3558,7 @@
     ],
     "edition": "5529bc4ee435d0f76965f8fecd34c008683759531c3a6700b10f90c28566a5ad",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Send a message spinning around the edges of the screen like a theater marquee.",
     "printings": [
@@ -3509,8 +3576,10 @@
     },
     "dateNote": "The program carries a 1985 copyright. The page cites an earlier Screen Spinner article from November 1984.",
     "stripHeader": "0000005d0b635350494e4e4501000000",
-    "review": "The marquee moves text along the edge of the Apple II screen. We need to check the corners and timing.",
-    "question": "Which direction does the message travel, and how do you stop it?"
+    "player": "text",
+    "engine": "apple2",
+    "hint": "Press Space to advance each border animation. The floating title takes a few moments.",
+    "trial": "Stepped through the two-character, four-character, 31-character and 62-character messages and the floating title."
   },
   {
     "id": "stack-attack",
@@ -3528,7 +3597,7 @@
     ],
     "edition": "1c364412d3b2e1937947e6410f8b61e3c362ebc01d3415f2be06dd9e08e05f5d",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": true,
     "description": "Beat the computer to four in a row on a stack of four game boards.",
     "printings": [
@@ -3546,8 +3615,10 @@
     },
     "dateNote": "The program carries a 1984 inCider copyright. The June 1986 insert reprints it.",
     "stripHeader": "00000086080a535441434b2e81000000",
-    "review": "A disk copy confirms the BASIC file. We need to check the drawing and scoring across all four boards.",
-    "question": "How does the program indicate a winning line that crosses boards?"
+    "player": "graphics",
+    "engine": "apple2",
+    "hint": "Y to play first, N for the computer. Tap three digits from 1–4 for level, column and row. The computer takes time to reply.",
+    "trial": "Played on two levels, received replies and tested an occupied square. The first reply took around 18 seconds at normal speed."
   },
   {
     "id": "starwatch",
@@ -3565,7 +3636,7 @@
     ],
     "edition": "2240e7a372b0e15a26bbd52c186e7f9137cb6d1f2e34223e60d970b9f9446b95",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Follow Halley’s Comet through the constellations and test how many you can recognize.",
     "printings": [
@@ -3588,8 +3659,10 @@
     },
     "dateNote": "The inCider insert credits the UpTime programs to Viking Technologies, 1985.",
     "stripHeader": "0000000a0c3a53544152574181000000",
-    "review": "The star chart and quiz depend on graphics and supporting files. Both need a trial on the same edition.",
-    "question": "Which constellation appears first for a date shown in the article?"
+    "player": "graphics",
+    "engine": "apple2",
+    "hint": "B draws constellations. Press Return to step through them or Esc for the menu. Use C for the quiz or D to follow Halley’s Comet.",
+    "trial": "Plotted Orion and Cetus, returned to the menu and drew the comet’s path."
   },
   {
     "id": "sunrise",
@@ -3678,8 +3751,8 @@
     "notice": "The DA and source are public domain.",
     "evidence": "https://usenet.trashworldnews.com/?thread=239485",
     "sourceCode": "https://usenet.trashworldnews.com/?thread=239484",
-    "description": "A small desk accessory that let Macintosh owners switch the application acting as their Finder.",
-    "trial": "All 1,798 bytes in the resource fork match the author’s 1985 online release. The source comes from the author’s separate posting.",
+    "description": "On an early Macintosh, quitting a program usually brought back the Finder desktop. Switch let you pick another application to open instead.",
+    "trial": "The original accessory recognized applications on a simulated disk, changed the Finder name, and refused a 16-character name. Its 1,798-byte resource fork matches the author’s release. The source comes from a separate post.",
     "programHashes": [
       "b3111226c26937c48b8a695e9ad450289f644d99f97e59e44f9a1bb11edb8690"
     ],
@@ -3695,7 +3768,9 @@
       "year": 1985,
       "label": "Author release"
     },
-    "dateNote": "Scott Gillespie posted the program and source on November 2, 1985."
+    "dateNote": "Scott Gillespie posted the program and source on November 2, 1985.",
+    "engine": "mac68k",
+    "hint": "Choose a name in the Switch menu. The tiny window on the right shows what the Mac would open next."
   },
   {
     "id": "telephone-suite",
@@ -3717,9 +3792,9 @@
     ],
     "edition": "070b4d1871a3e131fd85deb5a944dcf014b4548ff41307e7f45fec15d81bc174",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
-    "description": "Store names and phone numbers in a directory and let the computer dial a contact.",
+    "description": "Keep an address book, print a list and see how a modem would dial. Only fictional contacts are needed. Nothing calls out.",
     "printings": [
       {
         "publication": "inCider",
@@ -3731,8 +3806,9 @@
     "author": "Abdulreza Maleki",
     "dateNote": "The six related files accompany The Automatic Dialer on printed page 62.",
     "stripHeader": "0000004d092d46454154555281000000",
-    "review": "The directory and dialing functions depend on extra software and telephone hardware. We need to establish the file set.",
-    "question": "Which files or accessories does the manual list? Please leave out real phone numbers."
+    "player": "printer",
+    "hint": "Press Esc to accept the settings, then 2 to open the directory. Choose A–Z and tap 1 to add a fictional contact.",
+    "trial": "The six programs set up a directory, saved changes, searched, printed and removed contacts. The virtual modem only displays commands. The optional clock is unavailable."
   },
   {
     "id": "telephones",
@@ -3898,7 +3974,7 @@
     ],
     "edition": "da68d7f2bf3fec17ae6d90ebff6378e10f2a4c9c64c43029183189f2f8dcdd74",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Write, edit and print a document with a compact text editor built around single-letter commands.",
     "printings": [
@@ -3916,14 +3992,16 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "0000005408a054494e592e5481000000",
-    "review": "The text editor uses disk commands as well as the printer. We need to check what survives a save and reload.",
-    "question": "Which commands does the printed guide give for saving and opening a document?"
+    "player": "printer",
+    "engine": "apple2",
+    "hint": "Type a line of text and press Return. A single letter is a command. F saves, L opens, T prints and ? lists commands. Each needs Return.",
+    "trial": "Wrote a letter, filed it on a virtual floppy and loaded and printed it after restarting."
   },
   {
     "id": "tornado",
     "title": "Tornado",
     "platform": "Apple II",
-    "category": "Art",
+    "category": "Game",
     "source": "Apple Sampler Library p. 28",
     "url": "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=28",
     "sources": [
@@ -3934,7 +4012,7 @@
     ],
     "edition": "f316be1e8b74a099b5245d67a02d9e8b7dcf7ed0e5ecc76fbc6d73cea1871028",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Catch three chickens in a basket and get them to the barn before the tornado arrives.",
     "printings": [
@@ -3952,8 +4030,10 @@
     },
     "dateNote": "Apple Building Blocks by Fred D’Ignazio is the source credited in the sampler.",
     "stripHeader": "000000d90c3e544f524e414401000000",
-    "review": "The game uses a separate shape table and checks for collisions as the objects move.",
-    "question": "What happens when the basket touches a chicken?"
+    "player": "graphics",
+    "engine": "apple2",
+    "hint": "Use the arrows to steer the basket, or I for up, J left, K right and M down. Save the chickens and return to the barn. Esc ends play.",
+    "trial": "Moved the basket through the high-resolution shapes and tested the end of a round."
   },
   {
     "id": "tower-puzzle",
@@ -3971,7 +4051,7 @@
     ],
     "edition": "2b6bc531f1abe3fa8deb17ab8f511244c0450b0d179189610f61bebfa44ee3bd",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Move a tower of rings between three posts without placing a larger ring on a smaller one.",
     "printings": [
@@ -3995,8 +4075,10 @@
     },
     "dateNote": "The program credits Chris Koeritz. The May inCider insert identifies UpTime and Viking Technologies, 1985.",
     "stripHeader": "000000df0982544f5745522e81000000",
-    "review": "Both strips yielded the program. It installs an additional Apple II command before the first move.",
-    "question": "How do you choose the starting post and destination with the keyboard?"
+    "player": "graphics",
+    "engine": "apple2",
+    "hint": "Y or N for instructions. Enter 1–10 rings and press Return. Tap a starting pole and a destination, each 1–3. Q at the first pole prompt quits.",
+    "trial": "Two rings solved in three moves. The original awarded 100% efficiency and offered a replay."
   },
   {
     "id": "triangle",
@@ -4106,7 +4188,7 @@
     ],
     "edition": "314f2c98b6962b1eee19d1019ec6b4fc2eabd0fbb8ed67a102c03a0c9aa9d640",
     "permission": "catalog",
-    "status": "wait",
+    "status": "trial",
     "diskMatch": false,
     "description": "Hit the matching key before each falling letter reaches the bottom of the screen.",
     "printings": [
@@ -4124,8 +4206,10 @@
     },
     "dateNote": "The recovered program carries this copyright year.",
     "stripHeader": "000000aa0a27424c4f434b2e81000000",
-    "review": "We need to check the timing of the falling letters and how the program reads a key while it draws.",
-    "question": "How does one wrong key affect the falling letter?"
+    "player": "graphics",
+    "engine": "apple2",
+    "hint": "Pick speed 1–4, then level 1–4. Press Space. Type each letter before it reaches the bottom.",
+    "trial": "One correct key triggered the little ghost. The final tally showed nine misses out of ten."
   },
   {
     "id": "typing-trainer",

@@ -13,7 +13,7 @@
   ],
   "edition": "518825fbabbeb78a6c5dd8563478b03a69d64d85dea92e5ce2f46541cb908739",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": true,
   "description": "Keep an address book on disk, update entries and print addresses on envelopes.",
   "printings": [
@@ -31,6 +31,8 @@
   },
   "dateNote": "The Envelope Addresser header is dated January 23, 1985.",
   "stripHeader": "000000e208844d41494c494e81000000",
-  "review": "A disk copy confirms the program. It still needs a test address book and a check of the printed envelopes.",
-  "question": "What fields does the program ask for when you create a fictional address?"
+  "player": "printer",
+  "engine": "apple2",
+  "hint": "Tap 1 to create a list. Try fictional names and addresses, pressing Return after each line. A blank name finishes the list. Tap 4 for envelopes.",
+  "trial": "Saved an address, reopened it after a restart, printed an envelope, then added and edited a second address."
 }

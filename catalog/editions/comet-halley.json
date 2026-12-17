@@ -13,7 +13,7 @@
   ],
   "edition": "ffbc09e4011088ca190d2aa03f4d420354276c16daff27c66e7f7273b9bd4d4a",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Trace Halley’s orbit and record a 1986 sighting, from sky conditions to brightness.",
   "printings": [
@@ -30,6 +30,8 @@
   },
   "dateNote": "The inCider insert credits the UpTime programs to Viking Technologies, 1985.",
   "stripHeader": "0000002d0a7e434f4d45542e81000000",
-  "review": "The orbit drawing and sighting log need to work together, including the commands that use a disk.",
-  "question": "What information does the sighting log ask you to enter?"
+  "player": "graphics",
+  "engine": "apple2",
+  "hint": "Press Return. Y selects color, N monochrome. Choose an option by number. D draws when offered. Enter dates as four digits, month first.",
+  "trial": "Saved and reopened a sighting, then used the orbit display. The original drawing takes about half a minute at normal speed."
 }

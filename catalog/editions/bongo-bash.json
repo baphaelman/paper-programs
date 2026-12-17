@@ -13,7 +13,7 @@
   ],
   "edition": "2f8525e0f09841f7a4995515b7fc9c42d63b804cb472f2afd4a9daf435e8f1e0",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": true,
   "description": "Guide Bongo the gorilla through a maze of flashing coconuts and patrolling robots.",
   "printings": [
@@ -31,6 +31,8 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "000000d006af424f4e474f2e81000000",
-  "review": "A disk copy confirms the BASIC file. We still need to check the maze, controls and movement.",
-  "question": "Which keys move Bongo, and what happens at the edge of the maze?"
+  "player": "graphics",
+  "engine": "apple2",
+  "hint": "Press a key at both titles. Space shows instructions, Return starts. Level 6 is easiest. Arrows move, Space drops a tree and Return retrieves it.",
+  "trial": "Moved in two directions, dropped a tree and quit through the original farewell."
 }

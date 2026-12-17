@@ -11,6 +11,8 @@ async function verify(path) {
   if(!path)throw Error('Pass the path to your original Magazine Strips PDF.');
   const locations=json('../../catalog/locations.json');
   const geometry=json('geometry.json');
+  const sets=json('sets.json');
+  const keys=new Set([...Object.keys(geometry),...Object.keys(sets).filter(k=>k.startsWith('magazine-'))]);
   const bundle=await build({
     entryPoints:[fileURLToPath(new URL('index.ts',import.meta.url))],
     platform:'browser',format:'esm',target:'es2020',bundle:true,write:false
@@ -20,12 +22,15 @@ async function verify(path) {
   );
   const fd=openSync(path,'r');
   try{
-    for(const [key,sheet] of Object.entries(geometry)){
+    for(const key of keys){
+      const sheet=geometry[key];
+      const titles=[...(sheet?.titles??[]),...(sets[key]??[]).flatMap(s=>s.titles)];
       const ref=locations.pages[key],range=Buffer.alloc(ref.length);
       if(readSync(fd,range,0,ref.length,ref.offset)!==ref.length)throw Error('Incomplete PDF range.');
       const page=await renderMagazine(range,ref);
-      const catalog=sheet.titles.map(id=>json('../../catalog/editions/'+id+'.json'));
+      const catalog=titles.map(id=>json('../../catalog/editions/'+id+'.json'));
       const files=await recoverMagazine(key,page,catalog);
+      if(titles.some(id=>!files[id]))throw Error('Incomplete recovery on '+key);
       if(key==='magazine-28'){
         // The first packet includes a 16-byte header and a 62-byte directory.
         const split=sheet.strips[0].bytes-78-files['robot-minefield'].length;

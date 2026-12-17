@@ -13,9 +13,9 @@
   ],
   "edition": "64c60e0154524a5f2aaa7c328e99a7d230137bc07ff57e65c2fe3ab966568357",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
-  "description": "Choose programs from a floppy disk and build a numbered menu to launch them.",
+  "description": "Turn titles on a floppy disk into a menu and launch them by letter.",
   "printings": [
     {
       "publication": "inCider",
@@ -31,6 +31,8 @@
   },
   "dateNote": "The page credits the Apple Puget Sound Program Library Exchange, 1985.",
   "stripHeader": "000000a505dd4d454e554d4181000000",
-  "review": "MenuMaker reads a disk directory and starts other programs. We need to test both actions with a sample disk.",
-  "question": "Does the menu show every file or only programs it can launch?"
+  "player": "text",
+  "engine": "apple2",
+  "hint": "Press Return. For this disk, enter 1 and then MENUMAKER, each with Return. At the ] prompt, type RUN MENU and press Return.",
+  "trial": "Created a one-item menu on the virtual disk. A launched the original program from the new menu."
 }

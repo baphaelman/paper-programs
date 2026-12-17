@@ -13,7 +13,7 @@
   ],
   "edition": "da68d7f2bf3fec17ae6d90ebff6378e10f2a4c9c64c43029183189f2f8dcdd74",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Write, edit and print a document with a compact text editor built around single-letter commands.",
   "printings": [
@@ -31,6 +31,8 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "0000005408a054494e592e5481000000",
-  "review": "The text editor uses disk commands as well as the printer. We need to check what survives a save and reload.",
-  "question": "Which commands does the printed guide give for saving and opening a document?"
+  "player": "printer",
+  "engine": "apple2",
+  "hint": "Type a line of text and press Return. A single letter is a command. F saves, L opens, T prints and ? lists commands. Each needs Return.",
+  "trial": "Wrote a letter, filed it on a virtual floppy and loaded and printed it after restarting."
 }

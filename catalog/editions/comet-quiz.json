@@ -13,7 +13,7 @@
   ],
   "edition": "b518001e7b3a1469c41b6bfb5fbf84e2811cc4c9dca1dda23d7d5919138ed196",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Each correct answer about comets earns a chance to land a lunar module on the Moon.",
   "printings": [
@@ -30,6 +30,8 @@
   },
   "dateNote": "The inCider insert credits the UpTime programs to Viking Technologies, 1985.",
   "stripHeader": "0000005e09e2434f4d45542e81000000",
-  "review": "The quiz and the landing sequence use different controls. Both need to be checked in one run.",
-  "question": "What keys does the landing sequence accept after a correct answer?"
+  "player": "graphics",
+  "engine": "apple2",
+  "hint": "Press Return. Answer with A–D. After a correct answer, press Return and use the arrows to land on the marker.",
+  "trial": "Answered one question wrong and one correctly, flew into junk on the landing stage and returned to the quiz with one correct. Questions may vary."
 }

@@ -13,7 +13,7 @@
   ],
   "edition": "897980d16027c9e58cf31e2cd68a3d1af53efcee34968fc9e952d8f7c7fe0bfa",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Jump marbles over one another until a single marble remains in the center.",
   "printings": [
@@ -31,6 +31,8 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "0000006a0ae54d4152424c4581000000",
-  "review": "We need to check how the graphics follow a move and how the program decides whether a jump is legal.",
-  "question": "How do you select a marble and its destination?"
+  "player": "graphics",
+  "engine": "apple2",
+  "hint": "Move with I up, J left, K right and M down. Space selects a marble. Choose the jump direction with the same keys. Escape restarts.",
+  "trial": "Made a legal jump into the empty center, saw the jumped marble disappear, and reset to the original board."
 }

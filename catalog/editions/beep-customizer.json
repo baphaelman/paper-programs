@@ -13,7 +13,7 @@
   ],
   "edition": "01ec1209a749438c50c302357beafab08f04c3f1c41820a7f077e33733b9dc52",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Change the pitch and length of the Apple II beep, listen to it and save your favorite.",
   "printings": [
@@ -31,6 +31,8 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "000000cd076c424545502e4301000000",
-  "review": "This program changes the computer’s beep. Saving the change depends on the Apple II’s disk system.",
-  "question": "What does the original program call the saved sound?"
+  "player": "music",
+  "engine": "apple2",
+  "hint": "A changes length and pitch. Enter 1–255 with Return for each. B plays the beep, C saves and quits, D quits without saving.",
+  "trial": "Changed the beep length, saved the result, then checked the new system beep. The program rejects zero."
 }

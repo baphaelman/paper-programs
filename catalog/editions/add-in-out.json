@@ -13,7 +13,7 @@
   ],
   "edition": "49e0ba83ec5e87bb0b29d07443515550d385cf2f8a8a57241c9afeae25c9aa65",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "An update lets BASIC programs call the In & Out extension with a single ampersand.",
   "printings": [
@@ -26,6 +26,8 @@
   ],
   "dateNote": "The update appears in the February 1987 Hints/Techniques column. A separate creation date is unconfirmed.",
   "stripHeader": "0000004d09a848494e54532f81000000",
-  "review": "This update depends on a separate BASIC extension. We need to test the two together.",
-  "question": "Which version of In & Out does the printed update expect?"
+  "player": "text",
+  "engine": "apple2",
+  "hint": "At the ] prompt, try the word wrap comparison or type a BASIC command. Put & before PRINT to keep whole words together.",
+  "trial": "After installation, printing the same sentence with and without & moved the last word intact to the next line."
 }

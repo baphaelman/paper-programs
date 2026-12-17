@@ -13,7 +13,7 @@
   ],
   "edition": "613b4f9366748c1faec48f4575cd942d9d20bb62be7f0e75df0b7e219eddd64c",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Choose a number range and a time limit, then practice with flashcards or take a quiz.",
   "printings": [
@@ -31,6 +31,8 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "000000aa0a27424c4f434b2e81000000",
-  "review": "Different versions of Flash Math survive. We need to compare the pictures, prompts and scoring for this printing.",
-  "question": "What version or credit appears on the title screen of your copy?"
+  "player": "graphics",
+  "engine": "apple2",
+  "hint": "Tap 1 or 2 for the display. Pick an operation, then enter each limit with Return. Timer 0 gives you unlimited time.",
+  "trial": "Tried ten addition problems, missed one and received a score of 90 percent. Returned to the menu and quit."
 }

@@ -1,24 +1,26 @@
 import {$,show,set,data,local,entries,escape as e,repo,download,bytes} from '../settings';
-import {playPascal,pcDemo,runTitle,readBasic,savedTitle,playTape} from './play';
+import {playMac,playPascal,pcDemo,runTitle,readBasic,savedTitle,playTape} from './play';
 import {hasTape,tapeSources,tapeHome} from '../tape/exhibit';
-import {artwork} from '../art';
 import {previews,thumb,previewLabel,displayOutput} from './previews';
 import {supports,readable} from './capabilities';
-import {availableMagazine} from '../magazine/index';
+import {availableMagazine,needsSet} from '../magazine/index';
 import {isLesson} from '../lessons/index';
 import {icon} from '../icons';
 import {inPlayer,playable,origin,heart,star,visitMark,galleryControls,openExhibit,setupGallery,galleryStatus,visitorResults,visitMode,emptyLabel} from './gallery';
 import {mountSource} from '../print/view';
 import {printInfo,localPages,stored} from '../print/sources';
+import latest from '../../catalog/latest.json';
 import {album,issues} from '../pascal/album';
 
 const query=$('search') as HTMLInputElement,computer=$('system') as HTMLSelectElement,genre=$('genre') as HTMLSelectElement;
 const count=9;
+const allPlayable=entries.every(playable);
 let filter='all',start=0;
 function matches(r:any,key:string){
  switch(key){
   case 'all':return true;
   case 'play':return playable(r);
+  case 'latest':return latest.includes(r.id)&&playable(r);
   case 'files':return !!data.files[r.id];
   case 'verify':return r.status==='wait';
   case 'text':return r.player==='text';
@@ -45,10 +47,12 @@ function badge(r:any){
  if(hasTape(r))return ['open','Load &amp; run'];
  if(inPlayer(r))return ['open','Run program'];
  if(r.id==='poster-printer')return ['open','Make poster'];
+ if(r.engine==='apple2'&&r.player==='music')return ['open','Read &amp; play'];
  if(r.player==='music')return ['open',r.id==='music-composer'?'Play music':'Listen'];
  if(readable(r))return ['open','Read &amp; run'];
  if(r.id==='red2blue')return ['open','Try utility'];
  if(r.status==='music')return ['open','Play music'];
+ if(r.engine==='mac68k')return ['open',r.id==='switch'?'Try Switch':'Play here'];
  if(r.status==='archive')return ['open','View file'];
  if(r.status==='wait')return ['pending','In review'];
  if(supports(r))return ['','Use a file'];
@@ -86,10 +90,12 @@ export function library(){
   if(reset){filter='all';query.value=genre.value=computer.value=''}
   start=0;list()
  });
- set('collectionIntro',local?'Locally stored programs open offline. Other titles load the scan from the archive named on the card.':'Open a program to explore its printed page or cassette. Each card names the archive that supplies it.');
+ set('collectionIntro',local?'This collection opens offline. The printed pages and cassette recordings are stored in this copy.':'Open a program to explore its printed page or cassette. Each card names the archive that supplies it.');
  for(const name of categories)genre.add(new Option(name,name));
- const options=[['all','All'],['play','Run here'],['graphics','Graphics'],['printer','Print'],['text','Text'],['sound','Listen'],['tapes','Cassettes'],['files','Files'],['verify','In review']];
+ const options=[['all','All'],['play','Run here'],['latest','Latest release'],['graphics','Graphics'],['printer','Print'],['text','Text'],['sound','Listen'],['tapes','Cassettes'],['files','Files'],['verify','In review']];
  for(const [id,label] of options){
+  if((id==='verify'||id==='latest')&&!entries.some(r=>matches(r,id)))continue;
+  if(id==='play'&&allPlayable)continue;
   const b=document.createElement('button');b.dataset.filter=id;b.innerHTML=e(label)+' <span>'+entries.filter(x=>matches(x,id)).length+'</span>';
   b.onclick=()=>{filter=id;start=0;list()};$('filters').append(b)
  }
@@ -115,10 +121,12 @@ export function library(){
 export function list(subset?:string){
  if(subset&&['seen','unseen','favorites','new','notes','picks'].includes(subset)){
   filter='all';visitMode(subset);start=0;query.value=genre.value=computer.value=''
- }else if(subset&&['all','play','sound','tapes','files','text','graphics','printer','verify'].includes(subset)){
-  filter=subset;visitMode('all');start=0;query.value=genre.value=computer.value=''
+ }else if(subset&&['all','play','latest','sound','tapes','files','text','graphics','printer','verify'].includes(subset)){
+  filter=(subset==='verify'&&!entries.some(r=>matches(r,'verify'))||subset==='play'&&allPlayable)?'all':subset;visitMode('all');start=0;query.value=genre.value=computer.value=''
  }
- const results=visitorResults(selected()),n=results.length;
+ const rows=selected();
+ if(filter==='latest')rows.sort((a,b)=>latest.indexOf(a.id)-latest.indexOf(b.id));
+ const results=visitorResults(rows),n=results.length;
  if(start>=n)start=Math.max(0,Math.floor((n-1)/count)*count);
  galleryStatus();
  const numFilters=Number(!!computer.value)+Number(!!genre.value);
@@ -201,18 +209,23 @@ function sound(){
 }
 function archive(r:any){
  const sw=r.id==='switch';
- return `<div class="smallArt">${artwork(r.id,r.category)}</div><h2>${sw?'A match from 1985':'A program in six strips'}</h2>
- <p>${sw?'Scott Gillespie posted Switch in 1985. The following year it appeared on paper. The application’s data matches the copy the author posted.':'MasterGuess fills six printed strips on two pages. We read them in sequence and compared the program with a copy from the Boston Computer Society.'}</p>
- <div class="actions">${sw?link(repo+'/blob/main/archive/Switch.ras','Read the original code'):link(r.evidence,'Compare the disk source')}</div>
- <p class="note">${sw?'The source comes from the author’s separate post. ':''}This is a preserved Macintosh file. You can save it below.</p>`
+ return `<section id="macGuest" aria-label="Original Macintosh program"></section>
+  <div class="archiveTrail"><p>The program runs from the preserved file. The magazine scan is for comparison.</p>
+  <div class="actions">${sw?link(repo+'/blob/main/archive/Switch.ras','Read the author’s source'):link(r.evidence,'Compare the disk source')}</div></div>`;
 }
 function startPanel(r:any,direct:boolean){
  const page=printInfo(r);
- const loading=page.key==='magazine-28'?'Reading three programs from two strips…':page.boxes.length>1?'Reading all '+page.boxes.length+' strips…':'Reading the barcode from the page…';
+ let source='Source · '+page.host;
+ if(!page.embedded&&r.engine==='apple2'){
+  if(r.id==='demo')source='Apple II mirror · page and system files. Internet Archive · 3 listing pages (3.7 MB).';
+  else if(page.batch)source='Internet Archive · '+page.batch.length+(page.batch.length===1?' page':' pages')+' and Apple II system files from the Apple II mirror (25 KB)';
+  else source='Page and Apple II system files from the Apple II mirror (25 KB)';
+ }
+ const loading=page.batch?.length===2?'Reading three strips across two pages…':page.key==='magazine-28'?'Reading three programs from two strips…':page.boxes.length>1?'Reading all '+page.boxes.length+' strips…':'Reading the barcode from the page…';
  return `<div class="booting"><div class="monitorText" role="status"><div class="bootMessage">
  <div class="over">${icon('scan')} Apple II · ${e(r.title)}</div>
  <p id="archiveStatus">${direct||page.embedded?loading:'Choose “Read &amp; run” on the printed page to start.'}</p>
- <span>Source · ${e(page.host)}</span>
+ <span>${e(source)}</span>
  </div></div>
  <p class="loadHint"><strong>First move</strong> ${e(r.hint)}</p>${ownFile(r)}</div>`
 }
@@ -224,12 +237,15 @@ function review(r:any){
 }
 function ownFile(r:any){
  const magazine=availableMagazine(r.id),lesson=isLesson(r.id);
+ const info=printInfo(r);
+ if(info?.batch||r.id==='demo')return '';
+ const complete=needsSet(r.id,info?.key);
  const source=magazine?'Magazine Strips':'Apple Sampler Library',basic=printInfo(r)?.source==='basic';
  const choose=basic?'Choose a matching program file or the original JPEG from the Internet Archive image service.':
   'Choose the original '+source+' PDF'+(lesson?' or the full page JPEG. Both parts of the lesson must match.':', or a matching program file.');
  return `<details class="ownFile" ${readable(r)?'':'open'}><summary>${readable(r)?'Use your own file instead':'Run your copy'}</summary>
- <p>${readable(r)?choose:'Internet Archive lets us display this scan, but the browser can’t read its pixels. Open the matching .bin file made with '+link(repo+'/tree/main/reader','the offline reader')+'.'}</p>
- <label class="load">Open a file on this device<input type="file" id="loadFile" accept="${magazine?'application/pdf,.bin':lesson?'application/pdf,.jpg,.jpeg':readable(r)?'application/pdf,.jpg,.jpeg,.bin':'.bin'}"></label>
+ <p>${complete?'Choose the complete Magazine Strips PDF so we can read the companion files.':readable(r)?choose:'Internet Archive lets us display this scan, but the browser can’t read its pixels. Open the matching .bin file made with '+link(repo+'/tree/main/reader','the offline reader')+'.'}${r.engine==='apple2'&&!info?.embedded?' This also reads Apple II system files from the Apple II mirror.':''}</p>
+ <label class="load">Open a file on this device<input type="file" id="loadFile" accept="${complete?'application/pdf':magazine?'application/pdf,.bin':lesson?'application/pdf,.jpg,.jpeg':readable(r)?'application/pdf,.jpg,.jpeg,.bin':'.bin'}"></label>
  <p id="fileMessage" role="status"></p></details>`
 }
 export const pennants={id:'pennants',platform:'Apple II',category:'Example',title:'Paper Pennants',author:'Paper Programs',description:'Type a word and watch a short BASIC program turn it into a string of flags.',source:'2026',printings:[{publication:'Original example',printed:'2026'}]};
@@ -250,12 +266,15 @@ export function record(r:any,direct=false,firstStrip=0,back='collection'){
  const source=$('printView');
  source.className='plate';source.setAttribute('aria-label','Printed source and barcode');
  if(hasTape(r)){playTape(r,direct);return}
- if(ready)start();
+ if(ready)start(direct);
  else if(r.id==='red2blue'){panel.innerHTML=pc();pcDemo()}
  else if(r.status==='music'){
   panel.innerHTML=sound()
  }
- else if(r.status==='archive')panel.innerHTML=archive(r);
+ else if(r.status==='archive'){
+  panel.innerHTML=archive(r);
+  if(r.engine==='mac68k')playMac($('macGuest'),r)
+ }
  else if(readable(r))panel.innerHTML=startPanel(r,direct);
  else panel.innerHTML=canPlay?ownFile(r):review(r);
  const music=r.status==='music'?playPascal($('printedRecording'),r,file=>view.add(file,0),()=>void view.load(0)):undefined;
@@ -264,11 +283,11 @@ export function record(r:any,direct=false,firstStrip=0,back='collection'){
   if($('archiveStatus'))set('archiveStatus',text);
   music?.status(text)
  }
- async function startFile(file?:Blob){
+ async function startFile(file?:Blob,requested=true){
   if(music&&file&&live())return music.accept(file);
   if(!live()||!file||ready||!readable(r)||savedTitle(r.id))return;
   progress('Checking the program…');
-  try{await readBasic(r,file);if(live())start(true)}
+  try{await readBasic(r,file);if(live())start(requested)}
   catch{progress('Could not verify the program. The printed page is still available.')}
  }
  const handleIssue=r.status==='music'?album(r,n=>void view.load(n)):undefined;
@@ -280,7 +299,7 @@ export function record(r:any,direct=false,firstStrip=0,back='collection'){
     else if(!music&&!direct&&!printInfo(r)?.embedded)progress('Reading the page from '+host+'…')
    }
  });
- if(!direct&&!printInfo(r)?.embedded&&stored(r)?.file)void startFile(stored(r).file);
+ if(!direct&&!printInfo(r)?.embedded&&stored(r)?.file)void startFile(stored(r).file,false);
  function bindFile(){
   const file=$('loadFile') as HTMLInputElement;if(!file)return;
   file.onchange=async()=>{

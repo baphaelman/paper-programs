@@ -13,7 +13,7 @@
   ],
   "edition": "f87b19e3fb6bcc3baf2f49930f81b2e8e7678bb6e9bfedbab06926de220654e3",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Steer a snake to catch ten mice in one game and dodge mousetraps in another.",
   "printings": [
@@ -31,6 +31,8 @@
   },
   "dateNote": "The program credits Apple Fun and Games by Clifford M. Wilcox.",
   "stripHeader": "000000040df44d4f5553452e01000000",
-  "review": "The program checks the keyboard repeatedly while objects move. We need to verify the speed and controls of both games.",
-  "question": "Can you change direction with one key, or do you hold it down?"
+  "player": "graphics",
+  "engine": "apple2",
+  "hint": "M starts Mouse Buster, T starts Trap Attack. Use the arrows to steer or A for up and Z for down. A new direction replaces the previous one.",
+  "trial": "Steered the snake in two directions, saw the clock change and tested the second game."
 }

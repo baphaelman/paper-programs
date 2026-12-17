@@ -13,7 +13,7 @@
   ],
   "edition": "ed24e405c704f661b4d21f404ffb04fe290051d2e4f7f607cf128856d9048810",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": true,
   "description": "Enter a team’s results after each game and print batting and fielding averages.",
   "printings": [
@@ -31,6 +31,8 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "00000049077f534f4654424181000000",
-  "review": "A disk copy confirms the program. The season file and the printed averages still need a combined test.",
-  "question": "What does the report show for a player who has no at-bats?"
+  "player": "printer",
+  "engine": "apple2",
+  "hint": "Tap 4 to create a team. Type a team name and player names with Return. Confirm with Y. A blank name ends the roster. Use printer slot 1.",
+  "trial": "Created a team, restarted, added a game and printed batting and fielding statistics."
 }

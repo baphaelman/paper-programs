@@ -8,6 +8,13 @@ In the 1980s you could buy a magazine, run a scanner down a line of ink and load
 
 ## Try it
 
+[The latest release](https://baphaelman.github.io/paper-programs/#collection/latest) opens 42 more programs in your browser. Every one of the 99 entries now has an interactive exhibit. A shared link waits for a click before requesting a scan. If a program needs an external file, the named archive must be reachable.
+
+- **[Play Modem Battleship](https://baphaelman.github.io/paper-programs/#item/m-battleship)** with a friend on the same device. Two virtual Apple IIs exchange the original messages. Pass the screen when the turn changes.
+- **[Play MasterGuess](https://baphaelman.github.io/paper-programs/#item/masterguess)** and let the original Macintosh program score five patterns. Change roles in the Game menu.
+- **[Recover a deleted file](https://baphaelman.github.io/paper-programs/#item/disk-doctor)** from a disposable floppy. Choose 3, press Return, type PAPER and press Return again.
+- **[Read a program across two magazines](https://baphaelman.github.io/paper-programs/#item/demo)**. Hi-res Packer combines a strip from 1986 with 780 printed digits from 1985. Try packing the author's example, PAGE.
+
 - **[Draw a curve](https://baphaelman.github.io/paper-programs/#item/polar-coords)** with Polar Coords from the 1985 Apple Sampler Library. Choose how intricate it should be and how slowly to draw it.
 - **[Hunt for Mugwumps](https://baphaelman.github.io/paper-programs/#item/mugwump)** using a 1985 page. This is one of the editions read on demand from the [Apple Sampler Library](src/sampler/README.md). The archive is named before the request. Only the browser retrieves the selected image. You can supply a matching PDF locally instead.
 - **[Make a poster](https://baphaelman.github.io/paper-programs/#item/poster-printer)** with the original Apple II program. Its output appears as a poster you can save as a PNG. The Paper tab shows the original sideways printout.
@@ -41,9 +48,9 @@ A public source link, a printed page number, a more accurate credit or a play te
 
 The 99 entries comprise 93 Apple II print editions, two Apple II cassettes, three Macintosh records and one PC utility. Related files count together. Identical reprints share a record. This working count covers the selected material.
 
-[Run here](https://baphaelman.github.io/paper-programs/#collection/play) offers 57 working entries. They include 53 Apple II programs read from paper, two [cassette programs](src/tape/README.md), Red to Blue and [The Sound of Pascal](src/pascal/README.md). Each of the 40 Apple II entries under review has a specific open question. The modern examples are separate.
+The [collection](https://baphaelman.github.io/paper-programs/#collection) reads all 93 Apple II print editions from their pages. The other six entries are the [cassette pair](src/tape/README.md), [Red to Blue](src/red2blue/README.md), [The Sound of Pascal](src/pascal/README.md), [Switch and MasterGuess](src/mac/README.md). The modern examples are separate.
 
-Timing, random sequences, sound and analog colors can differ from a physical machine. The original Apple II instructions decide what to draw, play, print or ask. The browser provides the controls, screen and simulated peripherals. [How the player works](src/interpreter/README.md).
+The [Apple II disk player](src/machine/README.md) reads about 25 KB of system software from the Apple II mirror when an entry needs it. The [BASIC interpreter](src/interpreter/README.md) handles the other Apple II programs. Each virtual disk lasts until the page reloads. [Telephone suite](https://baphaelman.github.io/paper-programs/#item/telephone-suite) displays modem commands without making calls. Use fictional data. The Macintosh viewers simulate the services each program uses. Timing, fonts, random sequences, sound and analog colors can differ from physical machines. Each entry describes the behavior tested.
 
 ### Returning to the gallery
 

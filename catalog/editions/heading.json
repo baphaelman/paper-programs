@@ -13,7 +13,7 @@
   ],
   "edition": "02640052787f3cf721ba095bf1de3b80a24338afb2765ad6f64784272dd32c05",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Replace the standard Disk Volume heading in an Apple DOS disk catalog with your own.",
   "printings": [
@@ -31,6 +31,8 @@
   },
   "dateNote": "Applesoft BASIC Subroutines & Secrets is the source credited in the sampler.",
   "stripHeader": "000000b3024b48454144494e01000000",
-  "review": "This utility changes the heading in an Apple DOS disk catalog. We need to reproduce the catalog display.",
-  "question": "How does the printed example show a heading shorter than twelve characters?"
+  "player": "text",
+  "engine": "apple2",
+  "hint": "Enter a heading and press Return. Try 11 characters or fewer. The printed program drops the first letter of a 12-character heading.",
+  "trial": "Replaced the heading above the directory in Apple DOS. At twelve characters the original shifts the heading by one."
 }

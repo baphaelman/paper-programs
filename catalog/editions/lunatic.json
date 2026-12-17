@@ -13,7 +13,7 @@
   ],
   "edition": "fed98691b8ee1bf3ef96d30fb1944b29498c60d497ca01bc4c6d3c3c32665455",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Use a joystick to bring a lunar lander down gently in the middle of a landing pad.",
   "printings": [
@@ -31,6 +31,8 @@
   },
   "dateNote": "The program credits Apple Fun and Games by Clifford M. Wilcox.",
   "stripHeader": "000000bb10f14c554e41544901000000",
-  "review": "The lander reads the joystick, plays sounds and checks the terrain as it moves. These actions need to stay in time.",
-  "question": "Which joystick movements and buttons control the landing?"
+  "player": "graphics",
+  "engine": "apple2",
+  "hint": "Press a key to launch. Use left and right to steer, up and down to adjust thrust. Aim for the flat landing pad and watch your fuel.",
+  "trial": "Changing both paddles in flight changed the reported speed, direction and fuel."
 }

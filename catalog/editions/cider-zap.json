@@ -13,7 +13,7 @@
   ],
   "edition": "390593f52f4822a3cca6f5a926e4cabbd9db1f1d4b50d52aa72ef2c45aab3e61",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": true,
   "description": "Inspect a floppy disk one sector at a time, check for damage or recover deleted files.",
   "printings": [
@@ -31,6 +31,8 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "0000008608a743494445522e81000000",
-  "review": "This utility expects a floppy drive and direct access to disk sectors. We need a disposable disk image for testing.",
-  "question": "Which disk formats does the printed manual say the utility can read?"
+  "player": "printer",
+  "engine": "apple2",
+  "hint": "Press a key, then 1. Accept slot 6 and drive 1 with Return. Try track 17 and sector 15 to see the directory of this temporary disk.",
+  "trial": "Read the directory, edited a blank sector, rebooted and checked that only the intended byte changed."
 }

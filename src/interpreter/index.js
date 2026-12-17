@@ -183,9 +183,9 @@ function loopNumber(value) {
   return Math.sign(value) * Math.round(size * scale) / scale;
 }
 
-function terminal() {
-  let x = 0, y = 0, top = 0, bottom = 24, left = 0, width = 40, reverse = false;
-  const page = Array.from({length:24}, () => new Uint8Array(40).fill(32));
+function terminal(columns=40) {
+  let x = 0, y = 0, top = 0, bottom = 24, left = 0, width = columns, reverse = false;
+  const page = Array.from({length:24}, () => new Uint8Array(columns).fill(32));
   const wipe = (row, at=0) => page[row].fill(32,left+at,left+width);
   function newline() {
     x = 0;
@@ -210,17 +210,18 @@ function terminal() {
   return {
     write, newline,
     inverse(value){ reverse = value; },
-    window(first){top = first;bottom = 24;left = x = 0;width = 40;y = 23;},
+    window(first){top = first;bottom = 24;left = x = 0;width = columns;y = 23;},
     margin(at,n){
       switch(at){
-        case 32: check(n >= 0 && n < 40);left = n;width = Math.min(width,40-left);x = Math.min(x,width-1);break;
-        case 33: check(n > 0 && n + left <= 40);width = n;x = Math.min(x,width-1);break;
+        case 32: check(n >= 0 && n < columns);left = n;width = Math.min(width,columns-left);x = Math.min(x,width-1);break;
+        case 33: check(n > 0 && n + left <= columns);width = n;x = Math.min(x,width-1);break;
         case 34: check(n >= 0 && n < bottom);top = n;break;
         case 35: check(n > top && n <= 24);bottom = n;break;
         default: throw Error('Invalid text window');
       }
     },
     clear(){x = 0;y = top;for (let i=top;i<bottom;i++) wipe(i);},
+    clearLine(){wipe(y,x);},
     clearEnd(){wipe(y,x);for (let i=y+1;i<bottom;i++) wipe(i);},
     horizontal(col){x = Math.max(0,Math.min(width-1,Math.trunc(col) - 1));},
     vertical(line){y = Math.max(0,Math.min(23,Math.trunc(line) - 1));},
@@ -230,7 +231,7 @@ function terminal() {
       let text = '', inverse = '';
       for (let i=0;i<24;i++) {
         if (i) {text += '\n';inverse += '0';}
-        for (let j=0;j<40;j++) {
+        for (let j=0;j<columns;j++) {
           const cell = page[i][j], caret = cursor && i === y && j === left+x;
           text += caret ? '█' : String.fromCharCode(cell & 127);
           inverse += !caret && cell >= 128 ? '1' : '0';
@@ -241,9 +242,10 @@ function terminal() {
   };
 }
 
-function createMachine(bytes, devices) {
+export function createMachine(bytes, devices) {
   const {code, labels, data} = parse(bytes);
-  const mem = new Map(), bounds = new Map(), stack = [], tty = routeOutput(terminal(),devices);
+  const mem = new Map(), bounds = new Map(), stack = [];
+  const tty = devices.textCard ? devices.textCard(terminal(80),mem,data) : routeOutput(terminal(),devices);
   const graphics = new Graphics(), definitions = new Map();
   let index = 0, dataIndex = 0, tokens = [], pos = 0, waiting = null, typed = '';
   // In a polling lesson suspend before a keyboard read instead of burning
@@ -419,13 +421,17 @@ function createMachine(bytes, devices) {
     if (ref.endsWith('$')) return entry;
     return /^[-+]?(?:\d+\.?\d*|\.\d+)(?:E[-+]?\d+)?$/i.test(entry) ? Number(entry) : NaN;
   }
-  function beginInput(key) {
-    let prompt = '?';
+  function beginInput(key, extended=false) {
+    let prompt = extended ? '' : '?';
     if (!key && peek()?.startsWith('"')) {prompt = take().slice(1);requireToken(';');}
     const refs = [];
     do {refs.push(reference());} while (!key && match(','));
+    if (!key && tty.reading?.()) {
+      for(const ref of refs)save(ref,fromField(ref,tty.readField()));
+      return;
+    }
     if (!key){keyLatch &= 127;tty.write(prompt)}
-    waiting = {refs,key};
+    waiting = {refs,key,extended};
     typed = '';
     if (devices.pollKeys && key && keyLatch >= 128) {
       keyLatch &= 127;
@@ -452,7 +458,7 @@ function createMachine(bytes, devices) {
       if (typed) {typed = typed.slice(0,-1);tty.write('\b \b');}
     } else if (ch === '\r') {
       tty.newline();
-      const input = fields(typed);
+      const input = waiting.extended ? [typed] : fields(typed);
       typed = '';
       const values = waiting.refs.map((ref,i)=>fromField(ref,input[i] ?? ''));
       if (input.length < values.length || values.some(v=>typeof v === 'number' && !Number.isFinite(v))) {
@@ -543,6 +549,7 @@ function createMachine(bytes, devices) {
         else if (routine === 65152 || routine === 65156) tty.inverse(routine === 65152);
         else if (routine === 64600) tty.clear();
         else if (routine === 64578) tty.clearEnd();
+        else if (routine === 64668) tty.clearLine();
         else if (routine === 62454) graphics.fill();
         else {
           check(routine === 63538 && graphics.mode === 'low');
@@ -587,6 +594,13 @@ function createMachine(bytes, devices) {
       case 'HTAB':tty.horizontal(count());break;
       case 'VTAB':tty.vertical(count());break;
       case 'PRINT':print();break;
+      case '&': {
+        check(devices.textCard,'Unsupported extension');
+        const action=take();
+        if(action==='EXIT')break;
+        check(action==='INPUT'||action==='GET','Unsupported input extension');
+        beginInput(action==='GET',true);break;
+      }
       case 'INPUT':case 'GET':beginInput(op === 'GET');break;
       case 'DIM':do {reference(true);} while(match(','));break;
       case 'RESTORE':dataIndex = 0;break;

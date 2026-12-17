@@ -13,7 +13,7 @@
   ],
   "edition": "08d0af1116a9160d40d5ec70971fb17768ea9f5737cc96697fc7989014285149",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "See how the Apple II can slide a whole screen of text down, left or right.",
   "printings": [
@@ -31,6 +31,8 @@
   },
   "dateNote": "The instruction file credits Apple Scroller in Nibble, volume 3, number 7.",
   "stripHeader": "000000850a345343524f4c4c81000000",
-  "review": "This demonstration changes the contents of the text screen directly. We need to check the edges of each animation.",
-  "question": "What happens when a letter reaches the last column?"
+  "player": "text",
+  "engine": "apple2",
+  "hint": "Watch the text slide. At the first flashing prompt, press any key for the moving exit and the original program listing.",
+  "trial": "Watched text move in multiple directions and continued to the original listing."
 }

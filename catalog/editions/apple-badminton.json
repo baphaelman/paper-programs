@@ -13,7 +13,7 @@
   ],
   "edition": "c79b209b3f806374829f5a028fc21f1f763ef83f62afa219eb4c4bf689b50da0",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Two players use paddle controllers to rally in the finals of the Nibbleton Tournament.",
   "printings": [
@@ -31,6 +31,8 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "000000650d544150504c452e81000000",
-  "review": "The game reads two paddle controllers. We need to check how their positions and buttons affect the rally.",
-  "question": "Which paddle controls each player, and how do you serve?"
+  "player": "graphics",
+  "engine": "apple2",
+  "hint": "Press a key. Enter two names and a four-digit year, each with Return. H or T calls the toss. The blinking player serves.",
+  "trial": "Entered two names and the year, tossed a coin, served, moved both paddles and used both buttons through the next serve."
 }
