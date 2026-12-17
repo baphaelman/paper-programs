@@ -1,5 +1,7 @@
 # Paper Programs
 
+> **This project has moved to [Before the Download](https://beforethedownload.org/)** ([source](https://github.com/baphaelman/before-the-download)). The old address now redirects there, including links to individual programs. This repository is kept for its history.
+
 [Visit the archive](https://baphaelman.github.io/paper-programs/) · [Explore the collection](https://baphaelman.github.io/paper-programs/#collection) · [Contribute a find](https://baphaelman.github.io/paper-programs/#help)
 
 In the 1980s you could buy a magazine, run a scanner down a line of ink and load software into a home computer. The Cauzin Softstrip stored digital files as pairs of black and white cells. This project preserves the link between a printed page, a particular edition of a program, and the evidence for what survived.
