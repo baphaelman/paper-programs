@@ -84,11 +84,11 @@ function hintSource(r:any,n:number){
  const s=printInfo(r,n);
  return s?s.host+' · '+s.mb+' MB':'';
 }
-export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,loaded?:(file?:Blob)=>void|Promise<void>,failed?:(msg:string)=>void,started?:(host:string)=>void}={}){
+export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,pageChanged?:(index:number,pending:number)=>void,loaded?:(file?:Blob)=>void|Promise<void>,failed?:(msg:string)=>void,started?:(host:string)=>void}={}){
  const initial=getPages(r),temp=fallback(r),saved=stored(r);
  let i=saved?.index||0,current=saved||temp,which=0,mode='page',pos=38;
  let abort:AbortController|undefined;
- let loading=false,dead=false,message='',request=0;
+ let loading=false,dead=false,message='',request=0,pending=-1;
  const total=pagesOf(r);
  const modal=$('zoom') as HTMLDialogElement;
  let expanded=false;
@@ -146,9 +146,11 @@ export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,loaded?
   },{once:true})
  }
  function sync(){
+  opts.pageChanged?.(current?i:-1,pending);
   for(const el of mounts)render(el)
  }
  function loadingNotice(){
+  opts.pageChanged?.(current?i:-1,pending);
   for(const el of mounts){
    el.querySelector('.plateNote')!.textContent=caption();
    el.querySelector('.plateWindow')?.classList.toggle('pending',loading);
@@ -156,10 +158,12 @@ export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,loaded?
   }
  }
  async function load(n=0){
-  if(dead||loading)return;
+  if(dead||n===pending)return;
+  // A new issue selection supersedes a slow request for the other printing.
+  if(loading)abort?.abort();
   if(initial){i=n;current=initial[n];which=0;mode='page';pos=38;sync();return}
   const info=printInfo(r,n);if(!info)return;
-  opts.started?.(info.host);loading=true;message='';const id=++request;
+  opts.started?.(info.host);pending=n;loading=true;message='';const id=++request;
   const controller=new AbortController();abort=controller;
   const stop=setTimeout(()=>controller.abort(),30000);
   loadingNotice();
@@ -178,7 +182,7 @@ export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,loaded?
     opts.failed?.(message);
   }finally{
     clearTimeout(stop);
-    if(!dead&&id===request){loading=false;loadingNotice()}
+    if(!dead&&id===request){loading=false;pending=-1;loadingNotice()}
   }
  }
  function setMode(key:string){

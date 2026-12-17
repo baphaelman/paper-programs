@@ -4,8 +4,8 @@ import {entries,local,bytes,sha} from '../settings';
 import {fetchVerified} from '../sampler/archive';
 import {renderMagazine} from './decode.mjs';
 import {dataStrip} from '../sampler/align';
-import {lessonPage,gridsForLesson} from '../lessons/index';
-import {calibration} from '../sampler/index';
+import {lessonPage,gridsForLesson,isLesson,recoverLesson} from '../lessons/index';
+import {calibration,recover} from '../sampler/index';
 import {recoverMagazine,supportsPage} from '../magazine/index';
 
 const pages:Record<string,any>=index.pages;
@@ -30,9 +30,9 @@ export function remember(r:any,page:any){
  while(memory.size>5)memory.delete(memory.keys().next().value!);
 }
 const thumb=(c:HTMLCanvasElement)=>c.toDataURL('image/jpeg',.95);
-async function jpegSheet(file:Blob){
+async function jpegSheet(file:Blob,limit=2600){
  const image=await createImageBitmap(file);
- const c=document.createElement('canvas'),scale=Math.min(1,2600/Math.max(image.width,image.height));
+ const c=document.createElement('canvas'),scale=Math.min(1,limit/Math.max(image.width,image.height));
  c.width=Math.round(image.width*scale);c.height=Math.round(image.height*scale);
  const ctx=c.getContext('2d',{willReadFrequently:true})!;
  ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(image,0,0,c.width,c.height);
@@ -40,16 +40,18 @@ async function jpegSheet(file:Blob){
 }
 async function magazineSheet(bytes:Uint8Array,s:any){
  const page=await renderMagazine(bytes,s);
- const {width,height,image}=page;
  // Keep the page legible even when the optical reading fails. Never
  // release a partial set or sample a resized canvas or compressed preview.
  const programs=supportsPage(s.key)?await recoverMagazine(s.key,page,entries).catch(()=>null):null;
+ return {...processPage(grayCanvas(page)),programs}
+}
+function grayCanvas({width,height,image}:{width:number,height:number,image:Uint8ClampedArray}){
  const c=document.createElement('canvas');c.width=width;c.height=height;
  const ctx=c.getContext('2d',{willReadFrequently:true})!,img=ctx.createImageData(width,height);
  for(let p=0,j=0;p<image.length;p++,j+=4){
   img.data[j]=img.data[j+1]=img.data[j+2]=image[p];img.data[j+3]=255
  }
- ctx.putImageData(img,0,0);return {...processPage(c),programs}
+ ctx.putImageData(img,0,0);return c
 }
 function processPage(canvas:HTMLCanvasElement){
  const w=canvas.width,h=canvas.height,ctx=canvas.getContext('2d')!;
@@ -104,6 +106,55 @@ async function archiveImage(info:any,signal:AbortSignal){
   return {width:img.naturalWidth,height:img.naturalHeight,original:img.src,clean:img.src,remote:true}
  }finally{signal.removeEventListener('abort',cancel)}
 }
+// Only populated by an explicit request for previews. Retaining a few
+// verified ranges lets a visitor open an exhibit without a second download.
+const ranges=new Map<string,Uint8Array>();
+export function retainedRange(key:string){
+ const body=ranges.get(key);
+ if(!body)return false;
+ ranges.delete(key);ranges.set(key,body);
+ return true
+}
+function retain(key:string,body:Uint8Array){
+ ranges.delete(key);ranges.set(key,body);
+ let size=Array.from(ranges.values()).reduce((sum,b)=>sum+b.byteLength,0);
+ while(size>24_000_000||ranges.size>10){
+  const first=ranges.keys().next().value!;
+  size-=ranges.get(first)!.byteLength;ranges.delete(first)
+ }
+}
+export function localThumbnail(r:any):string|undefined{
+ const key=refs(r)[0]?.key;
+ return local?.thumbs?.[key]||localPages(r)?.[0]?.thumb
+}
+// Read only a thumbnail of the primary printing. No optical reader,
+// program, input, play history or personal file is involved in a batch.
+export async function previewPrinting(r:any,signal:AbortSignal):Promise<string>{
+ const info=printInfo(r);
+ const offline=localThumbnail(r);
+ if(offline)return offline;
+ if(!info||signal.aborted)throw Error('No requested printing');
+ if(info.jpeg)return (await archiveImage(info,signal)).original;
+ const body=ranges.get(info.key)??await fetchVerified(info,signal);
+ if(signal.aborted)throw Error('Cancelled');
+ retain(info.key,body);
+ let card:HTMLCanvasElement;
+ if(info.source==='sampler'){
+  card=await jpegSheet(new Blob([body],{type:'image/jpeg'}),720)
+ }else{
+  const page=await renderMagazine(body,info);
+  if(signal.aborted)throw Error('Cancelled');
+  const full=grayCanvas(page);
+  const scale=Math.min(1,720/Math.max(full.width,full.height));
+  card=document.createElement('canvas');
+  card.width=Math.round(full.width*scale);card.height=Math.round(full.height*scale);
+  const ctx=card.getContext('2d')!;
+  ctx.imageSmoothingQuality='high';ctx.drawImage(full,0,0,card.width,card.height);
+  full.width=full.height=1
+ }
+ const uri=card.toDataURL('image/jpeg',.93);card.width=card.height=1;
+ return uri
+}
 export async function fetchPrinting(r:any,n:number,signal:AbortSignal){
  const info=printInfo(r,n);
  if(!info)throw Error('No calibrated page');
@@ -111,7 +162,7 @@ export async function fetchPrinting(r:any,n:number,signal:AbortSignal){
  if(!photo){
   if(info.jpeg)photo=await archiveImage(info,signal);
   else{
-   const body=info.embedded?bytes(local.scans[info.key]):await fetchVerified(info,signal);
+   const body=info.embedded?bytes(local.scans[info.key]):ranges.get(info.key)??await fetchVerified(info,signal);
    if(info.embedded&&(body.length!==info.length||await sha(body)!==info.sha256))throw Error('Different local page.');
    if(info.source==='sampler'){
     const file=new Blob([body],{type:'image/jpeg'});
@@ -131,4 +182,29 @@ async function pageView(r:any,n:number,info:any,photo:any){
  const file=programs?.[r.id]?new Blob([programs[r.id]]):calibrated?photo.file:undefined;
  const strips=calibrated?await alignedStrips(r.id,photo.file):[];
  return {...picture,file,index:n,boxes:info.boxes,rotations:info.rotations,sequence:info.sequence,strips,source:info.name,url:r.printings?.[n]?.url||r.url}
+}
+
+// A side-by-side comparison may use an already requested range. It must
+// never fetch a missing one, open a visitor's files or start a real session.
+export async function previewFiles(records:any[],signal:AbortSignal){
+ const files=new Map<string,Uint8Array>();
+ const info=printInfo(records[0]);
+ const bytes=info&&ranges.get(info.key);
+ if(!bytes||signal.aborted)return files;
+ if(info.source==='magazine'){
+  const page=await renderMagazine(bytes,info);
+  if(signal.aborted)return files;
+  const programs=await recoverMagazine(info.key,page,entries);
+  for(const {id} of records)if(programs[id])files.set(id,programs[id])
+ }else if(info.source==='sampler'){
+  const file=new Blob([bytes],{type:'image/jpeg'});
+  for(const r of records){
+   if(signal.aborted)break;
+   if(isLesson(r.id)){
+    const lesson=await recoverLesson(file,r.id,r.programHashes);
+    for(const [name,data] of lesson.programs)if(!name.endsWith('.INTRO'))files.set(r.id,data)
+   }else files.set(r.id,(await recover(file,r.id)).bytes)
+  }
+ }
+ return files
 }

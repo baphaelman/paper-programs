@@ -4,22 +4,25 @@
 
 In the 1980s you could buy a magazine, run a scanner down a line of ink and load software into a home computer. The Cauzin Softstrip stored digital files as pairs of black and white cells. This project preserves the link between a printed page, a particular edition of a program, and the evidence for what survived.
 
-[![Star Catch game and its working printed strip](docs/share.png)](https://baphaelman.github.io/paper-programs/)
+[![Polar Coords, Poster Printer and Kaleidoscope alongside the reconstructed Red to Blue strip](docs/share.png)](https://baphaelman.github.io/paper-programs/)
 
 ## Try it
 
-- **[Scan & play](https://baphaelman.github.io/paper-programs/)** reads a 160-byte game from the actual cover image. We wrote Star Catch as a modern example of the format. The [game program](demo/star.py) runs on a simulated 6502. The surrounding website draws the graphics and supplies your controls.
+- **[Draw a curve](https://baphaelman.github.io/paper-programs/#item/polar-coords)** with Polar Coords from the 1985 Apple Sampler Library. Choose how intricate it should be and how slowly to draw it.
 - **[Hunt for Mugwumps](https://baphaelman.github.io/paper-programs/#item/mugwump)** using a 1985 page. This is one of the editions read on demand from the [Apple Sampler Library](src/sampler/README.md). The archive is named before the request. Only the browser retrieves the selected image. You can supply a matching PDF locally instead.
 - **[Make a poster](https://baphaelman.github.io/paper-programs/#item/poster-printer)** with the original Apple II program. Its output appears as a poster you can save as a PNG. The Paper tab shows the original sideways printout.
 - **[Spin Pyramid](https://baphaelman.github.io/paper-programs/#item/pyramid)** or explore more [graphics programs](https://baphaelman.github.io/paper-programs/#collection/graphics).
 - **[Play Music Composer](https://baphaelman.github.io/paper-programs/#item/music-composer)** on three rows of keys, or [hear the original Apple II tune](https://baphaelman.github.io/paper-programs/#item/home-on-range) generated from its printed instructions.
 - **[Try Algebra](https://baphaelman.github.io/paper-programs/#item/algebra)** with your own choices, mistakes and retries. The two CBS lessons open at practice, with the original introductions available separately.
 - **[Convert text](https://baphaelman.github.io/paper-programs/#item/red2blue)** with the original 1986 Red to Blue program. It runs against simulated files in your browser.
-- **[Hear the Crab Canon](https://baphaelman.github.io/paper-programs/#item/sound-of-pascal)** and see why a Macintosh program had to be printed twice. The public recording is a new performance from Bach’s score.
+- **[Compare the two printings](https://baphaelman.github.io/paper-programs/#item/sound-of-pascal)** of Steven Martin’s Macintosh music program. The replacement strips appeared upside down in the December 1986 issue of *MacUser*.
 - **[Trace Switch](https://baphaelman.github.io/paper-programs/#item/switch)** back to a [1985 author posting](https://usenet.trashworldnews.com/?thread=239484) and a separate magazine printing.
-- **[Play with text](https://baphaelman.github.io/paper-programs/#pennants)** in an original Applesoft BASIC example. Use the [reader](reader/README.md) to recover a matching historical text program from your own page.
 
 ## See the paper while you play
+
+The [front page](https://baphaelman.github.io/paper-programs/) shows two screens and a printer result from real runs. The barcode above them is a [reconstruction](assets/strips/manifest.json) of a BYTE utility. The labels distinguish [program output](assets/output/README.md), archived pages and modern illustrations.
+
+On the [collection page](https://baphaelman.github.io/paper-programs/#collection), choose **Pages** to request the scans for just the displayed cards, **Both** to compare a page with program output, or **Page + art** to see it with an illustration. Images from the same issue page share a request. The controls name the sources and estimated transfer before anything loads. **Both** can also produce a silent first screen from a verified program. For titles without a working preview, the illustration is labeled. Search and paging alone never request scans.
 
 Open any title in the [collection](https://baphaelman.github.io/paper-programs/#collection). Each link names the external archive that will supply its page. The selected printing and its barcode remain on screen beside the activity. Try the Original, Cleaned and Barcode controls. Use the slider or arrow keys to follow the printed squares. The expand button opens a larger view without restarting the program.
 
@@ -42,6 +45,10 @@ Timing, random sequences, sound and analog colors can differ from a physical mac
 Use a heart to save a favorite and **Note** to remember something about an edition. Choose **Unseen** for a title you haven’t opened. **New since last visit** checks for additions and newly runnable programs against the previous visit. The browser remembers the relevant catalog IDs, the order of visits and any notes locally. There is no account, public like count or automatic submission. Clearing site data removes that browser’s history. [Curator’s picks](https://baphaelman.github.io/paper-programs/#collection/picks) are editorial selections.
 
 Cataloging, verification, browser support and permission to distribute are separate decisions. Each entry has its own [catalog record](catalog/editions). [Archival holdings](archive/README.md) explains which original files are included and the evidence behind them. We preserve historical programs as recovered. Where source survives separately, we credit its origin. We don’t supply invented source listings for compiled files.
+
+## Modern examples
+
+The [examples page](https://baphaelman.github.io/paper-programs/#extras) holds [Star Catch](src/arcade/README.md), Paper Pennants and a [new electronic performance](music/README.md) made from Bach’s score. These are separate from the historical catalog and its listening filter.
 
 ## Run the project
 

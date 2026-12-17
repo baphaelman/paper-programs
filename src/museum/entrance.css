@@ -1,0 +1,220 @@
+/* The front spread and its caption use the same historical records as the index. */
+.galleryOpening{display:grid;grid-template-columns:minmax(0,1.33fr) minmax(0,.9fr);align-items:center;gap:6.8%;padding:clamp(23px,2.5vw,40px) 0}
+.welcome h1{font-size:clamp(47px,5.75vw,82px);letter-spacing:-.065em;line-height:1.04;margin:9px 0 12px}
+.welcome h1 em{white-space:nowrap}
+.welcome p{font-size:clamp(16px,1.45vw,19px);line-height:1.5;max-width:52ch;color:#393e4a;letter-spacing:-.01em}
+.welcome .actions{margin:18px 0 0;gap:15px 26px}
+.welcome .actions .cta{gap:.26em;padding:13px 20px}
+.welcome .actions .link{gap:8px}
+#browsePicks .symbol{fill:#ffbf31;stroke:#855009}
+.specimen{display:block;padding:19px 22px 17px;background:#fffdf5;border:1px solid #c9c6b6;color:var(--ink);border-radius:5px;text-decoration:none;box-shadow:0 4px 0 -1px #eeeada,0 5px 0 -1px #ccc8b8,0 11px 18px -14px #393b4699}
+.specimenTop,.specimenName,.frontHeading,.previewBar,.printCaption{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.specimenTop,.printCaption,.mediaKind{font:500 12px/1.5 var(--mono);letter-spacing:-.018em}
+.specimenTop{color:#485061;font-size:clamp(11px,.96vw,13px)}
+.inkStrip{display:grid;place-items:center;position:relative;overflow:hidden;container-type:inline-size;width:100%;aspect-ratio:3390/818;mix-blend-mode:multiply;margin:14px 0}
+.inkStrip img{position:absolute;max-width:none;width:auto;height:100cqw;transform:rotate(-90deg)}
+.specimenName{border-top:1px solid var(--line);padding-top:11px;gap:7px}
+.specimenName b{font:650 22px/1.2 var(--serif);letter-spacing:-.04em}
+.specimenName span{margin-left:auto;font-size:12px;color:var(--muted)}
+.specimen small,.sharedIssue small{display:block;color:var(--muted);font-size:12px;line-height:1.4;margin-top:5px}
+.specimen:hover :is(b,svg),.sharedIssue a:hover :is(b,.icon-right){color:var(--blue)}
+.frontGallery{border-top:1.5px solid var(--ink);padding:19px 0 29px}
+.frontHeading h2{font-size:clamp(30px,2.8vw,39px)}
+.frontHeading .link{font-size:15px;color:var(--blue)}
+.frontGallery .galleryItem{display:flex;flex-direction:column;container-type:inline-size;padding:0;border:0}
+.frontGallery .feature{height:100%}
+.frontGallery .featureArt{margin:0;background:#e8e6dc;border:0;border-radius:6px;outline:1px solid #1a27402b;outline-offset:-1px}
+.printCaption{color:var(--muted);padding-top:11px;line-height:1.2;gap:5px;font-size:clamp(11px,3.4cqw,12px);letter-spacing:-.035em;min-height:39px}
+.printCaption .mediaKind{font:inherit;white-space:nowrap;color:#445267}
+.frontGallery .feature h3{margin:5px 0 9px;line-height:1.15;font-size:clamp(23px,8.3cqw,32px);justify-content:flex-start;gap:9px;min-height:37px;padding-right:38px}
+.frontGallery .feature h3 .symbol{margin-left:0;flex-basis:.85em;width:.85em;height:.85em}
+.frontGallery .feature p{font-size:15px;line-height:1.42;max-width:42ch}
+.frontGallery .featureHost{border-block:1px solid var(--line);margin-top:16px;padding:11px 0;flex-wrap:wrap;justify-content:space-between;font-size:11.5px;gap:4px}
+.frontGallery .featureHost b{color:var(--blue);font-weight:650;font-size:14px}
+.frontGallery .galleryItem .heartButton,.frontGallery .galleryItem .starButton{top:calc(55.58824cqw + 43px);width:36px;height:36px;right:1px;box-shadow:none}
+.frontGallery .galleryItem .starButton{right:43px}
+.frontGallery .galleryItem:has(.starButton) h3{padding-right:82px;font-size:clamp(20px,7.5cqw,30px)}
+#returnVisit:not([hidden]){margin-bottom:14px}
+.localBar{margin:0 0 24px}
+.sharedIssue{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;padding:32px 0;border-top:1.5px solid var(--ink)}
+.issueIntro h2{font-size:clamp(30px,3.6vw,51px);margin:15px 0;max-width:15ch}
+.issueIntro p{max-width:45ch}
+.sharedIssue a{display:flex;align-items:center;gap:15px;color:var(--ink);text-decoration:none;padding:13px 0}
+.sharedIssue a+a{border-top:1px solid var(--line)}
+.sharedIssue a>span{width:100px;flex:none}
+.sharedIssue a>span svg{display:block;width:100%;height:auto;border-radius:4px}
+.sharedIssue a b{font:640 21px/1.15 var(--serif);letter-spacing:-.035em}
+.sharedIssue a>.symbol{margin-left:auto}
+#home .invitation{margin-top:0}
+/* The shape of a card is independent of the selected source and load state. */
+.previewBar{margin:13px 0 16px;min-width:0;gap:16px}
+.viewModes{display:flex;flex:none;padding:3px 4px;gap:2px;border-radius:8px;background:#ebe9df;border:1px solid #c9c8bd}
+.viewModes button{font:600 14px/1.3 var(--sans);padding:8px 14px;border-radius:5px;color:#404961;min-height:35px}
+.viewModes button[aria-pressed=true]{background:#fffef8;color:var(--blue);box-shadow:0 1px 3px #24242124}
+.viewModes button:not(:disabled):hover{color:var(--blue)}
+.viewHint{font-size:13px;min-height:3em;display:grid;align-items:center;color:var(--muted);line-height:1.45;max-width:77ch;text-align:right;text-wrap:pretty}
+.previewWindow{position:relative;display:flex;width:100%;aspect-ratio:340/189;border-radius:6px;overflow:hidden;background:#e8e7dc;box-shadow:inset 0 0 0 1px #1a274029}
+.previewPhoto{display:grid;place-items:center;width:100%;min-width:0;height:100%;container-type:size;overflow:hidden}
+.previewPhoto img,.previewPhoto svg,#shelf .previewPhoto svg{display:block;width:100%;height:100%;margin:0;border-radius:0;object-fit:contain}
+.previewPhoto.screen,.previewPhoto.text{background:black}
+.previewPhoto.screen img,.previewPhoto.text img{width:min(100%,133.3333cqh);height:min(100%,75cqw);object-fit:fill;image-rendering:pixelated}
+.previewPhoto.text img{image-rendering:auto}
+.previewPhoto.paper{background:#fffbed;border:1px solid var(--line);border-radius:inherit}
+.previewPhoto.notes{background:#101e32}
+.previewPhoto.scanPhoto{padding:6px;background:#e3e1d5}
+.previewPhoto.scanPhoto img{width:auto;height:auto;max-width:100cqw;max-height:100cqh;box-shadow:0 1px 4px #39342230}
+.paired .previewPhoto{width:61%}.paired .previewPhoto.scanPhoto{width:39%}
+.paired .previewPhoto.art{background:#f6f3e7}
+.previewWindow.getting:after{content:"";height:2px;background:#ee4e22;position:absolute;inset:1% 0 auto;animation:readPaper 1.8s ease-in-out infinite alternate}
+@keyframes readPaper{to{top:99%}}
+#cardDisplay{margin:15px 0 0;border-top:1px solid var(--line);padding-top:13px}
+#cardDisplay .viewModes button{font-size:13px;padding:5px 12px;min-height:28px}
+#shelf .mediaKind{display:block;font:500 11px/1.35 var(--mono);color:#626572}
+#shelf .editionThumb{align-self:start}
+#shelf .previewWindow{isolation:isolate}
+#shelf .previewWindow+.printYear{z-index:1}
+/* Compare two issues without redirecting to a modern recording. */
+.printingStory h2{font-size:clamp(29px,3vw,42px);line-height:1.09;margin:10px 0 15px}
+.printingStory>p{font-size:16px;max-width:58ch}
+.printingStory>p.note{font-size:14px}
+.issueButtons{display:grid;gap:9px;margin:18px 0}
+.issueButtons button{display:grid;gap:5px;border:1px solid #b5b6aa;border-radius:8px;background:#fffef8;text-align:left;font-size:14px;line-height:1.45;padding:14px 17px;color:var(--muted)}
+.issueButtons button[aria-pressed=true],.issueButtons button[aria-busy=true]{border-color:var(--blue);box-shadow:inset 3px 0 var(--blue)}
+.issueButtons b{color:var(--ink);font:610 21px var(--serif);letter-spacing:-.035em}
+.issueButtons small{font-size:12px;color:var(--blue);font-weight:600}
+.issueButtons small .symbol{margin-left:4px}
+#printedRecording{margin-top:18px}
+.synth #trackDetail{min-height:3.5em}
+#extras .examples{display:grid;grid-template-columns:1fr 1fr;gap:8%;margin:35px 0 0;padding:30px 0 0;border-top:1px solid var(--line)}
+.examples h2{font-size:32px;margin-bottom:12px}
+.otherExamples>section+section{border-top:1px solid var(--line);padding:26px 0;margin:28px 0 0}
+.otherExamples .link,#modernRecording{margin-top:16px}
+#extras #paperStage{width:min(92%,405px);margin:40px auto}
+#extras .newGame .actions{margin-top:20px;gap:12px}
+@media(max-width:1000px){
+ .galleryOpening{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:4.5%}
+ .specimen{padding:14px}
+ .specimenName b{font-size:19px}.specimenName span{font-size:11px}
+ .frontGallery .highlights{gap:16px}
+ .frontGallery .featureHost{display:grid;min-height:64px;align-content:center}
+ .frontGallery .feature h3 .symbol{display:none}
+ .frontGallery .feature p{font-size:14px}
+ .frontGallery .galleryItem:has(.starButton) h3{font-size:20px}
+ .frontGallery .printCaption{font-size:11px;min-height:44px;flex-wrap:wrap}
+ .viewHint{font-size:12px;min-height:3em}
+ .viewModes button{font-size:13px;padding:7px 11px}
+ .welcome .actions{gap:12px}.welcome .actions .cta{padding:12px 16px;font-size:14px}.welcome .actions .link{font-size:14px}
+ .welcome p{font-size:16px}
+ .frontGallery .printCaption{display:grid;gap:1px;padding-top:7px}
+ .frontGallery .galleryItem .starButton,.frontGallery .galleryItem .heartButton{top:calc(55.58824cqw + 47px)}
+}
+@media(max-width:760px){
+ .galleryOpening{grid-template-columns:1fr;gap:22px;padding:26px 0}
+ .welcome h1{font-size:clamp(43px,10.7vw,71px);margin:9px 0 12px}
+ .welcome p{font-size:16px}
+ .welcome .actions{margin-top:17px;gap:12px 19px}
+ .welcome .actions>a{font-size:14px}.welcome .actions .cta{padding:11px 14px}
+ .specimen{padding:11px 14px}
+ .specimenTop{font-size:11px}
+ .inkStrip{margin:8px auto;width:min(100%,310px)}
+ .specimenName{padding-top:7px}.specimen small{font-size:11px;margin-top:2px}
+ .frontGallery{padding-top:19px}.frontHeading h2{font-size:26px}
+ .frontHeading .link{font-size:13px;white-space:nowrap}
+ .previewBar{display:grid;gap:6px;margin:12px 0 13px}
+ .viewModes{display:grid;grid-template-columns:repeat(5,auto);min-width:0}
+ .viewModes button,#cardDisplay .viewModes button{padding:6px 5px;font-size:13px}
+ .viewHint{text-align:left;min-height:3em}
+ .frontGallery .highlights{grid-template-columns:1fr;gap:20px}
+ .frontGallery .featureHost{display:flex;min-height:0;padding:9px 0;margin-top:11px}
+ .frontGallery .feature h3 .symbol{display:block}
+ .frontGallery .printCaption{display:flex;gap:4px;min-height:36px;font-size:12px;flex-wrap:nowrap}
+ .frontGallery .galleryItem .starButton,.frontGallery .galleryItem .heartButton{top:calc(55.58824cqw + 43px)}
+ .frontGallery .galleryItem:has(.starButton) h3{font-size:clamp(20px,7.5cqw,28px)}
+ .frontGallery .feature h3{margin-top:7px}
+ .sharedIssue,#extras .examples{grid-template-columns:1fr;gap:24px;padding-top:22px}
+ .issueIntro h2{max-width:none}.sharedIssue a>span{width:74px}
+ .sharedIssue a b{font-size:19px}
+ #extras .newGame .actions>*{font-size:14px}
+}
+@media(max-width:590px){
+ #shelf .previewWindow{aspect-ratio:4/3;flex:none;width:100%}
+ #shelf .paired{display:grid;grid-template-columns:39% 61%}
+ #shelf .paired .previewPhoto{width:100%;height:100%}
+ #shelf .editionThumb .previewPhoto.scanPhoto{padding:3px}
+ #shelf .mediaKind{font-size:10px;line-height:1.25}
+}
+@media(max-width:410px){
+ .frontHeading h2{font-size:23px}
+ .frontHeading .link{font-size:12px;gap:4px}
+ .welcome .actions{gap:12px}
+ .welcome .actions .cta{font-size:13px;padding:11px 10px}
+ .welcome .actions .link{font-size:13px;gap:5px}
+ .viewModes button,#cardDisplay .viewModes button{font-size:12px;padding:6px 3px}
+ .frontGallery .printCaption{font-size:10.8px}
+ .frontGallery .feature h3{font-size:24px}
+}
+@media print{
+ body.printInsert #extras .examples{display:block;padding:0;margin:0;border:0}
+ body.printInsert #extras #paperStage{width:141mm;margin:0 auto}
+ body.printInsert .stage .sheet{width:100%}
+}
+
+/* Keep labels and controls clear of the full source image. */
+#shelf .galleryItem{container-type:inline-size}
+#shelf .cardCaption{display:flex;align-items:center;gap:9px;height:35px;margin:4px 0 -5px}
+#shelf .cardCaption .printYear,#shelf .cardCaption .visitMarks{position:static;background:none;box-shadow:none;padding:0}
+#shelf .cardCaption .printYear{gap:4px}
+#shelf .mediaKind{color:#4d5666}
+#shelf .visitMarks span{padding:3px 4px;box-shadow:none}
+#shelf .visitMarks .opened{background:none;color:#426658}
+@media(min-width:591px){
+ #shelf .galleryItem .heartButton,#shelf .galleryItem .starButton{top:calc(55.58824cqw + 4px);right:0;width:34px;height:34px;box-shadow:none}
+ #shelf .galleryItem .starButton{right:41px}
+ #shelf .cardCaption{padding-right:38px}
+ #shelf .galleryItem:has(.starButton) .cardCaption{padding-right:78px}
+ #shelf .cardCaption .visitMarks{margin-left:auto}
+ #shelf .cardCaption .mediaKind{white-space:nowrap}
+}
+@container (max-width:360px){
+ #shelf .cardCaption .printYear span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #shelf .cardCaption{gap:5px}
+}
+@media(max-width:590px){
+ #shelf .cardCaption{height:57px;display:flex;align-items:start;flex-direction:column;gap:3px;margin:0}
+ #shelf .visitMarks{min-height:16px;font-size:10px}
+ #shelf .printYear{display:inline-flex;align-items:center}
+ #shelf .editionThumb{padding-bottom:31px}
+ #shelf .previewWindow{flex:none}
+ #shelf .galleryItem .entryRow .pill{font-size:10px;padding:5px}
+ #shelf .previewPhoto.art{background:#e9e6dd}
+ #shelf .mediaKind{font-family:var(--sans);font-size:11px;font-weight:540}
+}
+
+/* A compact issue label keeps the gallery in the first phone viewport. */
+.page{scroll-margin-top:100px}
+@media(max-width:590px){
+ .galleryOpening{gap:18px;padding:22px 0 19px}
+ .welcome h1{font-size:clamp(34px,10.8vw,54px);margin:9px 0 10px}
+ .welcome p{font-size:15px;line-height:1.45}
+ .welcome .actions{margin-top:15px}
+ .specimen{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:5px 13px;padding:12px}
+ .specimenTop{grid-area:2/1;font-size:10.5px;line-height:1.35;letter-spacing:-.035em}
+ .specimenTop span+span{display:none}
+ .specimenName{grid-area:1/2;border:0;padding:0;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 5px}
+ .specimenName b{font-size:18px}
+ .specimenName span{grid-column:1/-1;margin:0;font-size:11px}
+ .inkStrip{grid-area:1/1;width:100%;margin:0}
+ .specimen small{grid-area:2/2;margin:0;line-height:1.35;font-size:11px}
+ .frontGallery{padding-top:16px}
+ .viewHint{min-height:3em}
+}
+@media(max-width:380px){
+ .welcome .actions{gap:9px}
+ .welcome .actions .cta{padding:10px;font-size:13px}
+ .welcome .actions .link{font-size:12.5px}
+ #browseCollection .symbol{display:none}
+ .specimen{padding:9px;gap:5px 9px}
+ .specimenName b{font-size:16px}
+ .specimenTop,.specimen small,.specimenName span{font-size:10px}
+ .viewModes button,#cardDisplay .viewModes button{font-size:11.5px}
+}

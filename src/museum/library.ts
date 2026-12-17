@@ -1,6 +1,7 @@
 import {$,show,set,data,local,entries,escape as e,repo,download,bytes} from '../settings';
 import {concert,pcDemo,runTitle,readBasic,savedTitle} from './play';
 import {artwork} from '../art';
+import {previews,thumb,previewLabel} from './previews';
 import {supports,readable} from './capabilities';
 import {availableMagazine} from '../magazine/index';
 import {isLesson} from '../lessons/index';
@@ -21,7 +22,7 @@ function matches(r:any,key:string){
   case 'text':return r.player==='text';
   case 'printer':return r.player==='printer';
   case 'graphics':return r.player==='graphics';
-  case 'sound':return r.id==='sound-of-pascal'||r.player==='music';
+  case 'sound':return r.player==='music'||(!!local&&r.status==='music');
   default:return false
  }
 }
@@ -43,7 +44,7 @@ function badge(r:any){
  if(r.player==='music')return ['open',r.id==='music-composer'?'Play music':'Listen'];
  if(readable(r))return ['open','Read &amp; run'];
  if(r.id==='red2blue')return ['open','Try utility'];
- if(r.status==='music')return ['open','Listen'];
+ if(r.status==='music')return ['open',local?'Listen':'Read story'];
  if(r.status==='archive')return ['open','View file'];
  if(r.status==='wait')return ['pending','In review'];
  if(supports(r))return ['','Use a file'];
@@ -52,21 +53,45 @@ function badge(r:any){
 function pageLabel(p:any){
  return !p.page?'':/^\d/.test(p.page)?'p. '+p.page:p.page.replace('Archive leaf ','scan ').replace('Archive leaves ','scans ').replace('Clipping ','scan ')
 }
-export function library(){
+function frontGallery(){
+ const firstLook=['polar-coords','poster-printer','kaleidoscope'].map(find);
+ const copy:Record<string,[string,string]>={
+  'polar-coords':['Draw a curve','Choose how intricate the pattern should be, then watch the Apple II trace it.'],
+  'poster-printer':['Make a poster','Type a message. The program prints it sideways, one column of asterisks at a time.'],
+  kaleidoscope:['Watch it run','A tiny program turns a handful of colored squares into a changing patchwork.']
+ };
  set('count',String(entries.length));
- const features=[
- ['red2blue','The 562-byte fix','Try the actual program that fixed line breaks when files moved from an Apple to a PC.','Try it'],
- ['sound-of-pascal','Bach on paper','Hear a melody run forward and backward. See why the magazine printed it twice.','Listen'],
- ['mugwump','The Mugwump hunt','Find four creatures in ten guesses. Your browser reads the game directly from the page.','Play']
- ];
- $('highlights').innerHTML=features.map(([key,title,text,verb])=>{
-  const r=find(key);
-  return `<a class="feature" data-open="${r.id}" href="${jump(r)}">
-   <div class="featureArt">${artwork(key,r.category)}</div>
-   <div class="mono">${year(r)} &nbsp; / &nbsp; ${e(r.platform)} &nbsp; / &nbsp; ${verb}</div>
-   <h3>${title}${icon('right')}</h3><p>${text}</p><span class="featureHost">${icon('strip')}${origin(r)}</span></a>`
+ $('browseCollection').insertAdjacentHTML('beforeend',icon('right'));
+ $('browsePicks').insertAdjacentHTML('afterbegin',icon('pick'));
+ $('runAll').innerHTML='See all '+entries.filter(playable).length+' '+icon('right');
+ $('highlights').innerHTML=firstLook.map(r=>{
+  const edition=first(r),[action,intro]=copy[r.id];
+  return `<article class="galleryItem"><a class="feature" data-open="${r.id}" href="${jump(r)}">
+   <div class="featureArt">${thumb(r)}</div>
+   <div class="printCaption"><span>${e(edition.publication)} · ${e(edition.printed)}</span>${previewLabel}</div>
+   <h3>${e(r.title)}${icon('right')}</h3><p>${intro}</p>
+   <span class="featureHost"><b>${action}</b>${e(origin(r))}</span></a>${star(r)}${heart(r)}</article>`
  }).join('');
- if(local)$('highlights').insertAdjacentHTML('beforebegin','<div class="callout localBar"><b>Personal collection</b> · '+entries.filter(r=>r.platform==='Apple II'&&playable(r)).length+' Apple II programs and both magazine performances stored offline. <a href="#collection/play">Run a program '+icon('right')+'</a></div>');
+ previews('frontDisplay','highlights',firstLook);
+ const utility=find('red2blue'),p=first(utility);
+ $('stripFeature').innerHTML=`<a class="specimen" data-open="${utility.id}" href="${jump(utility)}">
+  <span class="specimenTop"><span>${e(p.publication)} · ${e(p.printed)} · p. ${e(p.page)}</span><span>${data.facsimiles.red2blue.bytes} bytes</span></span>
+  <span class="inkStrip"><img src="${data.facsimiles.red2blue.strips[0].uri}" alt="Barcode redrawn from the recovered Red to Blue strip"></span>
+  <span class="specimenName"><b>Red to Blue</b>${icon('right')}<span>Reconstructed strip</span></span>
+  <small>${e(origin(utility).replace('Scan from ',''))}</small></a>`;
+ const trio=['robot-minefield','grand-prix','kentucky-derby'].map(find);
+ $('issueFeature').innerHTML=`<section class="sharedIssue">
+  <div class="issueIntro"><div class="over">inCider · May 1986</div>
+   <h2>Three games on one page</h2>
+   <p>One strip held all of Robot Minefield and the start of Grand Prix. The second finished the race and still had room for Kentucky Derby.</p></div>
+  <div>${trio.map(r=>`<a data-open="${r.id}" href="${jump(r)}">
+    <span>${artwork(r.id,r.category)}</span><div><b>${e(r.title)}</b>
+    <small>${e(origin(r))}</small></div>${icon('right')}</a>`).join('')}</div>
+ </section>`;
+ if(local)$('issueFeature').insertAdjacentHTML('beforebegin','<div class="callout localBar"><b>Personal collection</b> · '+entries.filter(r=>r.platform==='Apple II'&&playable(r)).length+' Apple II programs and both magazine performances stored offline. <a href="#collection">Open your collection '+icon('right')+'</a></div>');
+}
+export function library(){
+ frontGallery();
  setupGallery(reset=>{
   if(reset){filter='all';query.value=genre.value=computer.value=''}
   start=0;list()
@@ -114,11 +139,12 @@ export function list(subset?:string){
  $('shelf').innerHTML=results.slice(start,start+count).map(r=>{
   const [cls,s]=badge(r),p=first(r);
   return `<article class="galleryItem"><a class="entryRow" href="${jump(r)}" data-open="${r.id}">
-   <div class="editionThumb">${artwork(r.id,r.category)}<span class="printYear"><span>Printed</span> <b>${e(year(r))||'—'}</b></span>${visitMark(r.id)}</div>
+   <div class="editionThumb">${thumb(r)}<span class="cardCaption"><span class="printYear"><span>Printed</span> <b>${e(year(r))||'—'}</b></span>${previewLabel}${visitMark(r.id)}</span></div>
    <div class="rowTitle"><h3>${e(r.title)}</h3><p>${e(r.description)}</p><small>${e(origin(r))}</small></div>
    <div class="origin"><b>${e(r.platform)}</b>${e(p.publication)}</div>
    <span class="pill ${cls}">${s}${icon('right')}</span></a>${star(r)}${heart(r)}</article>`
  }).join('');
+ previews('cardDisplay','shelf',results.slice(start,start+count));
  $('pages').innerHTML='<button class="secondary" id="previous" aria-label="Previous page">'+icon('prev')+' Previous</button><span>Page '+(n?1+Math.floor(start/count):0)+' of '+Math.ceil(n/count)+'</span><button class="secondary" id="next" aria-label="Next page">Next '+icon('next')+'</button>';
  function change(delta:number){
   start+=delta*count;list();
@@ -140,7 +166,7 @@ function head(r:any){
  const p=first(r),by=r.author?[r.author]:[];
  if(r.dated)by.push(shortDated(r.dated));
  by.push((r.id==='pennants'?'Made in 2026':p.publication+(p.printed?' · '+p.printed:'')+(p.page?' · '+pageLabel(p):'')));
- return `<div class="trail"><a class="link" href="#collection">${icon('left')} Collection</a><span class="mono">${e(r.platform)} / ${e(r.category)}</span>${r.id==='pennants'?'':galleryControls(r)}</div>
+ return `<div class="trail"><a class="link" href="${r===pennants?'#extras':'#collection'}">${icon('left')} ${r===pennants?'Modern examples':'Collection'}</a><span class="mono">${e(r.platform)} / ${e(r.category)}</span>${r.id==='pennants'?'':galleryControls(r)}</div>
  <header class="exhibitHead"><div><h1>${e(r.title)}</h1><div class="factsLine">${by.map(k=>'<span>'+e(k)+'</span>').join('')}</div></div>
  <p>${e(r.description)}</p></header>`
 }
@@ -174,10 +200,23 @@ function pc(){
  <form id="convertForm"><label for="appleText">Apple text</label><textarea id="appleText" rows="3" maxlength="4096" spellcheck="false">Greetings from 1986!\nWish you were here.</textarea><button class="cta" type="submit">Convert text ${icon('right')}</button>
  <div id="conversion"><b>PC text</b><pre id="pcResult" role="status">The converted text will appear here.</pre><p id="convertedRaw">The words should stay the same. Watch the byte count change.</p></div></form></div>`
 }
-function sound(){
- return `<section class="synth"><div class="instrumentName"><h2>Bach’s Crab Canon</h2><span class="mono">Music</span></div>
- <p>One part plays the tune forward while the other plays it backward. The two colors show you where they meet.</p>
- <div id="tracks" class="tabs"></div><canvas id="notes" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" width="960" height="280" aria-label="Two instrumental parts. Use arrow keys to seek."></canvas><audio id="concert" controls preload="metadata"></audio><p id="trackDetail"></p><p id="newMusic"><strong>New performance from Bach’s score.</strong> This recording is independent of the 1986 Macintosh program. ${link(data.track.url,'See the score')}</p></section>`
+function sound(r:any){
+ return `<article class="printingStory">
+  <div class="over">MacUser · 1986</div>
+  <h2>Why the magazine printed it twice</h2>
+  <p>Steven Martin found a way to fit Bach’s two-part canon into four strips. He stored half the piece and had the Macintosh play the same notes in reverse for the second half.</p>
+  <div class="issueButtons" role="group" aria-label="Compare the two printings">
+   ${r.printings.map((p:any,n:number)=>
+    `<button type="button" data-issue="${n}" aria-pressed="false">
+     <span><b>${e(p.printed)}</b> · p. ${e(p.page)}</span>
+     <span>${n?'The replacement is upside down. Look for the four strips on the left.':'Look at the four strips on the right. Black blotches made them hard for scanners to read.'}</span>
+     <small>${localPages(r)?'View local scan':'View scan from '+e(printInfo(r,n).host)+' · '+printInfo(r,n).mb+' MB'} ${icon('right')}</small>
+    </button>`
+   ).join('')}
+  </div>
+  <p class="note">The recovered file agrees with all 184 musical values we checked in the article. We haven’t run the original Macintosh program.</p>
+  ${local?'<div id="printedRecording"></div>':''}
+ </article>`
 }
 function archive(r:any){
  const sw=r.id==='switch';
@@ -227,7 +266,10 @@ export function record(r:any,direct=false){
  panel.replaceChildren();
  if(ready)start();
  else if(r.id==='red2blue'){panel.innerHTML=pc();pcDemo()}
- else if(r.status==='music'){panel.innerHTML=sound();concert()}
+ else if(r.status==='music'){
+  panel.innerHTML=sound(r);
+  if(local)concert($('printedRecording'),'magazine')
+ }
  else if(r.status==='archive')panel.innerHTML=archive(r);
  else if(readable(r))panel.innerHTML=startPanel(r,direct);
  else panel.innerHTML=canPlay?ownFile(r):review(r);
@@ -240,8 +282,15 @@ export function record(r:any,direct=false){
  }
  const view=mountSource($('printView'),r,{
    direct,loaded:startFile,failed:progress,
+   pageChanged:r.status==='music'?(index,loading)=>{
+    panel.querySelectorAll<HTMLButtonElement>('button[data-issue]').forEach((b,i)=>{
+     b.setAttribute('aria-pressed',String(i===index));
+     b.setAttribute('aria-busy',String(i===loading))
+    })
+   }:undefined,
    started:host=>{if(!direct&&!printInfo(r)?.embedded)progress('Reading the page from '+host+'…')}
  });
+ panel.querySelectorAll<HTMLButtonElement>('button[data-issue]').forEach((b,i)=>b.onclick=()=>view.load(i));
  if(!direct&&!printInfo(r)?.embedded&&stored(r)?.file)void startFile(stored(r).file);
  function bindFile(){
   const file=$('loadFile') as HTMLInputElement;if(!file)return;

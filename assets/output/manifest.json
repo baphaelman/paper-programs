@@ -1,0 +1,159 @@
+{
+  "pyramid": {
+    "kind": "screen",
+    "edition": "81c775a30377a29a8e1307eda6dee43e75c22680a053654a728f4dc6e483a74e",
+    "image": "4cbefef5957f25c49e00fdd8e6d9863f442a6f04b7956329392904150a62cd87",
+    "input": "\r",
+    "pixels": "41012d63793f88cf6092d15018cf991378d0896938065b58787e8db922de5501",
+    "seed": 26000,
+    "instruction": 9996,
+    "mixed": false
+  },
+  "polar-coords": {
+    "kind": "screen",
+    "edition": "5c34075c2599e11a87a506c2f9335807ee284f5a46976dfc299e7e093b4db537",
+    "image": "4c5bd18cfe2929b8a923d684bcec8d2b0a2ee934ff7a6cacd410ae8f114171db",
+    "input": "BY9",
+    "pixels": "24e07e643751c3dc8cf4b0ac6d5e35851d5584548d554b52db1fc54274b3bf71",
+    "seed": 26000,
+    "instruction": 37761,
+    "mixed": false
+  },
+  "circle": {
+    "kind": "screen",
+    "edition": "dee1e3fdcc7d442eed50c90908aded243364d08082d76df012ec9d424f038346",
+    "image": "13e977c861620487fe91bf7c39d83f5f8e282ac257f6d93bf640f2f8a6cb3d8d",
+    "input": "",
+    "pixels": "2291f8acdf336cf3707ef092e7b559928dc7406fab1f788f36a560498bb95015",
+    "seed": 26000,
+    "instruction": 10694,
+    "mixed": false
+  },
+  "surface-plane": {
+    "kind": "screen",
+    "edition": "3b2b8a3cef067ecdc94e360235bdfc701d14627b1474780cad4643e7a1d4d2bc",
+    "image": "f08475119fc4fd609ae489c57451987940b926b288686a350be9a71e358ac537",
+    "input": " ",
+    "pixels": "055802ba5a439ee3be8849f97acd7f53942e834604abc48f69e6fded0cd61b6c",
+    "seed": 26000,
+    "instruction": 94649,
+    "mixed": false
+  },
+  "polar-hex-sign": {
+    "kind": "screen",
+    "edition": "6fedcc9a54aff42475fd0663db0d4238baeefec8b3a24cbfe1fe3cf9023d6a41",
+    "image": "6835502d30b8ad1e3632b1f7b497bbd63400a2c8e54e7aeba805ffd55d4a7ec2",
+    "input": " ",
+    "pixels": "504d41b7f32b393f0e1a2d5c9cf8be9debcd70c64c9f5f3f7105408cfa7acf0b",
+    "seed": 26000,
+    "instruction": 3606,
+    "mixed": false
+  },
+  "triangle": {
+    "kind": "screen",
+    "edition": "a3b302ab5ffb816753446f47942124725ba806bfa0267b1d62955a680c6f5c5a",
+    "image": "148b87fe0cd44923389da03a2dcd64282307b6d5d32527474e05c4625251e7b6",
+    "input": " .15\r2\r25\r ",
+    "pixels": "d38db36d85bb90797702c7da3173ef0cfc5260fc28f53d852df85e690ec6e0ff",
+    "seed": 26000,
+    "instruction": 1566,
+    "mixed": false
+  },
+  "rotating-fan": {
+    "kind": "screen",
+    "edition": "e31f1bbd06589a03cbe3881d75a319e4d46675250d91deb2be4d02ea1f0ea605",
+    "image": "d360fef2b9d12f2c3069d20866db321b472d2e4fe32802531392a0e53f335518",
+    "input": "",
+    "pixels": "b4068fb2e500e64be825e8285bb0a504be58d7755cbfa82134a5555011b82b91",
+    "seed": 26000,
+    "instruction": 7964,
+    "mixed": false
+  },
+  "kaleidoscope": {
+    "kind": "screen",
+    "edition": "1874deac485e97936be0500cf7f7fe6d5c809eb0e9954a65743027ae9ae0b5ec",
+    "image": "bbc91c1958666d554fdcd256d149c4a04314110874ff8aff727c1af689f5cbc6",
+    "input": "",
+    "pixels": "0f78abc0158a808e2fdd38d8b405d43c8aee9aa604c0043ccfb9dfb8c866f9d5",
+    "seed": 26000,
+    "instruction": 38673,
+    "mixed": true
+  },
+  "albers": {
+    "kind": "screen",
+    "edition": "34661601f528e7c4143a50386388ce113ea6fb1c965c5ea05d16701f35aac8f3",
+    "image": "c4bf9ad616a89109e74d1a9d4bf13da0cd71652587002b65ce3055f5f264d100",
+    "input": "",
+    "pixels": "7d63a5300d72b733f236315259ac63d583ba8fdef4fdd0563e5f564ca6bc5301",
+    "seed": 26000,
+    "instruction": 26492,
+    "mixed": true
+  },
+  "moire": {
+    "kind": "screen",
+    "edition": "d7867e33771c44038dbef58504beea7050699e87c672f77d9208f6d2ec3a89a5",
+    "image": "2fe59ba4f7275d6ddc22bb92510a1668da778f5c1ff30fd8f39c3573a0baa2fe",
+    "input": "",
+    "pixels": "63ec854a19bfc53900217b4d69f6e6079c8da7fac0c020f44828d500c9ef5947",
+    "seed": 26000,
+    "instruction": 3705,
+    "mixed": false
+  },
+  "slinky": {
+    "kind": "screen",
+    "edition": "f0bb5effe5354af37fcc665084a1c90f3d7db0d65d3394396e4b103ae346791c",
+    "image": "fac02f8ceb247252591fbbb06e113dbcda04193931b83c3c0a55d00b08948256",
+    "input": "",
+    "pixels": "250ff06e3cd37074fc964060150d003df57a391408cc25bbaa86f202cd53c5fa",
+    "seed": 26000,
+    "instruction": 5509,
+    "mixed": false
+  },
+  "i-ching": {
+    "kind": "screen",
+    "edition": "6d85106fe748327bc9229ab81fd71bd270b68fe09a6d91bbcc00bfb3ad790be9",
+    "image": "3888c3e93d230e3798e7833dae6f73d376f97823bdab261049f60c5c781ed773",
+    "input": "",
+    "pixels": "29a61b13ed76dd5acc3159dfd9b9fa5699ca4b1f6031706789886cd0e848d796",
+    "seed": 26000,
+    "instruction": 31,
+    "mixed": false
+  },
+  "bar-graph": {
+    "kind": "screen",
+    "edition": "40865cfb1b0601ab2094d8e8041f290ff77f73f01e7929fd7c92e944fceead50",
+    "image": "eb583e5aa830bfc72339db55db3d3d0a2a2043831f716afabc280ea6f8b38223",
+    "input": "10,20,30\r",
+    "pixels": "9c715a08b6f489a2443ee61693ba2577f1a45bda509093b520785ad8e1117e24",
+    "seed": 26000,
+    "instruction": 65,
+    "mixed": true
+  },
+  "snowflake": {
+    "kind": "screen",
+    "edition": "d8e84b59919eadb615c57e49007f670640bad500c6087440faea68b313b81011",
+    "image": "6c640c2e389ceb15890d611c4d936cb3d0fe21fd5fe1d6cacb2e0b39fdf97e44",
+    "input": "",
+    "pixels": "60320e9e59f92bad72464b5dac14ad482695f7cd8c6cef193864e11f6c0b5d0d",
+    "seed": 26000,
+    "instruction": 5846,
+    "mixed": false
+  },
+  "vortex": {
+    "kind": "screen",
+    "edition": "7d4a108e50d1f13f6fcd1cc7b60a35847989cd1ccd4c12bd3b15fa79c4912fff",
+    "image": "97ceaafd7029f9be8c827ac3fdb9bf03299c77dccfbeb4e31438ca337a6971b6",
+    "input": "",
+    "pixels": "ae872526ae5461745a79d3db02b4e4773a675916c9462d397d8b3df6f0daaf40",
+    "seed": 26000,
+    "instruction": 625,
+    "mixed": false
+  },
+  "poster-printer": {
+    "kind": "paper",
+    "edition": "3e142da3f39402e604bcae01a5e3953a20fc61f822c7b86de3b0954829bd29eb",
+    "image": "060833a5df307e6e387c99f470b4b0529174af5f0f50e62c8963b4eb7b8093c0",
+    "input": "111NHELLO\rY N",
+    "text": "325a6c3f0dfec281a84a4ede5cbfd5274c4f6bbf5bd211df6a352f287c2f43a7"
+  }
+}

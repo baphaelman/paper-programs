@@ -10,7 +10,7 @@ body:
     id: entry
     attributes:
       label: Title, feature or link
-      placeholder: "Star Catch"
+      placeholder: "Pyramid"
     validations:
       required: true
   - type: dropdown
@@ -31,7 +31,7 @@ body:
     attributes:
       label: What did you try, and what did you see?
       description: Mention the keys, moves or values you used. If something seemed wrong, include what you expected instead.
-      placeholder: "I chose Scan & play, started the game and held the right arrow. The ship moved right, but the score disappeared when I zoomed to 200%."
+      placeholder: "I opened Pyramid, pressed Return at READY and paused the rotation. At 200% zoom I could see the whole drawing."
     validations:
       required: true
   - type: input

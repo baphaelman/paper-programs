@@ -155,7 +155,6 @@ dialog.paperDialog #zoomView{max-height:none;background:none;min-height:400px;ov
 #pcResult{margin:5px 0 0}#convertedRaw{font-size:13px;margin-top:12px}
 #tracks{margin:17px 0 6px;min-height:33px}#tracks button{font-size:12px;padding:7px 12px}
 #trackDetail{min-height:3em;font-size:14px;margin-top:13px}
-#newMusic{min-height:4em;font-size:14px}
 .loadingSheet .over,.review .over{margin:0 0 16px}
 .loadingSheet .cta{margin:18px 0 0}
 .loadingSheet .access{margin-top:24px}
@@ -263,8 +262,6 @@ dialog.paperDialog #zoomView{max-height:none;background:none;min-height:400px;ov
 .plateWindow.pending .headerInk{opacity:.55}
 .loadHint{margin:1em 0}
 .synth #trackDetail{min-height:4.5em}
-.synth #newMusic{min-height:4.5em}
-.synth:has(#tracks button:nth-child(2)) #newMusic[hidden]{display:block!important;visibility:hidden}
 @media(min-width:761px){.plate:not(.largePlate){position:sticky;top:18px;align-self:start}}
 @media(max-width:760px){
  .plate:not(.largePlate) .plateFoot .quiet{font-size:11px}
@@ -329,7 +326,6 @@ dialog.paperDialog #zoomView{max-height:none;background:none;min-height:400px;ov
 .bootMessage .over .symbol{width:20px;height:20px;flex-basis:20px}
 .bootMessage #archiveStatus{color:#efefdb;max-width:29ch;font:500 clamp(15px,1.5vw,19px)/1.5 var(--mono);margin:20px auto}
 .bootMessage span{font:500 12px var(--mono);color:#c1c5cd}
-#newMusic{margin-bottom:0}
 @media(max-width:760px){
  .booting .monitorText:before{aspect-ratio:1/.735}
  .bootMessage #archiveStatus{margin:12px auto}

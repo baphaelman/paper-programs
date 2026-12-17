@@ -30,6 +30,16 @@ const siteData={
  files:Object.fromEntries(['switch','masterguess','red2blue'].map(id=>[id,object('archive/'+id+'.json')])),
  notices:licenses.concat([['cpu6502',file('vendor/cpu6502/LICENSE')],['Mozilla PDF.js · JBIG2',file('vendor/jbig2/LICENSE')],['JPEG 2000',file('vendor/JPEG2000-LICENSE')]])
 };
+// Only checked program output belongs in these cards. Owner-only pages
+// and full terminal captures arrive via the separate local bundle.
+siteData.outputs={};
+for(const [id,sample] of Object.entries(object('assets/output/manifest.json'))){
+ const record=siteData.entries.find(r=>r.id===id);
+ if(!record?.programHashes.includes(sample.edition)||!['screen','paper'].includes(sample.kind))throw Error('Output edition mismatch: '+id);
+ const png=readFileSync('assets/output/'+id+'.png');
+ if(createHash('sha256').update(png).digest('hex')!==sample.image)throw Error('Output image mismatch: '+id);
+ siteData.outputs[id]={kind:sample.kind,uri:'data:image/png;base64,'+png.toString('base64')}
+}
 // Local builds are a separate output. The Pages build never reads a private collection.
 const custom=process.argv[2]==='--local';
 let target='docs/index.html';
@@ -43,7 +53,7 @@ const hash=createHash('sha256').update(js).digest('base64');
 const grain='<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".79" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)" opacity=".96"/></svg>';
 const policy="default-src 'none'; img-src data: blob: https://archive.org https://*.archive.org; font-src data:; media-src data: blob:; connect-src https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'; "+(custom?"script-src 'unsafe-inline'; frame-src 'self' data: blob:":"script-src 'sha256-"+hash+"'; frame-src 'none'");
 let html=file('src/shell.html');
-const subs={CSS:file('src/style.css')+'\n'+file('src/print/exhibit.css')+'\n'+file('src/museum/gallery.css'),FONTS:fontCSS,GRAIN:'data:image/svg+xml;base64,'+Buffer.from(grain).toString('base64'),STRIP:'data:image/png;base64,'+b64('assets/star-catch.png'),MARK:'data:image/svg+xml;base64,'+b64('assets/mark.svg'),ART:file('assets/rocket.svg').replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" '),POLICY:'<meta http-equiv="Content-Security-Policy" content="'+policy+'">',APP:js,DATA:safeJSON(siteData)};
+const subs={CSS:file('src/style.css')+'\n'+file('src/print/exhibit.css')+'\n'+file('src/museum/gallery.css')+'\n'+file('src/museum/entrance.css'),FONTS:fontCSS,GRAIN:'data:image/svg+xml;base64,'+Buffer.from(grain).toString('base64'),STRIP:'data:image/png;base64,'+b64('assets/star-catch.png'),MARK:'data:image/svg+xml;base64,'+b64('assets/mark.svg'),ART:file('assets/rocket.svg').replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" '),POLICY:'<meta http-equiv="Content-Security-Policy" content="'+policy+'">',APP:js,DATA:safeJSON(siteData)};
 for(const [key,value] of Object.entries(subs))html=html.replaceAll('@@'+key+'@@',()=>value);
 if(/@@[A-Z]+@@/.test(html))throw Error('Unexpected placeholder');
 if(!custom&&(/\/Users\/|\.dsk"|localhost:|file:\/\//.test(html)||siteData.local))throw Error('Private path in page');

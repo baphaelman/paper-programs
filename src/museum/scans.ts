@@ -1,4 +1,4 @@
-import {$,set} from '../settings';
+import {$,set,data} from '../settings';
 import {icon} from '../icons';
 const modal=$('zoom') as HTMLDialogElement,holder=$('zoomView');
 function controls(){
@@ -27,14 +27,21 @@ export function inspect(){
   else{const div=document.createElement('div');div.className='stripBig';const img=new Image();img.src=($('stripPNG') as HTMLImageElement).src;img.alt='The program at full resolution';div.append(img);holder.replaceChildren(div);set('fullStrip','View page')}
   full=!full
  };
- $('printPage').onclick=()=>{modal.close();window.print()};
+ $('printPage').onclick=()=>{
+  modal.close();
+  document.body.classList.add('printInsert');
+  window.addEventListener('afterprint',()=>document.body.classList.remove('printInsert'),{once:true});
+  window.print()
+ };
  controls()
 }
 export function inkExample(){
- const canvas=$('ink') as HTMLCanvasElement,ctx=canvas.getContext('2d',{willReadFrequently:true})!,img=$('stripPNG') as HTMLImageElement,slider=$('inkbar') as HTMLInputElement;
+ const canvas=$('ink') as HTMLCanvasElement,ctx=canvas.getContext('2d',{willReadFrequently:true})!,img=new Image(),slider=$('inkbar') as HTMLInputElement;
+ img.src=data.facsimiles.red2blue.strips[0].uri;
+ ($('getStrip') as HTMLAnchorElement).href=img.src;
  img.decode().then(()=>{
   canvas.width=770;canvas.height=280;ctx.imageSmoothingEnabled=false;
-  ctx.drawImage(img,0,688,398,145,0,0,770,280);
+  ctx.drawImage(img,0,Math.floor(img.naturalHeight*.32),img.naturalWidth,Math.round(img.naturalWidth*280/770),0,0,770,280);
   ctx.globalCompositeOperation='multiply';ctx.font='italic 900 227px "Barlow Condensed",sans-serif';ctx.fillStyle='#ff3220';ctx.fillText('PRINT',113,210);ctx.globalCompositeOperation='source-over';
   const a=ctx.getImageData(0,0,770,280),b=ctx.getImageData(0,0,770,280);
   for(let i=0;i<b.data.length;i+=4)b.data[i+1]=b.data[i+2]=b.data[i];

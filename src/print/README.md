@@ -4,10 +4,16 @@ The catalog and the printed source stay together when a program starts. The date
 
 ## How a page arrives
 
-- A link in the collection identifies its source and estimated page transfer before the click. No page requests run on startup, search, hover or a shared deep link. On a deep link a visitor can request the page in the print panel.
+- A link in the collection identifies its source and estimated page transfer before the click. No page requests run on startup, search, hover, pagination or a shared deep link. Visitors can also explicitly request the scans for one group of cards. The active controls name the archives and give a size estimate. On a deep link a visitor can request the page in the print panel.
 - The Apple II mirror at mirrors.apple2.org.za supports byte ranges. Only the selected image data is requested, with no credentials or referring page. The client expects a partial response of the recorded length and verifies its SHA-256 before reading any pixels. [Apple Sampler](../sampler/README.md) uses JPEG. The magazine anthology uses two grayscale JPEG 2000 layers and a JBIG2 mask. We combine them and apply the page’s recorded transform. The decoder accepts only these fingerprinted ranges.
 - The Internet Archive serves some pages as cross-origin images. The browser displays the source via an image element and uses CSS to frame each strip. No canvas reads the remote pixels. Cleaned mode applies a high-contrast filter. Those views do not claim program verification.
 - A small in-memory cache keeps recent images in the tab. The public repository contains coordinates, source links and fingerprints. A file the visitor chooses stays on their device. If a source is unavailable, follow the source link or choose a matching local image where supported.
+
+### Comparing a group of pages
+
+The page buttons use the first printing for each card. The gallery deduplicates page keys, renders the large document images one at a time and caps its recent range cache. Moving to another group cancels pending requests. A failed page can be retried. An incomplete read keeps the existing illustration or output visible. Only the separate exhibit shows additional issues or continuation pages.
+
+**Both** can ask the local interpreter for the first screen of a verified program. This silent run receives no keystrokes. It stops at the input prompt, a short graphics sample or a time limit. It never reads a personal file, saves user input, counts a visit or transfers its state to the exhibit. **Pages** and **Page + art** do not start programs.
 
 ## What the panels mean
 

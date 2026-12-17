@@ -8,6 +8,16 @@ const out=auditCatalog()
 assert.deepEqual(out.errors,[])
 const embedded=JSON.parse(source.split('id="data">')[1].split('</script>')[0])
 assert(!('local' in embedded))
+const outputs=JSON.parse(readFileSync('assets/output/manifest.json','utf8'));
+assert.deepEqual(Object.keys(embedded.outputs),Object.keys(outputs));
+for(const [id,card] of Object.entries(embedded.outputs)){
+  const info=outputs[id];
+  assert.equal(card.kind,info.kind);
+  assert.equal(card.uri,'data:image/png;base64,'+readFileSync('assets/output/'+id+'.png').toString('base64'));
+  assert.equal(hash(Buffer.from(card.uri.split(',')[1],'base64')),info.image);
+  assert(embedded.entries.find(r=>r.id===id).programHashes.includes(info.edition))
+}
+
 assert.deepEqual(embedded.picks,JSON.parse(readFileSync('catalog/picks.json','utf8')))
 assert(!source.includes('paperprograms-curator-'))
 assert.equal(embedded.entries.length,out.count)

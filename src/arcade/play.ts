@@ -16,7 +16,6 @@ async function recover(){
  if(await sha(bytes)!==layout.hash)throw Error('The dots did not match the published program.');
  return bytes
 }
-export function scan(){location.hash='game'}
 function describe(){
  const r=board!.ram;
  set('stars','Stars '+r[4]+' / 8');set('life','Misses '+r[5]+' / 3')
@@ -37,7 +36,7 @@ function reset(){
 }
 export async function showGame(){
  const id=++request;stop();set('result','Reading the barcode…');
- $('gameHeader').innerHTML=`<div class="trail"><a class="link" href="#home">${icon('left')} Home</a><span class="mono">New example · 6502</span></div>
+ $('gameHeader').innerHTML=`<div class="trail"><a class="link" href="#extras">${icon('left')} Modern examples</a><span class="mono">New example · 6502</span></div>
  <header class="exhibitHead"><div><h1>Star Catch</h1><div class="factsLine"><span>Paper Programs</span><span>Written in 2026</span><span>160 bytes</span></div></div><p>Catch eight stars before you miss three. Use the arrow keys or drag the ship.</p></header>`;
  mountSource($('gamePaper'),{id:'star-catch',title:'Star Catch'});
  $('gamePaper').classList.remove('scanning');

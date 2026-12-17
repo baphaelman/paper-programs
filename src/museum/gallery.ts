@@ -170,7 +170,7 @@ export function openExhibit(r:any){
  };
  $('cancelNote').onclick=()=>note.close();
  const pool=entries.filter(x=>x.id!==r.id&&!shelf.seen.includes(x.id)&&
-   (playable(x)||x.id==='sound-of-pascal'));
+   (playable(x)||(local&&x.status==='music')));
  const preferred=pool.filter(x=>x.category===r.category||x.player===r.player&&x.player);
  const options=preferred.length?preferred:pool;
  if(options.length){

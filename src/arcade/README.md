@@ -8,4 +8,4 @@ The browser reads the PNG at its original resolution. It compares pairs of dots,
 
 The CPU is a 6502 with a small custom display interface. The browser supplies a horizontal target at location 8. A tick starts at address 1536. The bytes at locations 0 through 7 represent the game state, ship location, star position, catches, misses, random state and event signal. When the tick ends, the browser draws the scene. The rendering, input adapter and CPU itself are outside the strip. This format needs no Apple firmware.
 
-The new cover is an illustration of the process. It is not a facsimile of a historical issue. The PNG is verified digitally. Physical printing, scaling and rescanning may introduce errors.
+The insert on the [modern examples page](https://baphaelman.github.io/paper-programs/#extras) is an original design for this demonstration. The PNG is verified digitally. Physical printing, scaling and rescanning may introduce errors.
