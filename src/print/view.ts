@@ -85,11 +85,14 @@ function hintSource(r:any,n:number){
  const s=printInfo(r,n);
  return s?s.host+' · '+s.mb+' MB':'';
 }
-export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,firstStrip?:number,pageChanged?:(index:number,pending:number)=>void,loaded?:(file?:Blob)=>void|Promise<void>,failed?:(msg:string)=>void,started?:(host:string)=>void}={}){
+export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,firstStrip?:number,pageChanged?:(index:number,pending:number,original?:string,failure?:string)=>void,loaded?:(file?:Blob)=>void|Promise<void>,failed?:(msg:string)=>void,started?:(host:string)=>void}={}){
  // The private emulator still runs its own disk. For the three games its
  // old reduced display strips lack enough rows to point at one letter.
  const precise=printInfo(r)?.key===issueKey&&printInfo(r)?.embedded;
- const initial=precise?undefined:getPages(r),temp=fallback(r),saved=stored(r);
+ const initial=precise?undefined:getPages(r),temp=fallback(r),recent=stored(r);
+ // A remembered URL may require a new request. Shared links still wait
+ // for a selection even if a different issue was viewed earlier.
+ const saved=recent?.remote?undefined:recent;
  let i=saved?.index||0,current=precise&&!saved?.sequence?undefined:saved||temp,which=opts.firstStrip||0,mode='page',pos=38;
  let abort:AbortController|undefined;
  let loading=false,dead=false,message='',request=0,pending=-1;
@@ -179,11 +182,11 @@ export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,firstSt
   },{once:true})
  }
  function sync(){
-  opts.pageChanged?.(current?i:-1,pending);
+  opts.pageChanged?.(current?i:-1,pending,current?.original,message);
   for(const el of mounts)render(el)
  }
  function loadingNotice(){
-  opts.pageChanged?.(current?i:-1,pending);
+  opts.pageChanged?.(current?i:-1,pending,current?.original,message);
   for(const el of mounts){
    el.querySelector('.plateNote')!.textContent=caption();
    el.querySelector('.plateWindow')?.classList.toggle('pending',loading);

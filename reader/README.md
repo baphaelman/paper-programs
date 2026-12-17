@@ -63,6 +63,8 @@ python read.py --music october.pdf december.pdf --out out/music
 
 This mode is specific to the raster sizes and strip positions in those two PDFs. It tries the October reading, learns a sampling filter from the other strips, then combines the measurements of the disputed final strip. Both scans use October to line up their rows. The report identifies regions by **month and strip number** in this mode and contains the initial hash, the combined hash and the number of changed bytes. The output is a MacBinary text file, with no playback or compilation. The experiment needs no saved code, musical values or expected answers. A catalog fingerprint or a working tune cannot verify the entire program against the publisher’s original.
 
+You can select the recovered MacBinary file in [The Sound of Pascal](https://baphaelman.github.io/paper-programs/#item/sound-of-pascal). The [browser reader](../src/pascal/README.md) can also reproduce that file from a particular high-resolution October JPEG. Its calibration used the two-issue recovery as a reference.
+
 ## How it works
 
 The [page finder](paperreader/finder.py) traces sloping bands of closely spaced ink and keeps a connected-component fallback. Selecting the brightest color channel helps separate colored headlines from the black barcodes. The [optical stage](paperreader/optical.py) tries the original sampling grid and adjustments that follow local print drift. The [file checks](paperreader/files.py) keep repeat printings separate and require consecutive, unambiguous strip sequences for cross-page assembly.

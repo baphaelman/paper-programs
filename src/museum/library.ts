@@ -9,6 +9,7 @@ import {icon} from '../icons';
 import {inPlayer,playable,origin,heart,star,visitMark,galleryControls,openExhibit,setupGallery,galleryStatus,visitorResults,visitMode,emptyLabel} from './gallery';
 import {mountSource} from '../print/view';
 import {printInfo,localPages,stored} from '../print/sources';
+import {album,issues} from '../pascal/album';
 
 const query=$('search') as HTMLInputElement,computer=$('system') as HTMLSelectElement,genre=$('genre') as HTMLSelectElement;
 const count=9;
@@ -22,7 +23,7 @@ function matches(r:any,key:string){
   case 'text':return r.player==='text';
   case 'printer':return r.player==='printer';
   case 'graphics':return r.player==='graphics';
-  case 'sound':return r.player==='music'||(!!local&&r.status==='music');
+  case 'sound':return r.player==='music'||r.status==='music';
   default:return false
  }
 }
@@ -44,7 +45,7 @@ function badge(r:any){
  if(r.player==='music')return ['open',r.id==='music-composer'?'Play music':'Listen'];
  if(readable(r))return ['open','Read &amp; run'];
  if(r.id==='red2blue')return ['open','Try utility'];
- if(r.status==='music')return ['open',local?'Listen':'Read story'];
+ if(r.status==='music')return ['open',local?'Play music':'Use a scan'];
  if(r.status==='archive')return ['open','View file'];
  if(r.status==='wait')return ['pending','In review'];
  if(supports(r))return ['','Use a file'];
@@ -171,7 +172,7 @@ function credits(r:any){
  <div><dt>Computer</dt><dd>${e(r.platform)}</dd></div></dl>
  ${notes?'<p class="note">'+e(notes)+'</p>':''}
  ${r.id==='mugwump'?'<p class="note">The <a href="https://mirrors.apple2.org.za/ftp.apple.asimov.net/unsorted/Basic_Computer_Games_Microcomputer_Edition_1978_Creative_Computing.pdf#page=129">1978 book</a> credits Project SOLO students and modifications by Bob Albrecht. The Apple II port has no separate credit.</p>':''}
- ${r.status==='music'?'<p>'+link('https://vintageapple.org/macuser/pdf/MacUser_8610_October_1986.pdf#page=110','Music tables')+' · '+link('https://vintageapple.org/macuser/pdf/MacUser_8612_December_1986.pdf#page=206','Reprint notice')+'</p>':''}
+ ${r.status==='music'?'<p>'+link('https://vintageapple.org/macuser/pdf/MacUser_8610_October_1986.pdf#page=112','Assembly instructions')+' · '+link('https://vintageapple.org/macuser/pdf/MacUser_8610_October_1986.pdf#page=113','Original menu')+' · '+link('https://vintageapple.org/macuser/pdf/MacUser_8612_December_1986.pdf#page=206','Reprint notice')+'</p>':''}
  </section>
  <section><h2>${r.trial||r.diskMatch?'What we checked':'What’s missing'}</h2>
  <p>${e(r.trial||r.review||'We’re looking for another printing or an independent disk copy to help check this recovery.')}</p>
@@ -185,22 +186,12 @@ function pc(){
  <form id="convertForm"><label for="appleText">Apple text</label><textarea id="appleText" rows="3" maxlength="4096" spellcheck="false">Greetings from 1986!\nWish you were here.</textarea><button class="cta" type="submit">Convert text ${icon('right')}</button>
  <div id="conversion"><b>PC text</b><pre id="pcResult" role="status">The converted text will appear here.</pre><p id="convertedRaw">The words should stay the same. Watch the byte count change.</p></div></form></div>`
 }
-function sound(r:any){
+function sound(){
  return `<article class="printingStory">
-  <div class="over">MacUser · 1986</div>
-  <h2>Why the magazine printed it twice</h2>
-  <p>Steven Martin found a way to fit Bach’s two-part canon into four strips. He stored half the piece and had the Macintosh play the same notes in reverse for the second half.</p>
-  <div class="issueButtons" role="group" aria-label="Compare the two printings">
-   ${r.printings.map((p:any,n:number)=>
-    `<button type="button" data-issue="${n}" aria-pressed="false">
-     <span><b>${e(p.printed)}</b> · p. ${e(p.page)}</span>
-     <span>${n?'The replacement is upside down. Look for the four strips on the left.':'Look at the four strips on the right. Black blotches made them hard for scanners to read.'}</span>
-     <small>${localPages(r)?'View local scan':'View scan from '+e(printInfo(r,n).host)+' · '+printInfo(r,n).mb+' MB'} ${icon('right')}</small>
-    </button>`
-   ).join('')}
-  </div>
-  <p class="note">The recovered file agrees with all 184 musical values we checked in the article. We haven’t run the original Macintosh program.</p>
-  ${local?'<div id="printedRecording"></div>':''}
+  <div id="printedRecording"></div>
+  <h2>Why two issues?</h2>
+  <p>Black blotches kept readers from scanning October’s music. In December, <em>MacUser</em> reprinted the four strips upside down.</p>
+  <p class="note">The magazine supplied Pascal code to add to an earlier project. We run those listings in a reconstructed window and simulate the Macintosh sound hardware. The original menu played two pieces and let you quit.</p>
  </article>`
 }
 function archive(r:any){
@@ -248,12 +239,12 @@ export function record(r:any,direct=false,firstStrip=0,back='collection'){
  };
  const ready=inPlayer(r)||r===pennants||savedTitle(r.id);
  const panel=$('work');
+ $('issueLinks').innerHTML=r.status==='music'?issues(r):'';
  panel.replaceChildren();
  if(ready)start();
  else if(r.id==='red2blue'){panel.innerHTML=pc();pcDemo()}
  else if(r.status==='music'){
-  panel.innerHTML=sound(r);
-  if(local)concert($('printedRecording'),'magazine')
+  panel.innerHTML=sound()
  }
  else if(r.status==='archive')panel.innerHTML=archive(r);
  else if(readable(r))panel.innerHTML=startPanel(r,direct);
@@ -265,17 +256,13 @@ export function record(r:any,direct=false,firstStrip=0,back='collection'){
   try{await readBasic(r,file);if(live())start(true)}
   catch{progress('Could not verify the program. The printed page is still available.')}
  }
+ const handleIssue=r.status==='music'?album(r,n=>void view.load(n)):undefined;
  const view=mountSource($('printView'),r,{
    direct,firstStrip,loaded:startFile,failed:progress,
-   pageChanged:r.status==='music'?(index,loading)=>{
-    panel.querySelectorAll<HTMLButtonElement>('button[data-issue]').forEach((b,i)=>{
-     b.setAttribute('aria-pressed',String(i===index));
-     b.setAttribute('aria-busy',String(i===loading))
-    })
-   }:undefined,
+   pageChanged:handleIssue,
    started:host=>{if(!direct&&!printInfo(r)?.embedded)progress('Reading the page from '+host+'…')}
  });
- panel.querySelectorAll<HTMLButtonElement>('button[data-issue]').forEach((b,i)=>b.onclick=()=>view.load(i));
+ if(r.status==='music')concert($('printedRecording'),'magazine',r,file=>view.add(file,0));
  if(!direct&&!printInfo(r)?.embedded&&stored(r)?.file)void startFile(stored(r).file);
  function bindFile(){
   const file=$('loadFile') as HTMLInputElement;if(!file)return;

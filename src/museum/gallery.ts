@@ -7,7 +7,7 @@ import {external} from '../print/view';
 import {readable} from './capabilities';
 
 export const inPlayer=(r:any)=>r.platform==='Apple II'&&!!localPages(r);
-export const playable=(r:any)=>inPlayer(r)||readable(r)||r.id==='red2blue';
+export const playable=(r:any)=>inPlayer(r)||readable(r)||r.id==='red2blue'||!!local?.pascal&&r.status==='music';
 export function origin(r:any){
  const src=printInfo(r);
  return src&&external(r)?'Scan from '+src.host+' · '+src.mb+' MB':'Scan stored locally'

@@ -15,7 +15,7 @@ In the 1980s you could buy a magazine, run a scanner down a line of ink and load
 - **[Play Music Composer](https://baphaelman.github.io/paper-programs/#item/music-composer)** on three rows of keys, or [hear the original Apple II tune](https://baphaelman.github.io/paper-programs/#item/home-on-range) generated from its printed instructions.
 - **[Try Algebra](https://baphaelman.github.io/paper-programs/#item/algebra)** with your own choices, mistakes and retries. The two CBS lessons open at practice, with the original introductions available separately.
 - **[Convert text](https://baphaelman.github.io/paper-programs/#item/red2blue)** with the original 1986 Red to Blue program. It runs against simulated files in your browser.
-- **[Compare the two printings](https://baphaelman.github.io/paper-programs/#item/sound-of-pascal)** of Steven Martin’s Macintosh music program. The replacement strips appeared upside down in the December 1986 issue of *MacUser*.
+- **[Play The Sound of Pascal](https://baphaelman.github.io/paper-programs/#item/sound-of-pascal)** from [the full October image](https://archive.org/download/MacUser8610October1986/MacUser_8610_October_1986/page/n170.jpg). Save the unmodified JPEG and choose it in the player, or copy the image and paste it there. Compare both printings and hear the two pieces selected by Steven Martin’s File menu.
 - **[Trace Switch](https://baphaelman.github.io/paper-programs/#item/switch)** back to a [1985 author posting](https://usenet.trashworldnews.com/?thread=239484) and a separate magazine printing.
 
 ## See the paper while you play
@@ -40,7 +40,7 @@ A public source link, a printed page number, a more accurate credit or a play te
 
 The 97 entries comprise 93 provisional Apple II editions, three Macintosh records and one PC utility. Related files count together. Identical reprints share a record. This working count covers the selected material.
 
-[Run here](https://baphaelman.github.io/paper-programs/#collection/play) currently offers 47 programs read from Apple II printings plus Red to Blue. Three more programs accept a matching file supplied by the visitor. Each of the 43 Apple II entries under review has a specific open question. The Macintosh records cover two preserved files and one music study. The two modern examples are separate.
+[Run here](https://baphaelman.github.io/paper-programs/#collection/play) currently offers 47 programs read from Apple II printings plus Red to Blue. Three more Apple II programs accept a matching file supplied by the visitor. Each of the 43 Apple II entries under review has a specific open question. The Macintosh records cover two preserved files and [a music demonstration that runs from a visitor’s scan](src/pascal/README.md). The modern examples are separate.
 
 Timing, random sequences, sound and analog colors can differ from a physical machine. The original Apple II instructions decide what to draw, play, print or ask. The browser provides the controls, screen and simulated peripherals. [How the player works](src/interpreter/README.md).
 

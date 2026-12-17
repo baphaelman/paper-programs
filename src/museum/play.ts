@@ -1,3 +1,5 @@
+import {noteGraph} from './notes';
+import {pascalPlayer} from '../pascal/player';
 import {$,data,local,set,show,sha} from '../settings';
 import {isLesson,recoverLesson} from '../lessons/index';
 import {startPoster} from '../printer/poster';
@@ -82,68 +84,20 @@ export function pcDemo(){
   show('conversion',true);
  }
 }
-// A performance made from the score is available only on the examples
-// page. For the archive entry, take pitches and timings from the local scans.
-export function concert(host:HTMLElement,source:'magazine'|'score'){
- if(source==='magazine'&&!local)return;
- const fromPrint=source==='magazine';
- const tracks=fromPrint?[
-  {label:'Canon · 48 seconds',audio:local.tracks[0].audio,desc:'Reconstructed from the printed notes and timings. The two parts reverse at the halfway point.'},
-  {label:'Opening tune · 7 seconds',audio:local.tracks[1].audio,desc:'The shorter example from the same article. Two tones are above the listening range.'}
- ]:[{label:'From the score · 30 seconds',audio:data.audio,desc:data.track.description}];
+// The independent modern recording is confined to the examples page.
+export function concert(host:HTMLElement,source:'magazine'|'score',r?:any,onPhoto?:(photo:File)=>Promise<unknown>){
+ if(source==='magazine'){clearConcert=pascalPlayer(host,r,onPhoto);return}
  host.innerHTML=`<div class="synth">
-  ${fromPrint?'<h3>Hear the printed notes</h3><div id="tracks" class="tabs" role="group" aria-label="Magazine examples"></div>':''}
   <canvas id="notes" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" width="960" height="280" aria-label="Note positions. Use the arrow keys to seek."></canvas>
-  <audio id="concert" controls preload="metadata"></audio>
+  <audio id="concert" controls preload="metadata" aria-label="From the score · 30 seconds"></audio>
   <p id="trackDetail" aria-live="polite"></p>
-  ${fromPrint?'':'<a class="link" href="'+data.track.url+'" target="_blank" rel="noreferrer">See the score</a>'}
+  <a class="link" href="${data.track.url}" target="_blank" rel="noreferrer">See the score</a>
  </div>`;
- const audio=$('concert') as HTMLAudioElement,graph=$('notes') as HTMLCanvasElement,ctx=graph.getContext('2d')!;
- const options=host.querySelector('#tracks');
- let events:any[]=[],drawFrame=0;
+ const audio=$('concert') as HTMLAudioElement;
+ audio.src='data:audio/mpeg;base64,'+data.audio;
+ set('trackDetail',data.track.description);
+ const stop=noteGraph(audio,$('notes') as HTMLCanvasElement,data.track.notes);
  clearConcert=()=>{
-  audio.onplaying=audio.onseeked=audio.onloadedmetadata=null;
-  audio.pause();cancelAnimationFrame(drawFrame);
-  audio.removeAttribute('src');audio.load();host.replaceChildren()
- };
- const select=(i:number)=>{
-  audio.pause();cancelAnimationFrame(drawFrame);
-  const curr=tracks[i];audio.src='data:audio/mpeg;base64,'+curr.audio;audio.load();
-  audio.setAttribute('aria-label',curr.label);
-  set('trackDetail',curr.desc);
-  if(fromPrint){
-   let t=0;events=[];
-   for(const [ticks,...hz] of local.tracks[i].pitches){
-    hz.forEach((p:number,j:number)=>{if(p>0)events.push([t,ticks/60,69+12*Math.log2(p/440),j+1])});t+=ticks/60
-   }
-  }else events=data.track.notes;
-  draw();
-  options?.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)))
- };
- function draw(){
-  graph.setAttribute('aria-valuemax',String(Math.ceil(audio.duration||30)));graph.setAttribute('aria-valuenow',String(Math.floor(audio.currentTime||0)));
-  const w=graph.width,h=graph.height,len=audio.duration||Math.max(...events.map(e=>e[0]+e[1])),min=Math.min(...events.map(e=>e[2])),max=Math.max(...events.map(e=>e[2]));
-  ctx.clearRect(0,0,w,h);ctx.fillStyle='#d2d6d4';
-  for(let j=1;j<6;j++)ctx.fillRect(0,j*h/6,w,2);
-  ctx.fillRect(w/2,0,2,h);
-  for(const [t,n,m,v] of events){
-   ctx.fillStyle=v===1?'#1448c9':'#df4a2c';
-   ctx.fillRect(t/len*w,10+(h-30)*(max-m)/(max-min),Math.max(3,n/len*w-3),9)
-  }
-  ctx.fillStyle='#172043';ctx.fillRect(w*(audio.currentTime||0)/len,0,4,h);
+  stop();audio.pause();audio.removeAttribute('src');audio.load();host.replaceChildren()
  }
- if(options)for(const [i,tr] of tracks.entries()){
-  const b=document.createElement('button');b.textContent=tr.label;
-  b.onclick=()=>select(i);options.append(b)
- }
- select(0);
- const step=()=>{draw();if(!audio.paused)drawFrame=requestAnimationFrame(step)};
- audio.onplaying=()=>{cancelAnimationFrame(drawFrame);step()};audio.onseeked=audio.onloadedmetadata=draw;
- graph.onkeydown=e=>{
-  if(!audio.duration)return;
-  const move=({ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,Home:-audio.duration,End:audio.duration} as any)[e.key];
-  if(!move)return;
-  e.preventDefault();audio.currentTime=Math.max(0,Math.min(audio.duration,audio.currentTime+move))
- };
- graph.onclick=e=>{if(audio.duration)audio.currentTime=audio.duration*(e.clientX-graph.getBoundingClientRect().left)/graph.clientWidth}
 }

@@ -8,8 +8,8 @@
   "author": "Steven Martin",
   "status": "music",
   "permission": "catalog",
-  "description": "Readers struggled to scan a Macintosh music program in October’s MacUser. Two months later, the magazine printed it again.",
-  "trial": "All 184 musical values checked agree with the magazine’s tables. The whole Mac program has no independent disk match.",
+  "description": "Four printed strips hold two pieces of music for the Macintosh. In Bach’s Crab Canon, the program plays the notes backward halfway through.",
+  "trial": "We checked 184 musical values against the printed tables. A reader calibrated with our two-issue recovery reproduces the same file from October’s full-size image. We have no independent disk copy.",
   "programHashes": [
     "8c6fb67180b25e994871deaff74d9ac7cefa7b55b6ed261e3ee531f2b4bc5b40"
   ],
