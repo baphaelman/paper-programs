@@ -78,8 +78,11 @@ summary:hover{color:var(--blue)}
 .plateStage .printCode{position:relative}
 .sourceImage{width:min(78cqw,calc(100cqh * var(--shape,.75)));aspect-ratio:var(--shape,.75);flex:none;position:relative;box-shadow:1px 3px 7px #171c3330,0 1px 2px #171c3321;background:#fffffb}
 .sourceImage img{width:100%;height:100%;display:block}
-.sourceImage .boxMark{position:absolute;border:0;box-shadow:0 0 0 .65px #fff8d6,0 0 0 1.7px #e44822;outline-offset:4px}
-.sourceImage .boxMark.here{box-shadow:0 0 0 1px #faffde,0 0 0 3px #ef4522}
+.sourceImage .boxMark{position:absolute;border:0;box-shadow:0 0 0 .65px #fff8d6,0 0 0 1.7px var(--file-ink,#e44822);outline-offset:4px}
+.sourceImage .boxMark.here{box-shadow:0 0 0 1px #faffde,0 0 0 3px var(--file-ink,#ef4522)}
+.fileSpan{position:absolute;inset-inline:-4px;border-inline:3px solid;pointer-events:none}
+.raceLetter{position:absolute;outline:2px solid #ffb92f;box-shadow:0 0 0 3px #1a2034;pointer-events:none}
+.raceLetter:after{content:attr(data-letter);position:absolute;left:calc(100% + 4px);top:50%;transform:translateY(-50%);background:#ffb92f;color:#111a29;padding:2px 5px;font:700 14px/1.1 var(--mono)}
 .sourceImage .boxMark:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .barcodeSample{container-type:size;position:relative;flex:none;height:100%;max-width:18%;isolation:isolate;background:white;box-shadow:0 0 0 5px white,1px 3px 10px #1e283f52}
 .locator{height:7%;width:calc(100% + 10px);left:-5px;transform:translateY(-50%);border:2px solid var(--red);background:#faa03a44;position:absolute;pointer-events:none}
@@ -89,7 +92,7 @@ summary:hover{color:var(--blue)}
 .cutout>img{position:absolute;display:block;max-width:none!important;max-height:none!important;object-fit:fill}
 .showInk .sourceImage>img,.showInk .barcodeSample img{filter:grayscale(1) contrast(1.55)}
 .glass{position:relative;height:var(--glass-height);background:white;border-top:2px solid var(--red);overflow:hidden;touch-action:pan-y;cursor:ew-resize}
-.sample{position:absolute;inset:0;overflow:hidden}
+.sample{position:absolute;inset:0;overflow:hidden;container-type:size}
 .sample-image{position:absolute;width:100%;container-type:size}
 .largeRoll{position:absolute;width:95%;container-type:size;box-shadow:0 0 0 6px white}
 .plateStack{background:#fffeff;display:flex;justify-content:center;align-items:start;height:100%;padding:8px 13px;gap:9px;max-width:98%;box-shadow:1px 2px 8px #2522312a}
@@ -388,4 +391,39 @@ dialog.paperDialog #zoomView{max-height:none;background:none;min-height:400px;ov
  .drawActions{gap:5px}
  .drawActions select{width:74px;background-position:calc(100% - 4px) center}
  #panel .printerTools .tabs button{padding:5px 8px}
+}
+
+/* The letter itself is only one row high. A fixed-size pin leads the eye
+   to the measured center, including on the small full-page view. */
+.bytePin{position:absolute;width:0;height:0;z-index:3;--pin-size:22px;--label-x:0px;--label-y:-25px}
+.bytePin:after{content:"";position:absolute;left:0;top:0;translate:-50% -50%;width:6px;height:6px;border-radius:50%;background:#ffca32;box-shadow:0 0 0 1.5px #111b2b,0 0 0 3px white}
+.bytePin b{display:grid;place-items:center;position:absolute;left:var(--label-x);top:var(--label-y);translate:-50% -50%;width:var(--pin-size);height:var(--pin-size);border-radius:4px;background:var(--pin-bg,#ffcd4f);color:var(--pin-text,#11182d);font:600 calc(var(--pin-size) * .68)/1 var(--mono);box-shadow:0 0 0 1px #171f34,var(--pin-glow,0 1px 2px #0002)}
+.bytePin:before{content:"";position:absolute;left:-1px;bottom:0;height:calc(-1 * var(--label-y));width:2px;background:var(--pin-ring,#fbbb21);box-shadow:0 0 0 .8px #171f34}
+.bytePin[data-trace=E]:not(.horizontalPin){--label-y:21px}
+.bytePin[data-trace=E]:not(.horizontalPin):before{top:0;bottom:auto;height:var(--label-y)}
+.stripPhoto{container-type:inline-size}
+.horizontalPin{--label-y:calc(-6.3cqw - 14px);--pin-size:20px;cursor:pointer}
+.horizontalPin[data-trace=E]{--label-x:-7px}
+.horizontalPin[data-trace=R]{--label-x:3px}
+.pageMounted .pagePin{--label-y:-29px;--label-x:9px}
+.pageMounted .pagePin[data-trace=E]{--label-x:0px}
+.sourceImage .pagePin,.barcodeSample .stripPin{cursor:pointer;--pin-size:17px;--label-y:-20px}
+.sourceImage .pagePin[data-trace=E],.barcodeSample .stripPin[data-trace=E]{--label-y:15px}
+.sourceImage .pagePin:not(.current) b{background:#fff5cf}
+.sourceImage .pagePin:hover b,.magazine .pagePin:hover b,.sourceImage:has(.boxMark:first-of-type:focus-visible) [data-trace=E] b,.sourceImage:has(.boxMark:nth-of-type(2):focus-visible) [data-trace=R] b{color:white;background:#142f9c;box-shadow:0 0 0 3px #ffcf49}
+.barcodeSample .stripPin{--label-y:17px;--label-x:12px;pointer-events:none}
+.barcodeSample .stripPin:before{display:none}
+.barcodeSample .stripPin[data-trace=E]{--label-y:-16px}
+.magazine.hideLetters .bytePin{display:none}
+.magazine .bytePin{--pin-size:22px}
+.magazine .bytePin[data-trace=E]{--label-y:24px}
+@media(max-width:760px){
+ .pageMounted .pagePin,.magazine .pagePin{--pin-size:17px;--label-y:-19px;--label-x:6px}
+ .pageMounted .pagePin[data-trace=E],.magazine .pagePin[data-trace=E]{--label-y:12px}
+ .horizontalPin{--pin-size:18px}
+ .plate:not(.largePlate) .bytePin{--pin-size:13px}
+ .plate:not(.largePlate) .pagePin{--label-y:-12px}
+ .plate:not(.largePlate) .pagePin[data-trace=E]{--label-y:10px}
+ .plate:not(.largePlate) .bytePin:after{width:4px;height:4px;box-shadow:0 0 0 1px #171f34}
+ .plate:not(.largePlate) .stripPin{--label-x:6px}
 }

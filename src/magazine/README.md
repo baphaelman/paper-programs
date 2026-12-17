@@ -6,6 +6,13 @@
 
 The [May 1986 inCider clipping](https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20-%20Magazine%20Strips.pdf#page=28) has two barcodes. Robot Minefield fits in the first. Grand Prix starts below it and continues in the second, followed by Kentucky Derby. The directory for all three is in the first strip. The number 28 refers to the anthology PDF.
 
+| Strip | Header and directory | Robot Minefield | Grand Prix | Kentucky Derby |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 78 bytes | 1,941 bytes | 1,214 bytes | |
+| 2 | 16 bytes | | 598 bytes | 2,616 bytes |
+
+The split falls inside the word OVER on line 550 of Grand Prix. The E occupies the first byte of data row 809 on strip 1. The R occupies the first byte of row 5 on strip 2, after the header. The printed alignment bands precede the numbered rows. The [visual guide](passage.ts) gives fractions of the measured crops. The [front page](https://baphaelman.github.io/paper-programs/#home/incider) shows both letters’ original cells and both complete strips from the same image. Selecting a game opens the active section. Boundaries are approximate at the scale of a full strip because two programs can share a row.
+
 The [page viewer](../print/README.md) checks the requested archive range, decodes its image layers and combines the ink and paper. The reader samples that grayscale image at 2,318 × 3,288 before any display resizing. [Geometry](geometry.json) holds two measured grids, packet lengths and fingerprints. There are no cell values, program bodies or scans in the table.
 
 The [sampler](../sampler/README.md) turns the brightness differences between cell pairs into bits. The reader checks each strip’s length, sequence, continuation flag, identifier, checksum and SHA-256. A wrong reading passed the original one-byte checksum during testing. The stronger checks matter even when the first program seems intact.

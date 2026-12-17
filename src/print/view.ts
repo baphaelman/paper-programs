@@ -1,4 +1,5 @@
-import {data,escape as esc,$,local} from '../settings';
+import {data,escape as esc,$,local,entries} from '../settings';
+import {fileBands,focusPoint,issueKey,join,letterPin,stripColor} from '../magazine/passage';
 import {icon} from '../icons';
 import {printInfo,refs,fetchPrinting,stored,localPages,ownPage} from './sources';
 import {readable} from '../museum/capabilities';
@@ -84,9 +85,12 @@ function hintSource(r:any,n:number){
  const s=printInfo(r,n);
  return s?s.host+' · '+s.mb+' MB':'';
 }
-export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,pageChanged?:(index:number,pending:number)=>void,loaded?:(file?:Blob)=>void|Promise<void>,failed?:(msg:string)=>void,started?:(host:string)=>void}={}){
- const initial=getPages(r),temp=fallback(r),saved=stored(r);
- let i=saved?.index||0,current=saved||temp,which=0,mode='page',pos=38;
+export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,firstStrip?:number,pageChanged?:(index:number,pending:number)=>void,loaded?:(file?:Blob)=>void|Promise<void>,failed?:(msg:string)=>void,started?:(host:string)=>void}={}){
+ // The private emulator still runs its own disk. For the three games its
+ // old reduced display strips lack enough rows to point at one letter.
+ const precise=printInfo(r)?.key===issueKey&&printInfo(r)?.embedded;
+ const initial=precise?undefined:getPages(r),temp=fallback(r),saved=stored(r);
+ let i=saved?.index||0,current=precise&&!saved?.sequence?undefined:saved||temp,which=opts.firstStrip||0,mode='page',pos=38;
  let abort:AbortController|undefined;
  let loading=false,dead=false,message='',request=0,pending=-1;
  const total=pagesOf(r);
@@ -94,6 +98,25 @@ export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,pageCha
  let expanded=false;
 
  const mounts=[root];
+ const number=(n=which)=>current?.sequence?.[n]??n+1;
+ const parts=(n=which)=>current&&!current.isOwner&&current.sequence?fileBands(refs(r)[i]?.key,number(n),r.id):undefined;
+ const portion=(n=which)=>parts(n)?.find(part=>part.id===r.id);
+ function aim(n:number){
+  which=n;
+  const part=portion();
+  pos=part?focusPoint(part,number()):38
+ }
+ aim(which);
+ function identify(){
+  const digit=number();
+  const part=parts()?.find(p=>p.start<=pos/100&&pos/100<=p.end);
+  if(!part)return 'Strip '+digit+' · '+(pos<3?'Start marks':pos>99.6?'End of strip':'Outside this program');
+  if(part.id==='grand-prix'&&r.id===part.id&&Math.abs(pos-focusPoint(part,digit))<.06){
+   return digit===1?'The box marks the E in OVER. Strip 2 holds the R.':'The box marks the R that finishes OVER from strip 1.'
+  }
+  const title=entries.find(row=>row.id===part.id)?.title||'BLOCK';
+  return 'Strip '+digit+' · '+title+(part.id==='grand-prix'?(digit===1?' begins here.':' continues here.'):'')
+ }
  function label(){
   const names=r.printings||[],item=names.length===total?names[i]:refs(r)[i]?.key==='magazine-36'?names.at(-1):names[0];
   if(r.id==='star-catch')return 'Star Catch · Game strip';
@@ -107,6 +130,7 @@ export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,pageCha
   if(!current)return 'Open the full scan to see the barcode in place.';
   if(current.drawn)return external(r)?'Redrawn from the file. Original at '+hintSource(r,0)+'.':current.caption;
   if(current.isCover)return 'The strip on the right contains the game. Move the slider to explore its dots.';
+  if(portion())return identify();
   if(mode==='strip')return current.strips?.length&&!current.manual?'The scan follows the printed rows, turned upright.':'Use the slider to move along the enlarged strip.';
   if(mode==='clean')return current.remote?'A high-contrast view of the same scan.':'Color and paper shading are reduced so the black ink is easier to see.';
   return 'Move the slider to explore the highlighted barcode.'
@@ -123,6 +147,15 @@ export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,pageCha
   if(big){enlarge.hidden=true;host.classList.add('largePlate')}else enlarge.onclick=zoom;
   const slider=host.querySelector('input')!;
   slider.oninput=()=>{pos=+slider.value;for(const el of mounts)move(el)};
+  slider.onkeydown=ev=>{
+   if(!portion()||!['ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].includes(ev.key)||ev.altKey||ev.metaKey||ev.ctrlKey)return;
+   // The decimal step keeps a measured letter centered. An arrow still
+   // travels one percent per press, or about one row with Shift.
+   ev.preventDefault();
+   const sign=ev.key==='ArrowRight'||ev.key==='ArrowUp'?1:-1;
+   pos=Math.max(0,Math.min(100,pos+sign*(ev.shiftKey ? .12 : 1)));
+   for(const el of mounts)move(el)
+  };
   const glass=host.querySelector('.glass') as HTMLElement;
   const track=(evt:PointerEvent)=>{
    const box=glass.getBoundingClientRect();pos=Math.round(Math.min(1,Math.max(0,(evt.clientX-box.left)/box.width))*100);
@@ -161,7 +194,7 @@ export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,pageCha
   if(dead||n===pending)return;
   // A new issue selection supersedes a slow request for the other printing.
   if(loading)abort?.abort();
-  if(initial){i=n;current=initial[n];which=0;mode='page';pos=38;sync();return}
+  if(initial){i=n;current=initial[n];aim(0);mode='page';sync();return}
   const info=printInfo(r,n);if(!info)return;
   opts.started?.(info.host);pending=n;loading=true;message='';const id=++request;
   const controller=new AbortController();abort=controller;
@@ -171,7 +204,7 @@ export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,pageCha
     const view=await fetchPrinting(r,n,controller.signal);
     if(dead||id!==request)return;
     if(controller.signal.aborted)throw Error('Cancelled');
-    i=n;current=view;which=0;mode='page';pos=38;sync();
+    i=n;current=view;aim(n===0?opts.firstStrip||0:0);mode='page';sync();
     if(n===0&&readable(r)){
      if(view.file)await opts.loaded?.(view.file);
      else opts.failed?.('These strips did not pass verification. You can still explore the page or use your own copy.')
@@ -190,30 +223,50 @@ export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,pageCha
  }
  function shift(delta:number){
   const n=cropsFor(current).length;
-  which=(which+delta+n)%n;
+  aim((which+delta+n)%n);
   sync()
  }
  function stepper(host:HTMLElement,key:string,n:number,count:number,go:(x:number)=>void){
   const parent=host.querySelector('.'+key+'Steps') as HTMLElement;parent.replaceChildren();
   if(count===1){
-    parent.textContent=key==='strip'?'1 strip':'';return
+    parent.textContent=key==='strip'?(portion()?'Strip '+number()+(refs(r)[i]?.key===issueKey?' of 2':''):'1 strip'):'';return
   }
   if(!count)return;
   const back=button(icon('prev'),()=>go(-1),'source-icon'),next=button(icon('next'),()=>go(1),'source-icon');
   back.setAttribute('aria-label','Previous '+key);next.setAttribute('aria-label','Next '+key);
-  const value=document.createElement('span');value.textContent=(key==='page'?'Page ':'Strip ')+(n+1)+' / '+count;
+  const value=document.createElement('span');
+  value.textContent=key==='strip'&&current?.sequence?.[0]>1?'Strip '+number():(key==='page'?'Page ':'Strip ')+(n+1)+' / '+count;
   parent.append(back,value,next)
  }
  function move(host:HTMLElement){
   const slider=host.querySelector('input')!;
+  slider.step=portion()?'.01':'1';
   slider.value=String(pos);
   if(!current)return;
+  if(portion()){
+   slider.setAttribute('aria-valuetext',identify());
+   host.querySelector('.plateNote')!.textContent=caption()
+  }else slider.removeAttribute('aria-valuetext');
   const mark=host.querySelector<HTMLElement>('.locator');
   if(mark)mark.style.top=pos+'%';
   const section=host.querySelector<HTMLElement>('.sample-image');
-  if(section){section.style.top=pos+'%';section.style.transform='translateY(-'+pos+'%)'}
+  if(section){
+   section.style.top='0';
+   section.style.transform='translateY(clamp(calc(100cqh - 100%), calc(50cqh - '+pos+'%), 0px))'
+  }
   const large=host.querySelector<HTMLElement>('.largeRoll');
-  if(large){large.style.transform='translateY(-'+pos+'%)';large.style.top=pos+'%'}
+  if(large){
+   large.style.top='0';
+   large.style.transform='translateY(clamp(calc(100cqh - 100%), calc(50cqh - '+pos+'%), 0px))'
+  }
+ }
+ function markLetter(host:HTMLElement){
+  if(r.id!=='grand-prix'||!portion())return;
+  const {name,x,y,width,height}=join[which];
+  const tag=document.createElement('span');tag.className='raceLetter';
+  tag.dataset.letter=name;
+  Object.assign(tag.style,{left:x*100+'%',top:y*100+'%',width:width*100+'%',height:height*100+'%'});
+  host.append(tag)
  }
  function render(host:HTMLElement){
   const big=host!==root;
@@ -259,7 +312,7 @@ export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,pageCha
   }else{
    if(mode==='strip'&&choice){
     const shell=document.createElement('div');shell.className='largeRoll';shell.style.aspectRatio=String(choice.ratio);
-    cutout(shell,choice,true);stage.append(shell)
+    cutout(shell,choice,true);markLetter(shell);stage.append(shell)
    }else if(current.isCover)stage.append(cover());
    else if(current.drawn){
     const roll=document.createElement('div');roll.className='plateStack';
@@ -276,19 +329,38 @@ export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,pageCha
     const original=graphic(mode==='clean'?current.clean:current.original,'Scanned page from '+label());
     page.append(original);
     for(const [j,[x,y,w,h]] of (current.boxes||[]).entries()){
-      const marker=button('',()=>{which=j;sync()},'boxMark'+(which===j?' here':''));
-      marker.setAttribute('aria-label','Inspect strip '+(j+1));marker.setAttribute('aria-pressed',String(which===j));
-      Object.assign(marker.style,{left:x*100+'%',top:y*100+'%',width:w*100+'%',height:h*100+'%'});page.append(marker)
+      const part=portion(j),from=part?.start??0,to=part?.end??1;
+      const marker=button('',()=>{aim(j);sync()},'boxMark'+(which===j?' here':''));
+      if(part)marker.style.setProperty('--file-ink',stripColor(r.id));
+      marker.setAttribute('aria-label','Inspect strip '+number(j)+(part?' · '+r.title+(part.id==='grand-prix'?' · '+join[j].name:''):''));marker.setAttribute('aria-pressed',String(which===j));
+      const top=current.rotations?.[j]===180?1-to:from;
+      Object.assign(marker.style,{left:x*100+'%',top:(y+h*top)*100+'%',width:w*100+'%',height:h*(to-from)*100+'%'});page.append(marker)
+    }
+    if(r.id==='grand-prix'&&portion()){
+     for(const j of [0,1]){
+      const pin=letterPin(j,'page');
+      pin.classList.toggle('current',j===which);
+      pin.onclick=ev=>{ev.stopPropagation();aim(j);sync()};
+      page.append(pin)
+     }
     }
     const fit=()=>{if(original.naturalWidth)page.style.setProperty('--shape',String(original.naturalWidth/original.naturalHeight))};
     original.onload=fit;if(original.complete)fit();
     stage.append(page);
     if(choice){
-     const stripe=document.createElement('div');stripe.className='barcodeSample';cutout(stripe,choice);stage.append(stripe)
+     const stripe=document.createElement('div');stripe.className='barcodeSample';cutout(stripe,choice);
+     const part=portion();
+     if(part){
+      const region=document.createElement('span');region.className='fileSpan';
+      Object.assign(region.style,{top:part.start*100+'%',height:(part.end-part.start)*100+'%',color:stripColor(r.id)});
+      stripe.append(region)
+     }
+     if(r.id==='grand-prix'&&part)stripe.append(letterPin(which,'strip'));
+     stage.append(stripe)
     }
    }
    if(choice){
-    const image=document.createElement('div');image.className='sample-image';image.style.aspectRatio=String(choice.ratio);cutout(image,choice,true);sample.append(image);
+    const image=document.createElement('div');image.className='sample-image';image.style.aspectRatio=String(choice.ratio);cutout(image,choice,true);markLetter(image);sample.append(image);
     const target=stage.querySelector('.barcodeSample,.chosen,.printCode');if(target){
      const mark=document.createElement('span');mark.className='locator';target.append(mark)
     }
@@ -316,7 +388,7 @@ export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,pageCha
   load,
   add:async(file:Blob,index:number,calibrated=false)=>{
     const item=await ownPage(r,file,index,calibrated);
-    if(!dead){current=item;i=index;mode='page';which=0;message='';sync()}
+    if(!dead){current=item;i=index;mode='page';aim(0);message='';sync()}
     return item
   },
   zoom

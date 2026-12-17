@@ -33,18 +33,17 @@
  <div class="welcome">
   <div class="over"><i></i> The printed software archive</div>
   <h1>Software <em>in print.</em></h1>
-  <p>In the 1980s, magazines printed entire programs as barcodes. See the original pages and run the software readers scanned from them.</p>
+  <p>In the 1980s, magazines printed whole computer programs as barcodes. Readers laid a scanner on the page. Today you can browse the original pages and run dozens of those programs in your browser.</p>
   <div class="actions"><a class="cta" id="browseCollection" href="#collection/all">Browse <span id="count"></span> programs</a><a class="link" id="browsePicks" href="#collection/picks">Curator’s picks</a></div>
  </div>
- <div id="stripFeature"></div>
+ <div id="stripFeature" aria-label="Featured magazine pages"></div>
 </header>
+<section id="issueFeature" aria-labelledby="issueTitle"></section>
 <section aria-labelledby="frontTitle" class="frontGallery">
  <div class="frontHeading"><h2 id="frontTitle">Try an original</h2><a class="link" id="runAll" href="#collection/play"></a></div>
- <div id="frontDisplay" class="previewBar"></div>
  <div class="highlights" id="highlights"></div>
 </section>
 <section id="returnVisit" hidden></section>
-<div id="issueFeature"></div>
 <div class="invitation"><div><h2>Seen a strip in the wild?</h2><p>A magazine title and page number can be enough to help us find it.</p></div><a href="#help" class="cta dark">Contribute <svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
 </section>
 <section class="page inner" id="collection" hidden>
@@ -169,7 +168,7 @@
      </div>
      <div id="inkRequest">
       <span id="inkNotice" role="status">Nibble Mac · May/June 1986</span>
-      <button id="inkLoad" class="cta" aria-describedby="inkSource">Load page 25</button>
+      <button id="inkLoad" hidden class="cta" aria-describedby="inkSource">Retry scan</button>
      </div>
     </div>
     <div class="inkTools">

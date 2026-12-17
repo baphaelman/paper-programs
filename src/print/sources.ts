@@ -110,8 +110,8 @@ async function archiveImage(info:any,signal:AbortSignal){
  const img=await loadArchiveImage(info,signal);
  return {width:img.naturalWidth,height:img.naturalHeight,original:img.src,clean:img.src,remote:true}
 }
-// Only populated by an explicit request for previews. Retaining a few
-// verified ranges lets a visitor open an exhibit without a second download.
+// Retain the source bytes of a requested group or the visible inCider
+// example. Neither operation runs the programs in the photograph.
 const ranges=new Map<string,Uint8Array>();
 export function retainedRange(key:string){
  const body=ranges.get(key);
@@ -130,6 +130,24 @@ function retain(key:string,body:Uint8Array){
 export function localThumbnail(r:any):string|undefined{
  const key=refs(r)[0]?.key;
  return local?.thumbs?.[key]||localPages(r)?.[0]?.thumb
+}
+// The feature and a fast click on one of its games share this request.
+// A photograph is sufficient for the story. The player separately reads
+// and verifies the files before it can start a game.
+let clipping:Promise<Uint8Array>|undefined;
+export async function featureSheet(r:any){
+ const info=printInfo(r);
+ if(info?.key!=='magazine-28')throw Error('Unexpected magazine page');
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),25000);
+ try{
+  const previous=ranges.get(info.key);
+  clipping??=info.embedded?Promise.resolve(bytes(local.scans[info.key])):
+   previous?Promise.resolve(previous):fetchVerified(info,controller.signal);
+  const raw=await clipping;
+  if(!info.embedded)retain(info.key,raw);
+  const page=await renderMagazine(raw,info);
+  return grayCanvas(page)
+ }finally{clipping=undefined;clearTimeout(timeout)}
 }
 // Read only a thumbnail of the primary printing. No optical reader,
 // program, input, play history or personal file is involved in a batch.
@@ -166,7 +184,9 @@ export async function fetchPrinting(r:any,n:number,signal:AbortSignal){
  if(!photo){
   if(info.jpeg)photo=await archiveImage(info,signal);
   else{
-   const body=info.embedded?bytes(local.scans[info.key]):ranges.get(info.key)??await fetchVerified(info,signal);
+   const shared=info.key==='magazine-28'?clipping:undefined;
+   const body=info.embedded?bytes(local.scans[info.key]):ranges.get(info.key)??await (shared??fetchVerified(info,signal));
+   if(signal.aborted)throw Error('Cancelled');
    if(info.embedded&&(body.length!==info.length||await sha(body)!==info.sha256))throw Error('Different local page.');
    if(info.source==='sampler'){
     const file=new Blob([body],{type:'image/jpeg'});

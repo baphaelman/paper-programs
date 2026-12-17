@@ -1,7 +1,7 @@
 import {$,show,set,data,local,entries,escape as e,repo,download,bytes} from '../settings';
 import {concert,pcDemo,runTitle,readBasic,savedTitle} from './play';
 import {artwork} from '../art';
-import {previews,thumb,previewLabel} from './previews';
+import {previews,thumb,previewLabel,displayOutput} from './previews';
 import {supports,readable} from './capabilities';
 import {availableMagazine} from '../magazine/index';
 import {isLesson} from '../lessons/index';
@@ -72,23 +72,8 @@ function frontGallery(){
    <h3>${e(r.title)}${icon('right')}</h3><p>${intro}</p>
    <span class="featureHost"><b>${action}</b>${e(origin(r))}</span></a>${star(r)}${heart(r)}</article>`
  }).join('');
- previews('frontDisplay','highlights',firstLook);
- const utility=find('red2blue'),p=first(utility);
- $('stripFeature').innerHTML=`<a class="specimen" data-open="${utility.id}" href="${jump(utility)}">
-  <span class="specimenTop"><span>${e(p.publication)} · ${e(p.printed)} · p. ${e(p.page)}</span><span>${data.facsimiles.red2blue.bytes} bytes</span></span>
-  <span class="inkStrip"><img src="${data.facsimiles.red2blue.strips[0].uri}" alt="Barcode redrawn from the recovered Red to Blue strip"></span>
-  <span class="specimenName"><b>Red to Blue</b>${icon('right')}<span>Reconstructed strip</span></span>
-  <small>${e(origin(utility).replace('Scan from ',''))}</small></a>`;
- const trio=['robot-minefield','grand-prix','kentucky-derby'].map(find);
- $('issueFeature').innerHTML=`<section class="sharedIssue">
-  <div class="issueIntro"><div class="over">inCider · May 1986</div>
-   <h2>Three games on one page</h2>
-   <p>One strip held all of Robot Minefield and the start of Grand Prix. The second finished the race and still had room for Kentucky Derby.</p></div>
-  <div>${trio.map(r=>`<a data-open="${r.id}" href="${jump(r)}">
-    <span>${artwork(r.id,r.category)}</span><div><b>${e(r.title)}</b>
-    <small>${e(origin(r))}</small></div>${icon('right')}</a>`).join('')}</div>
- </section>`;
- if(local)$('issueFeature').insertAdjacentHTML('beforebegin','<div class="callout localBar"><b>Personal collection</b> · '+entries.filter(r=>r.platform==='Apple II'&&playable(r)).length+' Apple II programs and both magazine performances stored offline. <a href="#collection">Open your collection '+icon('right')+'</a></div>');
+ for(const r of firstLook)displayOutput($('highlights'),r);
+ if(local)$('returnVisit').insertAdjacentHTML('afterend','<div class="callout localBar"><b>Personal collection</b> · '+entries.filter(r=>r.platform==='Apple II'&&playable(r)).length+' Apple II programs and both magazine performances stored offline. <a href="#collection">Open your collection '+icon('right')+'</a></div>');
 }
 export function library(){
  frontGallery();
@@ -162,11 +147,11 @@ export function list(subset?:string){
  }
 }
 const shortDated=(d:any)=>d.label.includes('copyright')?'© '+d.year:d.label==='Author release'?'Released '+d.year:d.label==='Program date'||d.label==='Author credit'?'Program · '+d.year:d.label+' · '+d.year;
-function head(r:any){
+function head(r:any,back:string){
  const p=first(r),by=r.author?[r.author]:[];
  if(r.dated)by.push(shortDated(r.dated));
  by.push((r.id==='pennants'?'Made in 2026':p.publication+(p.printed?' · '+p.printed:'')+(p.page?' · '+pageLabel(p):'')));
- return `<div class="trail"><a class="link" href="${r===pennants?'#extras':'#collection'}">${icon('left')} ${r===pennants?'Modern examples':'Collection'}</a><span class="mono">${e(r.platform)} / ${e(r.category)}</span>${r.id==='pennants'?'':galleryControls(r)}</div>
+ return `<div class="trail"><a class="link" href="${r===pennants?'#extras':'#'+back}">${icon('left')} ${r===pennants?'Modern examples':back==='home/incider'?'Two strips':back==='home'?'Home':'Collection'}</a><span class="mono">${e(r.platform)} / ${e(r.category)}</span>${r.id==='pennants'?'':galleryControls(r)}</div>
  <header class="exhibitHead"><div><h1>${e(r.title)}</h1><div class="factsLine">${by.map(k=>'<span>'+e(k)+'</span>').join('')}</div></div>
  <p>${e(r.description)}</p></header>`
 }
@@ -252,9 +237,9 @@ function ownFile(r:any){
 }
 export const pennants={id:'pennants',platform:'Apple II',category:'Example',title:'Paper Pennants',author:'Paper Programs',description:'Type a word and watch a short BASIC program turn it into a string of flags.',source:'2026',printings:[{publication:'Original example',printed:'2026'}]};
 let generation=0;
-export function record(r:any,direct=false){
+export function record(r:any,direct=false,firstStrip=0,back='collection'){
  const token=++generation,live=()=>token===generation&&!$('record').hidden;
- $('programHeader').innerHTML=head(r);$('facts').innerHTML=credits(r);openExhibit(r);
+ $('programHeader').innerHTML=head(r,back);$('facts').innerHTML=credits(r);openExhibit(r);
  show('play',false);show('work',true);
  const canPlay=supports(r)&&!inPlayer(r);
  const start=(focus=false)=>{
@@ -281,7 +266,7 @@ export function record(r:any,direct=false){
   catch{progress('Could not verify the program. The printed page is still available.')}
  }
  const view=mountSource($('printView'),r,{
-   direct,loaded:startFile,failed:progress,
+   direct,firstStrip,loaded:startFile,failed:progress,
    pageChanged:r.status==='music'?(index,loading)=>{
     panel.querySelectorAll<HTMLButtonElement>('button[data-issue]').forEach((b,i)=>{
      b.setAttribute('aria-pressed',String(i===index));

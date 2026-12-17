@@ -1,6 +1,8 @@
 import {$,set,data,local,show} from '../settings';
 import {loadArchiveImage} from '../print/sources';
 import {icon} from '../icons';
+import {whenVisible} from './visible';
+import {letterPin} from '../magazine/passage';
 const modal=$('zoom') as HTMLDialogElement,holder=$('zoomView');
 function controls(){
  holder.scrollTo(0,0);holder.classList.remove('enlarged');
@@ -14,6 +16,26 @@ holder.tabIndex=0;holder.setAttribute('role','region');holder.setAttribute('aria
 window.addEventListener('resize',()=>{if(modal.open)size()})
 $('closeZoom').onclick=()=>modal.close();
 modal.addEventListener('close',()=>{holder.replaceChildren();$('zoomEnd').replaceChildren();$('zoomControls').replaceChildren()});
+export function showClipping(photo:string){
+ set('zoomName','inCider · May 1986');
+ set('zoomNote','The two black dots line up the reader. The long strips on the right carry all three games.');
+ const wrap=document.createElement('div'),image=new Image();
+ image.src=photo;image.alt='Reader instructions, a software advertisement and two Apple II program strips';
+ wrap.className='magazine';wrap.append(image,letterPin(0,'page'),letterPin(1,'page'));holder.replaceChildren(wrap);
+ const zoom=document.createElement('button');zoom.className='secondary';zoom.textContent='Zoom in';
+ zoom.onclick=()=>{
+  const expanded=holder.classList.toggle('enlarged');
+  zoom.textContent=expanded?'Fit page':'Zoom in';
+  holder.scrollTo(expanded?holder.scrollWidth:0,0);
+  holder.focus({preventScroll:true})
+ };
+ const pins=document.createElement('button');pins.className='secondary';pins.textContent='Hide letters';
+ pins.onclick=()=>{
+  const hidden=wrap.classList.toggle('hideLetters');
+  pins.textContent=hidden?'Show letters':'Hide letters'
+ };
+ $('zoomEnd').append(zoom,pins);controls()
+}
 export function inspect(){
  const copy=$('sheet').cloneNode(true) as HTMLElement;
  copy.removeAttribute('id');copy.querySelector('img')!.removeAttribute('id');
@@ -53,7 +75,7 @@ export function inkExample(){
  const splits=[...document.querySelectorAll<HTMLButtonElement>('[data-ink-split]')];
  const images=new Map<number,HTMLImageElement[]>();
  let active=0,zoom=false,pending:AbortController|undefined;
- set('inkSource',saved?'Nibble Mac · May/June 1986 · Stored locally':'Load a scan from archive.org · About 0.8 MB per page');
+ set('inkSource','Nibble Mac · May/June 1986 · '+(saved?'Stored locally':'Scans from archive.org'));
  $('inkDivider').innerHTML=icon('prev')+icon('next');
  function result(id:string,label:string,passed:number[]){
   const row=$(id);
@@ -71,7 +93,7 @@ export function inkExample(){
   const link='<a href="'+issue+'.pdf#page='+(item.leaf+1)+'" target="_blank" rel="noreferrer">magazine PDF</a>';
   const page='<a href="https://archive.org/details/nibble-mac-may-june-1986/page/n'+item.leaf+'/mode/1up" target="_blank" rel="noreferrer">page '+item.page+'</a>';
   $('inkTest').innerHTML='We tested '+page+' of the '+link+'. '+
-   (saved?'The picture uses the same scan.':'On the compressed web image shown here, only '+item.webRed+' of 5 strips passed with the red filter.')
+   (saved?'The picture uses the same scan.':'In the web image here, '+item.webRed+' of 5 strips passed with the same red filter.')
  }
  function draw(){
   const value=Number(slider.value);
@@ -98,7 +120,7 @@ export function inkExample(){
  function resetRequest(){
   display(false);
   set('inkNotice','Nibble Mac · May/June 1986');
-  load.disabled=false;set('inkLoad','Load page '+cases[active].page)
+  load.hidden=true
  }
  function leave(){
   if(!pending)return;
@@ -114,7 +136,7 @@ export function inkExample(){
    let pair=images.get(index);
    if(!pair){
     display(false);set('inkNotice','Nibble Mac · May/June 1986');
-    load.disabled=true;set('inkLoad','Loading page '+item.page+'…');
+    load.hidden=true;set('inkNotice','Opening page '+item.page+'…');
     const scan=saved?new Image():await loadArchiveImage({
      jpeg:issue+'/page/n'+item.leaf+'_w1600.jpg',width:item.width,height:2500
     },controller.signal);
@@ -132,7 +154,7 @@ export function inkExample(){
   }catch{
    if(pending!==controller)return;
    display(false);set('inkNotice','The scan could not be loaded.');
-   load.disabled=false;set('inkLoad','Retry page '+item.page)
+   load.hidden=false;set('inkLoad','Retry page '+item.page)
   }finally{
    clearTimeout(timeout);
    if(pending===controller)pending=undefined
@@ -148,5 +170,6 @@ export function inkExample(){
   if(focus&&!$('inkImages').hidden&&document.activeElement===document.body)slider.focus({preventScroll:true})
  };
  identify();resetRequest();
- return {open(){if(saved&&!images.has(active))void select(active)},leave}
+ const watch=whenVisible(box,()=>{if(!images.has(active))void select(active)});
+ return {open:watch.open,leave(){watch.close();leave()}}
 }

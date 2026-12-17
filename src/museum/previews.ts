@@ -3,164 +3,125 @@ import {artwork} from '../art';
 import {firstScreen,type Output} from './first-screen';
 import {readable} from './capabilities';
 import {localThumbnail,printInfo,previewPrinting,previewFiles,retainedRange} from '../print/sources';
+import {icon} from '../icons';
 
-type Mode='output'|'page'|'both'|'illustrated'|'art';
-type Picture={kind:string,html:string};
-type Group={mode:Mode,stop:()=>void};
-const groups=new Map<string,Group>();
+type Picture={label:string,html:string};
 const cached=new Map<string,string>();
 const firstFrames=new Map<string,Output>();
 const sample=(r:any)=>data.outputs[r.id]??local?.outputs?.[r.id]??firstFrames.get(r.id);
-const names:Record<string,string>={screen:'Screen',text:'Screen',paper:'Sample print',notes:'Pitch chart',page:'Scan',art:'Illustration'};
-const picture=(kind:string,src:string,alt:string):Picture=>({
- kind,html:`<span class="previewPhoto ${kind==='page'?'scanPhoto':kind}"><img referrerpolicy="no-referrer" alt="${e(alt)}" src="${e(src)}"></span>`
+const names:Record<string,string>={screen:'Screen',text:'Screen',paper:'Sample print',notes:'Pitch chart'};
+const picture=(kind:string,src:string,label:string,alt:string):Picture=>({
+ label,html:`<span class="previewPhoto ${kind}"><img referrerpolicy="no-referrer" alt="${e(alt)}" src="${e(src)}"></span>`
 });
 function drawing(r:any):Picture{
- return {kind:'art',html:'<span class="previewPhoto art" role="img" aria-label="Modern illustration">'+artwork(r.id,r.category)+'</span>'}
+ return {label:'Illustration',html:'<span class="previewPhoto art" role="img" aria-label="Modern illustration">'+artwork(r.id,r.category)+'</span>'}
 }
 function output(r:any):Picture|undefined{
  const image=sample(r);
- const kind=image?.kind==='screen'&&r.player!=='graphics'?'text':image?.kind;
- if(r.id==='love'&&kind==='paper')return picture(kind,image.uri,'Love run with the message printed on page 60. The gaps in the text spell LOVE.');
- return image&&picture(kind,image.uri,names[kind]+' from a sample run of '+r.title)
+ if(!image)return;
+ const kind=image.kind==='screen'&&r.player!=='graphics'?'text':image.kind;
+ if(r.id==='love'&&kind==='paper')return picture(kind,image.uri,'Page example','Love run with the message printed on page 60. The gaps in the text spell LOVE.');
+ return picture(kind,image.uri,names[kind],names[kind]+' from a sample run of '+r.title)
 }
 function page(r:any,url:string):Picture{
  const p=r.printings[0];
- return picture('page',url,'Scanned page from '+p.publication+', '+p.printed)
-}
-function selected(r:any,mode:Mode,scan?:string){
- const result=output(r);
- if(mode==='art')return [drawing(r)];
- if(mode==='illustrated')return scan?[page(r,scan),drawing(r)]:[drawing(r)];
- if(mode==='output')return [result??drawing(r)];
- if(!scan)return [result??drawing(r)];
- return mode==='page'?[page(r,scan)]:[page(r,scan),result??drawing(r)]
+ return picture('scanPhoto',url,'Scan','Scanned page from '+p.publication+', '+p.printed)
 }
 export function thumb(r:any){
  return '<span class="previewWindow" data-preview-id="'+r.id+'"></span>'
 }
 export const previewLabel='<span class="mediaKind"></span>';
 
-export function stopPreviews(){
- for(const group of groups.values())group.stop()
+function card(root:HTMLElement,r:any){
+ const box=root.querySelector<HTMLElement>('[data-preview-id="'+r.id+'"]')!;
+ const label=box.closest('[data-open]')!.querySelector<HTMLElement>('.mediaKind')!;
+ return (src?:string,status='')=>{
+  const result=output(r);
+  const views=src?result?[page(r,src),result]:[page(r,src)]:[result??drawing(r)];
+  const tag=views.map(v=>v.label).join(' + ');
+  if(box.dataset.showing!==tag){
+   box.innerHTML=views.map(v=>v.html).join('');
+   box.dataset.showing=tag;box.classList.toggle('paired',views.length===2)
+  }
+  label.textContent=status||tag
+ }
 }
+export function displayOutput(root:HTMLElement,r:any){card(root,r)()}
 
-// Rendering a list (including search, sorting and history) never initiates a
-// scan request. Only the two labelled view buttons below can start a batch.
+let cancel:(()=>void)|undefined,localPagesShown=true;
+export function stopPreviews(){cancel?.();cancel=undefined}
+
+// Looking at a page only fetches its image. Reading the strips is a separate
+// action on images already on hand. Neither path starts a visitor's session.
 export function previews(toolbar:string,region:string,records:any[]){
  const bar=$(toolbar),root=$(region);
- const previous=groups.get(toolbar);previous?.stop();
+ stopPreviews();
  bar.hidden=!records.length;
- if(!records.length){groups.delete(toolbar);return}
+ if(!records.length)return;
  const unique=new Map<string,any>(),urls=new Map<string,string>();
  const needsReader=new Set(records.filter(r=>!sample(r)&&readable(r)).map(r=>printInfo(r).key));
  const nodes=records.map(r=>{
-  const info=printInfo(r),key=info.key;
+  const key=printInfo(r).key;
   unique.set(key,r);
-  // An earlier group might have shown a different program on this
-  // page. An expired range needs fresh consent before another optical read.
   const uri=localThumbnail(r)??(needsReader.has(key)&&!retainedRange(key)?undefined:cached.get(key));
   if(uri)urls.set(key,uri);
-  const box=root.querySelector<HTMLElement>('[data-preview-id="'+r.id+'"]')!;
-  const label=box.closest('[data-open]')!.querySelector<HTMLElement>('.mediaKind')!;
-  return {r,key,box,label}
+  return {r,key,paint:card(root,r)}
  });
  const allLocal=records.every(r=>!!localThumbnail(r));
- const anyOutput=records.some(sample);
- const count=unique.size;
  const missing=()=>[...unique.entries()].filter(([key])=>!urls.has(key));
- const mode=previous?.mode;
- const needPages=(m?:Mode)=>m==='page'||m==='both'||m==='illustrated';
- const ready=missing().length===0;
- const hasPrograms=records.some(r=>sample(r)||readable(r));
- const initial:Mode=mode&&(!needPages(mode)||ready)&&(mode!=='output'||anyOutput)&&(mode!=='both'||hasPrograms)?mode:
-  allLocal?hasPrograms?'both':'illustrated':anyOutput?'output':'art';
- const errors=new Set<string>(),attempted=new Set<string>();
- const canRead=(r:any)=>!sample(r)&&readable(r)&&!attempted.has(r.id);
- let queue:AbortController|undefined;
- const group:Group={mode:initial,stop:cancel};
- groups.set(toolbar,group);
- const tabs:[Mode,string][]=[['output','Output'],['page','Pages'],['both','Both'],['illustrated','Page + art'],['art','Art']];
- bar.innerHTML=`<div class="viewModes" role="group" aria-label="Card pictures" aria-describedby="${toolbar}Hint"></div>
+ const canRead=(r:any)=>!sample(r)&&readable(r);
+ let showing=allLocal&&localPagesShown;
+ let queue:AbortController|undefined,reading=false,finished=false;
+ const errors=new Set<string>();
+ cancel=()=>{queue?.abort();queue=undefined};
+ bar.innerHTML=`<div class="compareActions"><button type="button" id="comparePages" class="secondary" aria-describedby="${toolbar}Hint"></button>
+  <button type="button" id="previewPrograms" class="quiet" aria-describedby="${toolbar}Hint">Read strips</button></div>
   <span class="viewHint" id="${toolbar}Hint" role="status"></span>`;
  const note=bar.querySelector<HTMLElement>('.viewHint')!;
- const buttons=tabs.map(([key,name])=>{
-  const button=document.createElement('button');
-  button.type='button';button.dataset.view=key;button.textContent=name;
-  if(!hasPrograms&&key==='both')button.disabled=true;
-  if(key==='both')button.setAttribute('aria-label','Both the page and program output. Show an illustration where no output is available.');
-  button.onclick=()=>choose(key);
-  bar.querySelector('.viewModes')!.append(button);
-  return button
- });
- buttons.forEach((button,index)=>button.onkeydown=ev=>{
-  if(ev.key!=='ArrowLeft'&&ev.key!=='ArrowRight')return;
-  ev.preventDefault();
-  // Move focus without committing a download. Enter or Space activates it.
-  const delta=ev.key==='ArrowRight'?1:-1;
-  let i=index;
-  do{i=(i+delta+buttons.length)%buttons.length}while(buttons[i].disabled);
-  buttons[i].focus({preventScroll:true})
- });
- function consent(){
+ const compare=$('comparePages') as HTMLButtonElement,preview=$('previewPrograms') as HTMLButtonElement;
+ const consent=()=>{
   const want=missing().map(([,r])=>printInfo(r));
   const hosts=[...new Set(want.map(info=>info.host))].join(' and ');
   const size=(want.reduce((sum,x)=>sum+x.length,0)/1e6).toFixed(1);
-  return 'Page views load '+want.length+(want.length===1?' scan':' scans')+' from '+hosts+' · ~'+size+' MB.'
- }
- function update(){
-  const remaining=missing().length;
-  for(const b of buttons){
-   const option=b.dataset.view as Mode;
-   b.setAttribute('aria-pressed',String(group.mode===option));
-   if(option==='output')b.disabled=!records.some(sample);
-   b.setAttribute('aria-describedby',note.id);
-   b.title=needPages(option)&&remaining&&!queue?consent():''
-  }
-  if(queue){
-   note.textContent=(remaining?'Loading scans · '+(count-remaining)+' of '+count+' ready.':'Reading programs from the scans.')+' Choose Art to stop.';
-  }else if(remaining&&needPages(group.mode)){
-   note.textContent=consent().replace('load','retry');
-  }else if(remaining){
-   note.textContent=consent()+(records.some(canRead)?' “Both” also runs silent previews.':'')
-  }else{
-   note.textContent=allLocal?'Pages are stored locally. Screens and printouts show sample runs.':
-     records.some(canRead)?'Scans loaded. “Both” also runs silent previews.':'Scans loaded. Illustrations are labeled where output is unavailable.'
-  }
- }
+  return want.length+(want.length===1?' scan':' scans')+' from '+hosts+' · ~'+size+' MB'
+ };
  function render(only?:string){
-  for(const {r,key,box,label} of nodes){
+  for(const {key,paint} of nodes){
    if(only&&key!==only)continue;
-   const src=urls.get(key),wanted=needPages(group.mode);
-   const views=selected(r,group.mode,src);
-   const tag=views.map(v=>v.kind==='paper'&&r.id==='love'?'Page example':names[v.kind]).join(' + ');
-   if(box.dataset.showing!==tag){
-    box.innerHTML=views.map(v=>v.html).join('');
-    box.dataset.showing=tag;box.classList.toggle('paired',views.length===2)
-   }
-   const busy=!!queue&&wanted&&!src&&!errors.has(key);
-   box.classList.toggle('getting',busy);
-   label.textContent=busy?'Loading…':wanted&&!src&&errors.has(key)?'Scan unavailable':tag
+   const src=showing?urls.get(key):undefined;
+   paint(src,!showing?'':errors.has(key)?'Scan unavailable':!src&&queue?'Loading page…':'')
   }
-  update()
+  compare.setAttribute('aria-pressed',String(showing));
+  compare.innerHTML=icon('page')+(queue?'Stop':showing?'Hide printed pages':'Show printed pages');
+  const retry=showing&&!queue&&errors.size>0;
+  const pending=nodes.some(({key,r})=>urls.has(key)&&canRead(r));
+  preview.hidden=!showing||!!queue||!pending||finished;
+  note.textContent=queue?reading?'Reading the strips and making silent previews…':'Loading pages · '+urls.size+' of '+unique.size:
+   retry||!showing&&missing().length?consent():
+   !showing?'Sample runs and labeled illustrations.':
+   !finished&&pending?'Read the strips on these pages to see more program previews.':
+   finished&&pending?'Some strips could not be verified. Their pages are still visible.':
+   'Original pages, paired with sample runs where available.';
+  if(retry){
+   const message=document.createElement('span');
+   message.textContent=note.textContent+' · ';
+   const again=document.createElement('button');again.type='button';again.textContent='Retry scans';
+   again.onclick=()=>{compare.focus({preventScroll:true});void pages()};
+   message.append(again);note.replaceChildren(message)
+  }
  }
- function cancel(){
-  if(!queue)return;
-  queue.abort();queue=undefined;errors.clear();
-  group.mode=anyOutput?'output':'art';render()
+ function stop(){
+  queue?.abort();queue=undefined;reading=false;errors.clear();showing=false;render()
  }
- function choose(m:Mode){
-  if(!needPages(m)){cancel();group.mode=m;render();return}
-  group.mode=m;
-  if(queue||(!missing().length&&!(m==='both'&&records.some(canRead)))){render();return}
-  const batch=queue=new AbortController();
-  errors.clear();render();
+ async function pages(){
+  showing=true;errors.clear();finished=false;
   const pending=missing();
-  // Keep full-resolution PDF decodes serial. Slow image redirects should
-  // not block other hosts. Page keys shared by titles are requested once.
+  if(!pending.length){render();return}
+  const batch=queue=new AbortController();
+  render();
   const images=pending.filter(([,r])=>printInfo(r).jpeg);
   const documents=pending.filter(([,r])=>!printInfo(r).jpeg);
-  const fetchNext=async(items:typeof pending)=>{
+  async function fetchNext(items:typeof pending){
    while(items.length&&!batch.signal.aborted){
     const [key,r]=items.shift()!;
     const current=new AbortController(),stop=()=>current.abort();
@@ -171,8 +132,6 @@ export function previews(toolbar:string,region:string,records:any[]){
      if(batch.signal.aborted)return;
      if(current.signal.aborted)throw Error('Cancelled');
      urls.set(key,url);
-     // Reuse local, reduced copies in this tab. Do not persist archive
-     // URLs across searches where they could trigger an unasked reload.
      if(url.startsWith('data:')){
       cached.set(key,url);
       while(cached.size>24)cached.delete(cached.keys().next().value!)
@@ -181,36 +140,42 @@ export function previews(toolbar:string,region:string,records:any[]){
     finally{clearTimeout(timeout);batch.signal.removeEventListener('abort',stop)}
     if(!batch.signal.aborted)render(key)
    }
-  };
-  const compare=async()=>{
-   await fetchNext(documents);
-   for(const key of unique.keys()){
-    if(batch.signal.aborted||group.mode!=='both')return;
-    if(!urls.has(key))continue;
-    const wanted=nodes.filter(x=>x.key===key&&canRead(x.r)).map(x=>x.r);
-    if(!wanted.length)continue;
-    try{
-     const files=await previewFiles(wanted,batch.signal);
-     for(const r of wanted){
-      if(batch.signal.aborted||group.mode!=='both')return;
-      const bytes=files.get(r.id);
-      if(bytes){
-       const view=await firstScreen(r,bytes,batch.signal);
-       if(view)firstFrames.set(r.id,view)
-      }
-      if(!batch.signal.aborted)attempted.add(r.id)
-     }
-    }catch{
-     // A failed program verification must never obscure the printed source.
-     for(const r of wanted)attempted.add(r.id)
-    }
-    if(!batch.signal.aborted)render(key)
-   }
-  };
-  void Promise.all([compare(),fetchNext(images),fetchNext(images)]).then(()=>{
-   if(batch.signal.aborted)return;
-   queue=undefined;render()
-  })
+  }
+  await Promise.all([fetchNext(documents),fetchNext(images),fetchNext(images)]);
+  if(batch.signal.aborted)return;
+  queue=undefined;render()
  }
+ async function read(){
+  const batch=queue=new AbortController();
+  reading=true;render();
+  for(const key of unique.keys()){
+   if(batch.signal.aborted)return;
+   const wanted=nodes.filter(x=>x.key===key&&canRead(x.r)).map(x=>x.r);
+   if(!urls.has(key)||!wanted.length)continue;
+   try{
+    const files=await previewFiles(wanted,batch.signal);
+    for(const r of wanted){
+     if(batch.signal.aborted)return;
+     const bytes=files.get(r.id);
+     if(bytes){
+      const view=await firstScreen(r,bytes,batch.signal);
+      if(view&&!batch.signal.aborted)firstFrames.set(r.id,view)
+     }
+    }
+   }catch{/* A failed program verification must never obscure the source. */}
+   if(!batch.signal.aborted)render(key)
+  }
+  if(batch.signal.aborted)return;
+  queue=undefined;reading=false;finished=true;render()
+ }
+ compare.onclick=()=>{
+  if(allLocal)localPagesShown=!showing;
+  if(showing)stop();else void pages()
+ };
+ preview.onclick=()=>{
+  if(!showing||queue)return;
+  compare.focus({preventScroll:true});
+  void read()
+ };
  render()
 }

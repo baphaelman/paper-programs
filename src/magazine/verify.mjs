@@ -26,6 +26,15 @@ async function verify(path) {
       const page=await renderMagazine(range,ref);
       const catalog=sheet.titles.map(id=>json('../../catalog/editions/'+id+'.json'));
       const files=await recoverMagazine(key,page,catalog);
+      if(key==='magazine-28'){
+        // The first packet includes a 16-byte header and a 62-byte directory.
+        const split=sheet.strips[0].bytes-78-files['robot-minefield'].length;
+        const race=files['grand-prix'];
+        if(split!==1214||race.length-split!==598||
+           String.fromCharCode(...race.slice(split-3,split+1))!=='OVER'){
+          throw Error('The marked letter positions disagree with the recovered race.')
+        }
+      }
       for(const entry of catalog)console.log(key,entry.title,files[entry.id].length,'bytes verified');
     }
   }finally{closeSync(fd)}

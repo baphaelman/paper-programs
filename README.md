@@ -20,11 +20,13 @@ In the 1980s you could buy a magazine, run a scanner down a line of ink and load
 
 ## See the paper while you play
 
-The [front page](https://baphaelman.github.io/paper-programs/) shows two screens and a printer result from real runs. The barcode above them is a [reconstruction](assets/strips/manifest.json) of a BYTE utility. The labels distinguish [program output](assets/output/README.md), archived pages and modern illustrations.
+The [front page](https://baphaelman.github.io/paper-programs/) opens with real pages from BYTE and MacUser. In [Three games on two strips](https://baphaelman.github.io/paper-programs/#home/incider), follow the colored outlines from the magazine to the two enlarged strips. Choose the E or R in OVER to open Grand Prix with the corresponding dots under the magnifier. The three examples below show [output from historical programs](assets/output/README.md).
 
-On the [collection page](https://baphaelman.github.io/paper-programs/#collection), choose **Pages** to request the scans for just the displayed cards, **Both** to compare a page with program output, or **Page + art** to see it with an illustration. Images from the same issue page share a request. The controls name the sources and estimated transfer before anything loads. **Both** can also produce a silent first screen from a verified program. For titles without a working preview, the illustration is labeled. Search and paging alone never request scans.
+Featured magazine images on the front page and How it works load as they come into view. They come from archive.org and mirrors.apple2.org.za. Each archive receives the usual image request, including your IP address. No programs start automatically.
 
-For [Love](https://baphaelman.github.io/paper-programs/#item/love), **Both** runs the recovered program with the 60 characters printed across the top of the example on page 60. The gaps between characters form the picture. Open the program to start with a blank prompt. Type your own message or choose **Use page text**, press Return, then press any key to print.
+In the [collection](https://baphaelman.github.io/paper-programs/#collection), **Show printed pages** loads just the displayed group. Cards sharing a page use one request. **Read strips** makes silent program previews from verified pages already in the tab. It never starts a visitor’s session. The controls list the sources and estimated transfer. Search and paging alone never request scans.
+
+For [Love](https://baphaelman.github.io/paper-programs/#item/love), **Read strips** runs the recovered program with the 60 characters printed across the top of the example on page 60. The gaps between characters form the picture. Open the program to start with a blank prompt. Type your own message or choose **Use page text**, press Return, then press any key to print.
 
 Open any title in the [collection](https://baphaelman.github.io/paper-programs/#collection). Each link names the external archive that will supply its page. The selected printing and its barcode remain on screen beside the activity. Try the Original, Cleaned and Barcode controls. Use the slider or arrow keys to follow the printed squares. The expand button opens a larger view without restarting the program.
 
