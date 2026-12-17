@@ -19,11 +19,12 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
  const brush=r.id==='paint-brush',triangle=r.id==='triangle';
  const stopKey=r.id==='moire'?'\x1b':r.id==='i-ching'?'\x03':'';
  const reset=`<button id="runAgain" type="button" class="secondary" title="Restart program">${icon('reset')} Restart</button>`;
- const keyForm=`<form id="keyboard"><input id="line" type="text" aria-label="Type an answer" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="Type your answer">
+ const field=auto||pyramid?'':'<input class="screenKeys" id="line" form="keyboard" aria-label="Type on the Apple II screen" type="text" maxlength="200" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="characters" enterkeyhint="enter">';
+ const keyForm=`<form id="keyboard"><label for="line" class="typeHere">Type on screen</label>
  <button class="cta" id="submitLine" type="submit">Return</button><span id="directKey" hidden>One key</span><span id="choicesYN" hidden><button type="button" class="secondary">Y</button><button type="button" class="secondary">N</button></span>${reset}</form>`;
- player.innerHTML=`<div class="monitorText" role="group" aria-label="Program screen" tabindex="0"><div class="appleDisplay">
+ player.innerHTML=`<div class="monitorText" role="group" aria-label="Program screen" tabindex="${field?-1:0}"><div class="appleDisplay">
  <canvas id="picture" aria-label="${esc(r.description)}" role="img" hidden></canvas>
- <pre id="console" aria-live="polite"></pre>
+ <pre id="console" aria-live="polite"></pre>${field}
  ${printer?'<pre hidden id="paperOutput" tabindex="0" aria-label="Printer output"></pre>':''}</div></div>
  ${printer?`<div class="printerTools"><div class="tabs" role="group" aria-label="Display"><button id="monitor" aria-pressed="true">Screen</button><button id="paper" aria-pressed="false" disabled>Paper</button></div>
  <button id="paperZoom" class="quiet" disabled>Enlarge</button><button id="savePaper" class="quiet" disabled>Save printout ${icon('down')}</button></div>`:''}
@@ -52,8 +53,9 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
  let session:ReturnType<typeof runBasic>,ended=false,question=0;
  const inks:ReturnType<typeof makePalette>|null=(brush||triangle)?makePalette($('inkNumbers'),triangle,n=>{
   if(!colorQuestion()&&!(brush&&question===550))return;
-  entry.value='';entry.removeAttribute('aria-invalid');inks?.show(n);
-  send((brush&&question===550?'P\r':'')+n+'\r');
+  entry.value='';entry.removeAttribute('aria-invalid');screen.setAttribute('aria-live','polite');inks?.show(n);
+  if(brush&&question===550)session.editLine('P',true);
+  if(!session.editLine(String(n),true))send(n+'\r');
   takeFocus()
  }):null;
  function colorQuestion(){return brush&&question===1520||triangle&&question===80}
@@ -76,13 +78,15 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
   inks?.enabled(ready&&(colorQuestion()||brush&&question===550));
   if(!auto&&!pyramid){
    entry.readOnly=!ready||printed;submit.disabled=!ready||printed;
-   entry.placeholder=printed?'Viewing paper':state==='key'?'Press a key':state==='done'?'Finished':state==='running'?'Please wait':'Type your answer';
+   entry.hidden=printed||state==='done';
+   const label=player.querySelector<HTMLElement>('.typeHere')!;
+   label.textContent=printed?'Viewing paper':state==='done'?'Finished':paused?'Paused':!ready?'Working…':'Type on screen';
    const oneKey=state==='key'&&!!cue?.keys;
    show('choicesYN',oneKey&&cue?.keys==='YN');
    show('directKey',oneKey&&cue?.keys!=='YN');
    show('submitLine',!oneKey);
    for(const b of $('choicesYN').querySelectorAll('button'))b.disabled=!ready||printed;
-   if(ready&&!printed&&cue?.example)entry.placeholder=cue.example;
+   entry.setAttribute('aria-label',cue?.example?'Apple II keyboard. '+cue.example:'Type on the Apple II screen');
    entry.inputMode=colorQuestion()||oneKey&&/^\d+$/.test(cue?.keys??'')?'numeric':'text';
    set('submitLine',state==='key'&&!returnKey?'Space':'Return')
   }
@@ -115,7 +119,8 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
   const text=paused?'Paused. Choose Resume to continue.':printed?
    'Paper preview. You can scroll or save the printout. Nothing goes to a real printer.':
    (ready&&cue?cue.text:({key,line,running:pyramid&&!picture.hidden?'Change the speed, or pause to inspect a single angle.':art?first:'Working…',done} as Record<string,string>)[state]);
-  set('keyMode',printer&&paperText&&!printed&&state==='done'?'Printout ready. Choose Paper to see it.':text)
+  const hint=printer&&paperText&&!printed&&state==='done'?'Printout ready. Choose Paper to see it.':text;
+  if($('keyMode').textContent!==hint)set('keyMode',hint)
  }
  function renderText(){
   const mixed=screen.classList.contains('lastFour');
@@ -189,8 +194,10 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
     start(name)
    }:undefined,
    onScreen:(text:string,mode:string,inverse:string,lineNumber?:number)=>{
+    const editing=mode==='line'&&state==='line'&&lineNumber===question;
     question=lineNumber??0;
     if(last!==text||mask!==inverse){last=text;mask=inverse;renderText()}
+    if(editing)return; // Keep input focus and announcements stable through each character.
     state=mode;
     if(printer&&state==='done'&&paperText)setPaper(true);
     controls()
@@ -237,9 +244,29 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
  }
  if(selector)selector.onclick=()=>{start(inIntro?undefined:intro);takeFocus()};
  if(!auto&&!pyramid){
-  entry.oninput=()=>{
+  function echo(){
+   if(printed||paused||entry.readOnly)return;
    if(entry.hasAttribute('aria-invalid')){entry.removeAttribute('aria-invalid');controls()}
-   if(state==='key'&&entry.value){const s=entry.value;entry.value='';send(s[0])}};
+   if(state==='key'){
+    const keys=r.id==='addition'&&question===4025?entry.value:entry.value[0];
+    entry.value='';if(keys)send(keys)
+   }else if(state==='line'){
+    const value=entry.value.toUpperCase().replace(/[^\x20-\x7e]/g,'');
+    if(entry.value!==value)entry.value=value;
+    screen.setAttribute('aria-live',value?'off':'polite');
+    session.editLine(value)
+   }
+  }
+  entry.onclick=()=>entry.setSelectionRange(entry.value.length,entry.value.length);
+  entry.oninput=ev=>{if(!(ev as InputEvent).isComposing)echo()};
+  entry.oncompositionend=echo;
+  entry.onpaste=ev=>{
+   if(!ev.clipboardData||entry.readOnly)return;
+   ev.preventDefault();
+   const first=ev.clipboardData.getData('text/plain').split(/[\r\n]/,1)[0];
+   entry.setRangeText(first.slice(0,200),entry.selectionStart??0,entry.selectionEnd??0,'end');
+   entry.value=entry.value.slice(0,200);echo()
+  };
   $('keyboard').onsubmit=evt=>{
    evt.preventDefault();
    if(!['line','key'].includes(state)||printed||paused)return;
@@ -260,7 +287,10 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
     if(r.id==='sheep-station'&&question===480&&Number(value)===666)return retry('That value traps the original in a loop. Enter a different number of kilograms.');
    }
    entry.removeAttribute('aria-invalid');
-   send(state==='key'?(returnKey?'\r':' '):entry.value+'\r');entry.value='';entry.focus({preventScroll:true})
+   const value=entry.value;entry.value='';screen.setAttribute('aria-live','polite');
+   if(state==='key')send(returnKey?'\r':' ');
+   else session.editLine(value,true);
+   entry.focus({preventScroll:true})
   }
  }
  function keys(evt:KeyboardEvent){
@@ -268,7 +298,7 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
   const tool=evt.target instanceof Element&&evt.target.closest('.drawActions,.printerTools');
   if(tool&&['Enter',' ','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','Tab'].includes(evt.key))return;
   if(!tool&&evt.target!==entry&&evt.target!==group&&evt.target!==document.body&&evt.target!==$('content'))return;
-  if(printed)return;
+  if(printed||paused)return;
   if(evt.key==='Escape'&&stopKey==='\x1b'||evt.ctrlKey&&evt.key.toLowerCase()==='c'&&stopKey==='\x03'){
    evt.preventDefault();send(stopKey);return
   }
@@ -277,13 +307,19 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
    if(state==='line'&&evt.key==='Enter'){evt.preventDefault();send('\r')}
    return
   }
+  if(state==='key'&&guide()?.keys&&evt.key==='Enter'){evt.preventDefault();return}
   if(state==='key'&&(evt.key.length===1||['Enter','Backspace'].includes(evt.key))){
    evt.preventDefault();send(evt.key==='Enter'?'\r':evt.key==='Backspace'?'\b':evt.key)
-  }else if(state==='line'&&evt.target!==entry&&evt.key.length===1){
-   evt.preventDefault();entry.focus({preventScroll:true});entry.value+=evt.key
+  }else if(state==='line'&&evt.target!==entry){
+   if(evt.key==='Enter'){evt.preventDefault();($('keyboard') as HTMLFormElement).requestSubmit()}
+   else if(evt.key.length===1||evt.key==='Backspace'){
+    evt.preventDefault();entry.focus({preventScroll:true});
+    entry.value=evt.key==='Backspace'?entry.value.slice(0,-1):(entry.value+evt.key).slice(0,200);
+    entry.dispatchEvent(new Event('input'))
+   }
   }
  }
- group.onclick=()=>{if(!printed&&entry)entry.focus({preventScroll:true})};
+ group.onclick=()=>{if(!printed&&entry&&!entry.hidden)entry.focus({preventScroll:true})};
  window.addEventListener('keydown',keys);
  $('runAgain').onclick=()=>{start();takeFocus()};
  start();

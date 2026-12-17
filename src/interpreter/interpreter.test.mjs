@@ -69,3 +69,49 @@ test('A loop without input eventually yields an error', async()=>{
   // GOTO 10
   await assert.rejects(read(oneLine([0xab,49,48])),/too long/);
 });
+
+test('An INPUT prompt echoes a live line, accepts edits and waits for Return exactly once',async()=>{
+ const screens=[];
+ let ready,fail;
+ const waiting=new Promise((resolve,reject)=>{ready=resolve;fail=reject});
+ const task=runBasic(pennantExample(),{
+  delayScale:0,
+  onScreen(text,mode){
+   screens.push({text,mode});
+   if(mode==='line')ready()
+  },onError:fail
+ });
+ try{
+  await waiting;
+  for(const word of ['I','IN','INK','IN','INK']){
+   assert(task.editLine(word.toLowerCase()));
+   assert.equal(screens.at(-1).mode,'line');
+   assert(screens.at(-1).text.includes(word+'█'));
+   assert(!screens.at(-1).text.includes('> I <'));
+  }
+  task.pause();assert(!task.editLine('PAUSED',true));task.resume();
+  assert(task.editLine('INK\rEXTRA'));
+  assert(!screens.at(-1).text.includes('EXTRA'));
+  assert(task.editLine('INK',true));
+  assert.equal(screens.at(-1).mode,'key');
+  const final=screens.at(-1).text;
+  for(const ch of 'INK')assert(final.includes('> '+ch+' <'));
+  assert(!final.includes('INKINK'));
+  assert(!task.editLine('Q',true))
+ }finally{task.dispose()}
+});
+
+test('A wrapped line can be cleared and replaced without losing the prompt',async()=>{
+ let screen,ready,fail;
+ const waiting=new Promise((resolve,reject)=>{ready=resolve;fail=reject});
+ const task=runBasic(pennantExample(),{delayScale:0,onScreen(text,mode){
+  screen=text;if(mode==='line')ready()
+ },onError:fail});
+ try{
+  await waiting;task.editLine('Z'.repeat(205));
+  assert.equal(screen.split('Z').length-1,200);
+  task.editLine('A');assert(!screen.includes('ZZ'));
+  assert(screen.includes('ONE WORD (UP TO 12 LETTERS)? A█'));
+  assert.equal(screen.split('\n').length,24)
+ }finally{task.dispose()}
+});

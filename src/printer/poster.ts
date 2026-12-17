@@ -18,22 +18,18 @@ function renderPoster(canvas:HTMLCanvasElement,text:string){
 }
 type Option=[string,string];
 const digits=(n:number):Option[]=>Array.from({length:n},(_,i)=>[String(i+1),String(i+1)]);
-function step(prompt:string){
- if(prompt.includes('ANOTHER POSTER'))return 'again';
- if(prompt.includes('BEGIN PRINTING'))return 'print';
- if(prompt.includes('IS THIS OK'))return 'check';
- if(prompt.includes('CARRIAGE RETURN'))return 'message';
- if(prompt.includes('INVERSE PRINTING'))return 'ink';
- if(prompt.includes('WIDTH OF THE LETTERS'))return 'width';
- if(prompt.includes('HEIGHT OF THE LETTERS'))return 'height';
- return 'slot'
-}
+// Identify the actual waiting instruction. A typed message can itself
+// contain menu text.
+const steps:Record<number,string>={
+ 1110:'slot',1150:'height',1170:'width',1190:'ink',1250:'message',
+ 1290:'check',1370:'print',1810:'again'
+};
 const prompts:Record<string,[string,Option[]]>={
  slot:['Pick any slot. The Apple II will print to a virtual roll of paper here.',digits(7)],
  height:['Choose how tall the letters should be. 1 is the smallest.',digits(8)],
  width:['Choose the letter width. Try the same number for square dots.',digits(8)],
  ink:['Print dark letters or reverse the pattern.',[['Normal','N'],['Inverse','I']]],
- message:['Type a short message and press Return. The original uses capital letters.',[]],
+ message:['Type on the Apple II screen and press Return. Backspace uses the program’s Edit option.',[]],
  check:['Check the message on the Apple II screen.',[['Looks good','Y'],['Edit message','N']]],
  print:['The virtual printer is ready. The original program will draw every letter.',[['Print poster',' ']]],
  again:['Your poster is ready. The dots come from the Apple II’s sideways printout.',[['Make another','Y'],['Finish','N']]],
@@ -45,6 +41,7 @@ export function startPoster(r:any,input:Uint8Array,focus:boolean){
  root.innerHTML=`<div id="posterPrinter">
  <div class="monitorText" role="group" aria-label="Poster Printer" tabindex="0"><div class="appleDisplay">
  <pre id="console" aria-live="polite"></pre>
+ <input hidden type="text" class="screenKeys" id="posterText" form="posterForm" aria-label="Type the poster message on screen" aria-describedby="keyMode" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" enterkeyhint="enter" maxlength="200">
  <div id="posterBoard" hidden><canvas id="posterArt" role="img"></canvas></div>
  <pre id="paperOutput" class="enlarged" aria-label="Original sideways printout" tabindex="0" hidden></pre>
  </div></div>
@@ -59,6 +56,36 @@ export function startPoster(r:any,input:Uint8Array,focus:boolean){
  let active='',message='',paper='',startAt=0,footage='',shown='monitor',closed=false,canFocus=focus;
  let task:ReturnType<typeof runBasic>;
  const fine=matchMedia('(pointer:fine)').matches;
+ const field=$('posterText') as HTMLInputElement;
+ let echoing=false,returnRequested=false;
+ // This printing takes one character at a time with GET and prints it
+ // itself. Corrections use its own Return, N (edit), then the revised line.
+ function relay(){
+  if(echoing||active!=='message')return;
+  const value=field.value;
+  if(value!==message){
+   const change=value.startsWith(message)?value.slice(message.length):'\rN'+value;
+   echoing=true;message=value;send(change)
+  }else if(returnRequested){
+   returnRequested=false;send('\r')
+  }
+ }
+ function inputChanged(){
+  if(active!=='message')return;
+  const value=field.value.toUpperCase().replace(/[^ -\x5e]/g,'').slice(0,200);
+  if(value!==field.value)field.value=value;
+  if($('keyMode').textContent!==prompts.message[0])set('keyMode',prompts.message[0]);
+  relay()
+ }
+ field.onclick=()=>field.setSelectionRange(field.value.length,field.value.length);
+ field.oninput=ev=>{if(!(ev as InputEvent).isComposing)inputChanged()};
+ field.oncompositionend=inputChanged;
+ field.onpaste=ev=>{
+  if(!ev.clipboardData)return;
+  ev.preventDefault();
+  const text=ev.clipboardData.getData('text/plain').split(/[\r\n]/,1)[0];
+  field.setRangeText(text.slice(0,200),field.selectionStart??0,field.selectionEnd??0,'end');inputChanged()
+ };
  function view(id:string){
   shown=id;
   for(const button of ['monitor','paper','upright'])$(button).setAttribute('aria-pressed',String(button===id));
@@ -82,23 +109,23 @@ export function startPoster(r:any,input:Uint8Array,focus:boolean){
  function controls(next:string){
   if(next===active)return;
   active=next;
+  field.hidden=next!=='message';
+  $('console').setAttribute('aria-live',field.hidden?'polite':'off');
   const [hint,opts]=prompts[next];
   set('keyMode',hint);
   pad.replaceChildren();
   pad.classList.toggle('numeric',opts.length>2);
   if(next==='message'){
    const form=document.createElement('form');form.id='posterForm';
-   form.innerHTML='<input type="text" id="posterText" aria-label="Poster message" placeholder="Your message" autocomplete="off" spellcheck="false" autocapitalize="characters" required maxlength="200"><button type="submit" class="cta">Return</button>';
+   form.innerHTML='<label class="typeHere" for="posterText">Type on screen</label><button type="submit" class="cta">Return</button>';
    pad.append(form);
-   const field=$('posterText') as HTMLInputElement;
-   field.value=message;
+   message=field.value='';echoing=returnRequested=false;
    form.onsubmit=event=>{
     event.preventDefault();
-    const text=field.value.toUpperCase();
-    if(!/^[ -\x5e]+$/.test(text)||!text.trim()){set('keyMode','Use letters A–Z, numbers, spaces and standard punctuation.');return}
-    message=text;send(text+'\r')
+    if(!field.value.trim()){set('keyMode','Enter a message before pressing Return.');field.focus({preventScroll:true});return}
+    returnRequested=true;relay()
    };
-   if(fine){field.focus({preventScroll:true});field.select()}
+   if(fine)field.focus({preventScroll:true});
    return
   }
   for(const [label,key] of opts){
@@ -111,14 +138,16 @@ export function startPoster(r:any,input:Uint8Array,focus:boolean){
  }
  function restart(){
   task?.dispose();
-  active=message=paper=footage='';startAt=0;usable(false);
+  echoing=returnRequested=false;active=message=paper=footage='';startAt=0;usable(false);
   view('monitor');controls('running');
   task=runBasic(input,{printer:true,delayScale:.16,
-   onScreen(text:string,mode:string){
-    if(closed)return;
+   onScreen(text:string,mode:string,_mask:string,line?:number){
+    if(closed||mode==='running'&&echoing)return;
     set('console',text);
     if(mode==='running')return;
-    controls(mode==='done'?'done':step(text.replace(/\s+/g,' ')))
+    const next=mode==='done'?'done':steps[line??0];
+    if(next==='message'&&active==='message'){echoing=false;relay()}
+    else if(next)controls(next)
    },
    onPrint(text:string){
     if(closed)return;
@@ -134,6 +163,15 @@ export function startPoster(r:any,input:Uint8Array,focus:boolean){
  function keys(ev:KeyboardEvent){
   if(ev.defaultPrevented||ev.metaKey||ev.altKey||ev.ctrlKey||ev.isComposing||document.querySelector('dialog[open]'))return;
   if(ev.target!==document.body&&ev.target!==$('content')&&!group.contains(ev.target as Node)&&!pad.contains(ev.target as Node))return;
+  if(active==='message'&&ev.target!==field&&!(ev.target instanceof HTMLButtonElement)){
+   if(ev.key==='Enter'){ev.preventDefault();($('posterForm') as HTMLFormElement).requestSubmit()}
+   else if(ev.key.length===1||ev.key==='Backspace'){
+    ev.preventDefault();field.focus({preventScroll:true});
+    field.value=ev.key==='Backspace'?field.value.slice(0,-1):field.value+ev.key;
+    inputChanged()
+   }
+   return
+  }
   if(active==='message'||active==='running'||active==='done'||shown==='paper')return;
   if(ev.target instanceof HTMLButtonElement&&['Enter',' '].includes(ev.key))return;
   const key=ev.key.toUpperCase();

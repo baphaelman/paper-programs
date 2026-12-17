@@ -639,6 +639,17 @@ function createMachine(bytes, devices) {
   }
   return {
     step,send,graphics,flush:tty.flush,
+    // Deliver edits to the real INPUT buffer. Only Return releases the
+    // waiting instruction. Replacing a selection uses the same backspace
+    // behavior as a physical key, including at a 40-column wrap.
+    editLine(value,commit){
+      const line=String(value).toUpperCase().split(/[\r\n]/,1)[0].replace(/[^\x20-\x7e]/g,'').slice(0,200);
+      let common=0;
+      while(common<typed.length&&typed[common]===line[common])common++;
+      while(typed.length>common)send('\b');
+      for(const c of line.slice(common))send(c);
+      if(commit)send('\r')
+    },
     tone:()=>tone,takeTone(){const pulse = tone;tone = null;return pulse;},
     pace:()=>slow,
     escape(){keyLatch = 155;},
@@ -718,6 +729,11 @@ export function runBasic(bytes,{onScreen,onError,onGraphics,delayScale=1,printer
     } catch (err) {finishError(err);} finally {pumping=false;}
   }
   const task={
+    editLine(value,commit=false){
+      if(ended||paused||pumping||queue||!m||m.mode()!=='line')return false;
+      clearTimeout(timer);remaining=450000;
+      m.editLine(value,commit);pump();return true
+    },
     send(keys) {
       if (ended || !m || m.mode()==='done') return;
       if (keys === '\x1b' && m.mode()==='running') {m.escape();return;}
