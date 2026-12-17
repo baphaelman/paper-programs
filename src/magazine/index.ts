@@ -6,7 +6,7 @@ import { detokenize } from '../interpreter/index.js';
 
 type Sheet = typeof geometry['magazine-28'] & {turn?:number};
 type Packet = {bytes:number, sha256:string};
-type Directory = {titles:string[], strips:Packet[]};
+type Directory = {titles:string[], strips:Packet[],textFile?:{name:string,sha256:string}};
 type Rendered = {image:Uint8Array | Uint8ClampedArray, width:number, height:number};
 type Catalog = ReadonlyArray<{id:string, programHashes?:readonly string[]}>;
 const pages:Record<string,Sheet> = geometry;
@@ -50,14 +50,17 @@ export async function assembleMagazine(raw:Uint8Array[], sheet:Directory, catalo
   const first = strips[0];
   const tag = first.subarray(6,12);
   check(strips.every(b=>tag.every((ch,i)=>b[6+i]===ch)),'Inconsistent strip identifiers.');
-  check(first[16]===16 && first[17]===sheet.titles.length && first[17]>0,
+  const names=[...sheet.titles,...(sheet.textFile?[sheet.textFile.name]:[])];
+  check(first[16]===16 && first[17]===names.length && first[17]>0,
         'Unexpected platform or file count.');
 
   // All directory entries must fit inside strip one. The 24-bit file sizes
   // count the complete DOS files, including their two-byte length prefixes.
   let cursor=18;
-  const directory=sheet.titles.map(id=>{
-    check(cursor+7<=first.length && first[cursor]===4 && first[cursor+1]===2,'Expected an Applesoft file.');
+  const directory=names.map((id,j)=>{
+    const note=j===sheet.titles.length;
+    check(cursor+7<=first.length && first[cursor]===(note?1:4) && first[cursor+1]===(note?0:2),
+      note?'Expected a text companion.':'Expected an Applesoft file.');
     const size=word(first,cursor+2)+65536*first[cursor+4];
     const start=cursor+5;
     let end=start;
@@ -67,9 +70,10 @@ export async function assembleMagazine(raw:Uint8Array[], sheet:Directory, catalo
     check(name===id.toUpperCase().replace(/-/g,'.'),'Unexpected directory entry.');
     cursor=end+2+first[end+1];
     check(cursor<=first.length,'Truncated directory.');
+    if(note)return {id,size,digest:sheet.textFile!.sha256,note:true};
     const hashes=catalog.find(item=>item.id===id)?.programHashes;
     check(hashes?.length===1,'Missing single-file edition fingerprint.');
-    return {id,size,digest:hashes[0]};
+    return {id,size,digest:hashes[0],note:false};
   });
   const fragments=strips.map((b,i)=>b.subarray(i===0?cursor:16));
   const total=fragments.reduce((sum,b)=>sum+b.length,0);
@@ -80,14 +84,18 @@ export async function assembleMagazine(raw:Uint8Array[], sheet:Directory, catalo
 
   cursor=0;
   const result:Record<string,Uint8Array>=Object.create(null);
-  for(const {id,size,digest} of directory){
+  for(const {id,size,digest,note} of directory){
     const file=stream.slice(cursor,cursor+size);
+    cursor+=size;
+    if(note){
+      check(await hash(file)===digest,'The accompanying text did not match.');
+      continue; // Verify the entire set but never run or expose a text file as BASIC.
+    }
     check(!Object.prototype.hasOwnProperty.call(result,id) && size>=9 && word(file,0)===size-2,
           'Duplicate or truncated program.');
     check(await hash(file)===digest,'Recovered file differs from the catalog.');
     detokenize(file); // Validate the original line links and tokens. Never execute here.
     result[id]=file;
-    cursor+=size;
   }
   return result;
 }

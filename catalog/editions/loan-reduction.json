@@ -13,9 +13,9 @@
   ],
   "edition": "78d8dfe9152fb5b234b53a1a75db124f98d8afd55a2944ad8ae8e8a7dfea0941",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
-  "description": "See how much of each loan payment goes toward interest and how much pays down the loan.",
+  "description": "Compare monthly payments for five loan amounts at a range of interest rates.",
   "printings": [
     {
       "publication": "Nibble",
@@ -31,6 +31,7 @@
   },
   "dateNote": "The recovered program carries this copyright year.",
   "stripHeader": "0000007106304c4f414e2e5281000000",
-  "review": "The barcode contains a program and accompanying text. We need to check both files and the input prompts.",
-  "question": "Does the printed example give a first payment we can compare against the program?"
+  "player": "text",
+  "hint": "For the example, enter 3000, 250, 12, .25 and 36 on separate lines. Enter N for the table.",
+  "trial": "We checked the companion text and compared two example tables against an Apple II emulator. All 90 payment figures agreed. This is a historical demonstration."
 }

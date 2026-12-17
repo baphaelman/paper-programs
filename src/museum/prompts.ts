@@ -19,6 +19,33 @@ const side=(part:string)=>enter('Type only the '+part+' side. Use X for the vari
 const term=(op:string)=>enter('Enter only the term to '+op+'. Use - for a negative or / for a fraction.','One term');
 const cost=enter('Enter the yearly cost in dollars, without a $ or comma.','60');
 const notes:Record<string,Record<number,Guide>>={
+ 'typing-trainer':{
+  60:tap('123','Choose 1 for beginner, 2 for intermediate or 3 for expert.'),
+  220:tap('ABCDEFGHIJKLMNOPQRSTUVWXYZ','Type the leftmost letter to clear it. A miss leaves it in place.'),
+  350:enter('Y to play another round or N to finish.','Y or N')
+ },
+ 'speed-drills':{
+  15:enter('Enter a starting number, such as 5, to set the sequence of problems.','5'),
+  360:enter('0 starts the drill. Choose 1–4 to change a setting first. The default gives you about three seconds.','0–4'),
+  410:enter('Type +, -, * or / for addition, subtraction, multiplication or division.','+'),
+  510:enter('Enter the smallest number in this range, such as 10.','10'),
+  560:enter('Enter the largest number in the range, such as 99.','99'),
+  680:enter('Enter the allowed percentage error from 0 to 25. Use 0 for exact answers.','0'),
+  730:enter('100 is about 3 seconds. Enter 0 for unlimited time, or a number up to 10000.','100'),
+  830:enter('Type a positive upper limit for the divisor.','10'),
+  1110:enter('Type your answer before time runs out. Backspace erases a digit.','A number'),
+  1620:enter('C continues, N changes the drill, and S shows your score.','C, N or S')
+ },
+ 'loan-reduction':{
+  3003:enter('Type the largest amount in the table without a currency symbol or comma. The article uses 3000.','3000'),
+  3005:enter('Enter a positive step between amounts. The article uses 250.','250'),
+  3007:enter('Enter the highest annual rate as a percent. Type 12 for 12%.','12'),
+  3009:enter('Type the step between rates. A quarter of a percentage point is .25.','.25'),
+  3011:enter('Enter the number of months, such as 36.','36'),
+  3012:enter('N shows the payment table. Y lets you change an entry. END finishes.','N, Y or END'),
+  3015:enter('Choose a field from 1 to 5, then enter its new value when asked.','1–5'),
+  7010:anyKey('Press any key to return to the table settings.')
+ },
  'paint-brush':{
   90:{text:'Type S and press Return to start. Then P paints and W finds the brush.',example:'S'},
   550:{text:'Pick a color to paint here. Move with U, D, L or R and press Return. P paints. W finds your brush.',example:'U, D, L, R, P, W or E'},

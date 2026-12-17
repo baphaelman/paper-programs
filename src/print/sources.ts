@@ -5,7 +5,8 @@ import {fetchVerified} from '../sampler/archive';
 import {renderMagazine} from './decode.mjs';
 import {dataStrip} from '../sampler/align';
 import {lessonPage,gridsForLesson,isLesson,recoverLesson} from '../lessons/index';
-import {calibration,recover} from '../sampler/index';
+import {calibration,recover,basicImage} from '../sampler/index';
+import october from '../pascal/iiif.json';
 import {recoverMagazine,supportsPage} from '../magazine/index';
 
 const pages:Record<string,any>=index.pages;
@@ -20,6 +21,11 @@ export const printInfo=(r:any,n=0)=>{
  const [source,part]=ref.key.split('-'),info=source==='sampler'?(sampler as any)[part]:pages[ref.key];
  if(!info)return;
  const embedded=!!local?.scans?.[ref.key];
+ const basic=basicImage(r.id);
+ const image=ref.key==='mac10-171'?october:basic&&ref.key==='basic-'+basic.page?{...basic,sha256:basic.jpeg}:null;
+ if(image&&!localPages(r))return {...info,...ref,source,part:Number(part),embedded:false,
+  iiif:image.url,width:image.width,height:image.height,sha256:image.sha256,length:image.size,
+  name:'Internet Archive',host:'iiif.archive.org',mb:(image.size/1000000).toFixed(1)};
  return {...info,...ref,source,part:Number(part),embedded,name:embedded?'Your copy':info.jpeg?'Internet Archive':'Apple II mirror',host:embedded?'Stored locally':info.jpeg?'archive.org':'mirrors.apple2.org.za',mb:(info.length/1000000).toFixed(1)};
 }
 export function remember(r:any,page:any){
@@ -156,12 +162,12 @@ export async function previewPrinting(r:any,signal:AbortSignal):Promise<string>{
  const offline=localThumbnail(r);
  if(offline)return offline;
  if(!info||signal.aborted)throw Error('No requested printing');
- if(info.jpeg)return (await archiveImage(info,signal)).original;
+ if(info.jpeg&&!info.iiif)return (await archiveImage(info,signal)).original;
  const body=ranges.get(info.key)??await fetchVerified(info,signal);
  if(signal.aborted)throw Error('Cancelled');
  retain(info.key,body);
  let card:HTMLCanvasElement;
- if(info.source==='sampler'){
+ if(info.source==='sampler'||info.iiif){
   card=await jpegSheet(new Blob([body],{type:'image/jpeg'}),720)
  }else{
   const page=await renderMagazine(body,info);
@@ -182,15 +188,23 @@ export async function fetchPrinting(r:any,n:number,signal:AbortSignal){
  if(!info)throw Error('No calibrated page');
  let photo=cache.get(info.key);
  if(!photo){
-  if(info.jpeg)photo=await archiveImage(info,signal);
+  if(info.jpeg&&!info.iiif)photo=await archiveImage(info,signal);
   else{
    const shared=info.key==='magazine-28'?clipping:undefined;
    const body=info.embedded?bytes(local.scans[info.key]):ranges.get(info.key)??await (shared??fetchVerified(info,signal));
    if(signal.aborted)throw Error('Cancelled');
    if(info.embedded&&(body.length!==info.length||await sha(body)!==info.sha256))throw Error('Different local page.');
-   if(info.source==='sampler'){
+   if(info.source==='sampler'||info.iiif){
     const file=new Blob([body],{type:'image/jpeg'});
-    photo={...processPage(await jpegSheet(file)),file}
+    photo={...processPage(await jpegSheet(file)),file};
+    if(info.iiif){
+     // Keep the lossless link to the archive's JPEG for enlargement and
+     // copying. Only the cleaned display uses a recompressed thumbnail.
+     photo.original=await new Promise<string>((resolve,reject)=>{
+      const reader=new FileReader();
+      reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsDataURL(file)
+     })
+    }
    }else photo=await magazineSheet(body,info);
   }
   if(signal.aborted)throw Error('Cancelled');
@@ -202,8 +216,8 @@ export async function fetchPrinting(r:any,n:number,signal:AbortSignal){
 }
 async function pageView(r:any,n:number,info:any,photo:any){
  const {programs,...picture}=photo;
- const calibrated=info.source==='sampler'&&(calibration(r.id)?.page??lessonPage(r.id))===info.part;
- const file=programs?.[r.id]?new Blob([programs[r.id]]):calibrated?photo.file:undefined;
+ const calibrated=(info.source==='sampler'||info.source==='basic')&&(calibration(r.id)?.page??lessonPage(r.id))===info.part;
+ const file=programs?.[r.id]?new Blob([programs[r.id]]):calibrated||info.iiif?photo.file:undefined;
  const strips=calibrated?await alignedStrips(r.id,photo.file):[];
  return {...picture,file,index:n,boxes:info.boxes,rotations:info.rotations,sequence:info.sequence,strips,source:info.name,url:r.printings?.[n]?.url||r.url}
 }
@@ -220,7 +234,7 @@ export async function previewFiles(records:any[],signal:AbortSignal){
   if(signal.aborted)return files;
   const programs=await recoverMagazine(info.key,page,entries);
   for(const {id} of records)if(programs[id])files.set(id,programs[id])
- }else if(info.source==='sampler'){
+ }else if(info.source==='sampler'||info.source==='basic'){
   const file=new Blob([bytes],{type:'image/jpeg'});
   for(const r of records){
    if(signal.aborted)break;

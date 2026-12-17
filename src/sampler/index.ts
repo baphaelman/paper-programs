@@ -2,9 +2,13 @@
 // PDF. The calibration contains positions and fingerprints, never sample values.
 import geometry from './geometry.json';
 import expanded from './expanded.json';
+import basic from './basic.json';
 
 export type Grid = Pick<typeof geometry.mugwump,'box'|'rows'|'cells'|'step'|'tilt'|'points'|'shift'>;
-const grids:Record<string,typeof geometry.mugwump> = {...geometry,...expanded};
+const grids:Record<string,typeof geometry.mugwump> = {...geometry,...expanded,...basic};
+export function basicImage(id:string){
+  return Object.hasOwn(basic,id)?basic[id as keyof typeof basic]:undefined
+}
 export function available(id:string):boolean {
   return Object.prototype.hasOwnProperty.call(grids,id)
 }

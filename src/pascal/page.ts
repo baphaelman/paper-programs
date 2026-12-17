@@ -3,6 +3,7 @@
 // four sparse coordinate grids and one shared reflection-symmetric filter.
 // All packet and file checks happen after sampling. No repair table.
 import layout from './geometry.json';
+import service from './iiif.json';
 
 async function digest(data:Uint8Array){
  const value=await crypto.subtle.digest('SHA-256',new Uint8Array(data));
@@ -26,7 +27,7 @@ async function pixels(file:Blob){
  }finally{image.close();canvas.width=canvas.height=1}
 }
 
-function packet(plane:Uint8Array,g:typeof layout.strips[number]){
+function packet(plane:Uint8Array,g:typeof layout.strips[number],calibration:typeof layout){
  const [left,top,width]=layout.crop;
  const out=new Uint8Array(g.bytes),signal=new Float64Array(38);
  let bit=0;
@@ -35,8 +36,8 @@ function packet(plane:Uint8Array,g:typeof layout.strips[number]){
  function contrast(x:number,y:number){
   const ix=Math.floor(x),iy=Math.floor(y),u=x-ix,v=y-iy;
   let sum=0;
-  for(let j=0;j<layout.kernel.length;j++){
-   const weights=layout.kernel[j],p=(iy+j-layout.heightRadius)*width+ix;
+  for(let j=0;j<calibration.kernel.length;j++){
+   const weights=calibration.kernel[j],p=(iy+j-calibration.heightRadius)*width+ix;
    for(let k=1;k<=weights.length;k++){
     const r=p+k,l=p-k;
     const a=(1-u)*(plane[r]-plane[l])+u*(plane[r+1]-plane[l+1]);
@@ -81,14 +82,22 @@ async function pastedImage(file:Blob){
   head.getUint32(12)===0x49484452&&head.getUint32(16)===layout.width&&head.getUint32(20)===layout.height
 }
 export async function readPascalPage(file:Blob):Promise<Uint8Array>{
- if(!await pastedImage(file)&&(file.size!==layout.size||await digest(new Uint8Array(await file.arrayBuffer()))!==layout.sha256)){
+ const accepted=[service,layout].find(c=>file.size===c.size);
+ const png=await pastedImage(file);
+ if(!png&&(!accepted||await digest(new Uint8Array(await file.arrayBuffer()))!==accepted.sha256)){
   throw Error('Choose the full-size October 1986 JPEG from the Internet Archive, saved without changes.')
  }
  const plane=await pixels(file);
+ if(png){
+  try{return await assemble(plane,service)}catch{return assemble(plane,layout)}
+ }
+ return assemble(plane,accepted!)
+}
+async function assemble(plane:Uint8Array,calibration:typeof layout){
  const raw=new Uint8Array(11648);
  let offset=0;
- for(const [i,grid] of layout.strips.entries()){
-  const data=packet(plane,grid);
+ for(const [i,grid] of calibration.strips.entries()){
+  const data=packet(plane,grid,calibration);
   let sum=0;
   for(const value of data.subarray(6))sum=(sum&255)+(sum>>8)+value;
   if(5+data[3]+256*data[4]!==grid.bytes||data[12]!==i+1+(i<3?128:0)||

@@ -85,8 +85,12 @@ export function pcDemo(){
  }
 }
 // The independent modern recording is confined to the examples page.
-export function concert(host:HTMLElement,source:'magazine'|'score',r?:any,onPhoto?:(photo:File)=>Promise<unknown>){
- if(source==='magazine'){clearConcert=pascalPlayer(host,r,onPhoto);return}
+export function playPascal(host:HTMLElement,r:any,onPhoto:(photo:File)=>Promise<unknown>,request:()=>void){
+ const session=pascalPlayer(host,r,onPhoto,request);
+ clearConcert=session.dispose;
+ return session
+}
+export function concert(host:HTMLElement){
  host.innerHTML=`<div class="synth">
   <canvas id="notes" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" width="960" height="280" aria-label="Note positions. Use the arrow keys to seek."></canvas>
   <audio id="concert" controls preload="metadata" aria-label="From the score · 30 seconds"></audio>

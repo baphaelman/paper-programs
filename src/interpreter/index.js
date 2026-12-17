@@ -224,7 +224,7 @@ function terminal() {
     clearEnd(){wipe(y,x);for (let i=y+1;i<bottom;i++) wipe(i);},
     horizontal(col){x = Math.max(0,Math.min(width-1,Math.trunc(col) - 1));},
     vertical(line){y = Math.max(0,Math.min(23,Math.trunc(line) - 1));},
-    column(){return x;},
+    row(){return y;},column(){return x;},
     width(){return width;},
     render(cursor) {
       let text = '', inverse = '';
@@ -249,6 +249,7 @@ function createMachine(bytes, devices) {
   // In a polling lesson suspend before a keyboard read instead of burning
   // CPU while the latch is empty. Keep a pressed key until GET or C010.
   const polled = new Set();
+  let idlePoll = false;
   let slow = 1, tone = null;
   let seed = Math.floor(Math.random() * 2147483647) || 1;
   let cells = 0, depth = 0, calls = 0, keyLatch = 0, breakTarget = null;
@@ -368,8 +369,11 @@ function createMachine(bytes, devices) {
     }
     else if (match('PEEK')) {
       requireToken('(');const port = address();requireToken(')');
-      check(port === 0xc000 || devices.pollKeys && port === 0xc010, 'Unsupported PEEK');
-      v = keyLatch;
+      if(port===37)v=tty.row();
+      else{
+        check(port === 0xc000 || devices.pollKeys && port === 0xc010, 'Unsupported PEEK');
+        v = keyLatch;
+      }
     }
     else if (funcs.has(peek())) {const f = take();requireToken('(');v = fn(f,args());}
     else if (peek()?.startsWith('"')) v = take().slice(1);
@@ -414,7 +418,7 @@ function createMachine(bytes, devices) {
     if (!key && peek()?.startsWith('"')) {prompt = take().slice(1);requireToken(';');}
     const refs = [];
     do {refs.push(reference());} while (!key && match(','));
-    if (!key) tty.write(prompt);
+    if (!key){keyLatch &= 127;tty.write(prompt)}
     waiting = {refs,key};
     typed = '';
     if (devices.pollKeys && key && keyLatch >= 128) {
@@ -459,10 +463,11 @@ function createMachine(bytes, devices) {
     if (index >= code.length) return;
     calls = 0;
     const line = code[index];
-    if (devices.pollKeys && (line.part.includes('PEEK') || line.part[0] === 'WAIT')) {
+    if (!idlePoll && devices.pollKeys && (line.part.includes('PEEK') || line.part[0] === 'WAIT')) {
       if (keyLatch < 128 || polled.has(index)) {waiting = {key:true,poll:true,number:line.number};return;}
       polled.add(index);
     }
+    idlePoll=false;
     index++;
     tokens = line.part;pos = 0;
     while (match('IF')) {
@@ -639,6 +644,11 @@ function createMachine(bytes, devices) {
   }
   return {
     step,send,graphics,flush:tty.flush,
+    timerLine:()=>waiting?.poll ? waiting.number : null,
+    idleTick(){
+      if(!waiting?.poll)return;
+      keyLatch &= 127;polled.clear();waiting=null;idlePoll=true;
+    },
     // Deliver edits to the real INPUT buffer. Only Return releases the
     // waiting instruction. Replacing a selection uses the same backspace
     // behavior as a physical key, including at a 40-column wrap.
@@ -664,7 +674,7 @@ function createMachine(bytes, devices) {
  * No ROM, HTML injection, generated code, worker, disk or network interface.
  * Frames contain 24 lines of exactly 40 text cells with line separators.
  */
-export function runBasic(bytes,{onScreen,onError,onGraphics,delayScale=1,printer=false,onPrint,onRun,pollKeys=false,speaker,onTone,onDelay}) {
+export function runBasic(bytes,{onScreen,onError,onGraphics,delayScale=1,printer=false,onPrint,onRun,pollKeys=false,pollClock=null,speaker,onTone,onDelay}) {
   let m, timer, ended=false, pumping=false, queue='', remaining=450000, display='';
   let paused=false, speed=1;
   function stop() { ended=true;clearTimeout(timer);queue=''; }
@@ -719,6 +729,16 @@ export function runBasic(bytes,{onScreen,onError,onGraphics,delayScale=1,printer
       if (pulse && onTone) onTone(pulse,speed);
       m.flush();
       if (ended || paused || status==='done') return;
+      // A timed exercise must observe an empty keyboard too. Let the
+      // original BASIC count those reads and decide when time expires.
+      if(pollClock&&!queue&&m.timerLine()===pollClock.line){
+        timer=setTimeout(()=>{
+          if(paused||ended)return;
+          if(!queue)m.idleTick();
+          pump()
+        },Math.max(0,pollClock.ms-(performance.now()-start)));
+        return
+      }
       if (status==='running' || queue) {
         // A single large vector can exceed the drawing budget. Account for
         // that work and allow some dwell time for whole-screen color fills.
@@ -746,7 +766,7 @@ export function runBasic(bytes,{onScreen,onError,onGraphics,delayScale=1,printer
     resume() {
       if (ended || !paused) return;
       paused=false;
-      if (!pumping && (m.mode()==='running' || queue)) timer=setTimeout(pump,0);
+      if (!pumping && (m.mode()==='running' || queue || pollClock&&m.timerLine()===pollClock.line)) timer=setTimeout(pump,0);
     },
     setSpeed(rate) {
       if (Number.isFinite(rate)) speed=Math.min(16,Math.max(0.25,rate));

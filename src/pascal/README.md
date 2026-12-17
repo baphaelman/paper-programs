@@ -5,14 +5,14 @@ Steven Martin’s [October article](https://vintageapple.org/macuser/pdf/MacUser
 ## Try it
 
 1. Open [the exhibit](https://baphaelman.github.io/paper-programs/#item/sound-of-pascal). Either dated button opens a large scan, including when that issue is already on display.
-2. Save [the October page](https://archive.org/download/MacUser8610October1986/MacUser_8610_October_1986/page/n170.jpg) at full size and choose the image in the exhibit. You can also copy and paste the image itself, or choose the MacBinary file from the [two-print experiment](../../reader/README.md#two-print-experiment). A screenshot or resized picture will not work.
+2. Choose **Read & play**. The browser reads the [Internet Archive scan](https://archive.org/details/MacUser8610October1986/page/n170/mode/1up). If the archive is unavailable you can choose a full-size October JPEG, paste the image itself, or select the MacBinary file from the [two-print experiment](../../reader/README.md#two-print-experiment).
 3. Use File or the two playback shortcuts. Play Music lasts 6.8 seconds. Crab Canon lasts 48 seconds. The notes reverse halfway through. Quit closes the demonstration inside the page.
 
 ## What the browser reads
 
-Archive images can be displayed directly. The reader needs an image supplied by the visitor to sample its pixels. It receives the image only on file selection or paste. The reader never uploads the file, polls the clipboard or saves programs in browser storage.
+The [Internet Archive’s official IIIF service](https://github.com/internetarchive/iiif) permits the browser to read a page from a different site. A dated card or explicit request starts the image download. No proxy, clipboard polling, file upload or persistent program storage is involved.
 
-The [geometry](geometry.json) measures the four rightmost strips of one 4,626 × 6,485 JPEG. The short strip to their left belongs to another program. We measured the endpoints at ten-row intervals. The [sampler](page.ts) uses a single set of 77 weights to compare neighboring pixels on opposite sides of each pair. It makes the two parity corrections per row where needed. Length, order, checksum and SHA-256 must pass for each packet. The assembled file must also match the [catalog fingerprint](../../catalog/editions/sound-of-pascal.json).
+The [IIIF calibration](iiif.json) and [download calibration](geometry.json) measure the same four rightmost strips on two different 4,626 × 6,485 renditions. The short strip to their left belongs to another program. We measured the endpoints at ten-row intervals. The [sampler](page.ts) uses a single set of 77 weights to compare neighboring pixels on opposite sides of each pair. It makes the two parity corrections per row where needed. Length, order, checksum and SHA-256 must pass for each packet. The assembled file must also match the [catalog fingerprint](../../catalog/editions/sound-of-pascal.json).
 
 We calibrated the filter with all four packets from the previous October and December recovery. Reproducing those same 11,648 bytes confirms repeatability on this particular scan. It cannot establish independent agreement with a publisher’s disk. No scan, listing, historical recording, error patch or per-note table is included here.
 

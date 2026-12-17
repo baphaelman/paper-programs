@@ -7,49 +7,50 @@ import {perform,recording} from './sound.js';
 import {readPascalPage} from './page';
 
 let saved:Uint8Array|undefined;
-export function pascalPlayer(host:HTMLElement,r:any,onPhoto?:(file:File)=>Promise<unknown>){
+export function pascalPlayer(host:HTMLElement,r:any,onPhoto:(file:File)=>Promise<unknown>,request:()=>void){
  let disposed=false,reading=false;
  let removePlayer:(()=>void)|undefined;
  const large=$('zoom') as HTMLDialogElement;
  function filePrompt(){
   host.innerHTML=`<section class="macImport">
-  <div class="over">The Sound of Pascal · Macintosh</div>
+  <div class="over">MacUser · October 1986</div>
   <h2>Play the two pieces</h2>
-  <p>The four strips on the right of the October page hold the program. Your browser needs a copy of the image to read them.</p>
-  <ol>
-   <li><a id="octoberPhoto" href="${e(printInfo(r).jpeg)}" target="_blank" rel="noreferrer">Open the October image ${icon('external')}</a> and choose <b>Copy Image</b> from its right-click menu. <small>archive.org · 4.3 MB</small></li>
-   <li>Come back here and paste. The reader checks all four strips and opens the program.</li>
-  </ol>
-  <input id="pascalInput" type="file" hidden accept=".jpg,.jpeg,.png,.bin,image/jpeg,image/png">
-  <button id="openPascal" class="cta">Choose saved image ${icon('right')}</button>
-  <p id="pascalStatus" role="status">You can also use the saved full-size JPEG or the recovered .bin file. Your copy stays in this tab.</p>
-  </section>`;
+  <p>The four strips on the right hold the music program. Read them here to open the original File menu and choose a piece.</p>
+  <button id="readPascal" class="cta">Read &amp; play ${icon('right')}</button>
+  <p id="pascalStatus" role="status">Scan from iiif.archive.org · ${printInfo(r).mb} MB</p>
+  <details><summary>Use your own copy</summary>
+   <p>Choose the <a href="${e(printInfo(r).jpeg)}" target="_blank" rel="noreferrer">full October image</a> or the recovered .bin file. You can also paste the image. It stays in this tab.</p>
+   <input id="pascalInput" type="file" hidden accept=".jpg,.jpeg,.png,.bin,image/jpeg,image/png">
+   <button id="openPascal" class="secondary">Choose saved image</button>
+  </details></section>`;
   const picker=$('pascalInput') as HTMLInputElement;
+  $('readPascal').onclick=request;
   $('openPascal').onclick=()=>picker.click();
-  picker.onchange=()=>{const f=picker.files?.[0];if(f)void accept(f);picker.value=''}
+  picker.onchange=()=>{const f=picker.files?.[0];if(f)void accept(f,true);picker.value=''}
  }
- async function start(raw:Uint8Array){
+ function status(text:string,busy=false){
+  if(disposed||removePlayer||!host.querySelector('#readPascal'))return;
+  const b=$('readPascal') as HTMLButtonElement;
+  b.disabled=busy;
+  b.textContent=busy?'Reading the strips…':'Read & play';set('pascalStatus',text)
+ }
+ async function start(raw:Uint8Array,manual=false){
   const launch=await openListings(raw,r.programHashes[0]);
-  if(disposed)return;
+  if(disposed||removePlayer)return;
   const first=launch();
-  removePlayer=display(host,launch,first);
-  saved=raw;
-  if(large.open&&large.classList.contains('issueDialog'))large.close()
+  removePlayer=display(host,launch,first);saved=raw;
+  if(manual&&large.open&&large.classList.contains('issueDialog'))large.close()
  }
- async function accept(file:File){
+ async function accept(file:Blob,manual=false){
   if(disposed||reading||removePlayer)return;
   reading=true;
-  const choose=$('openPascal') as HTMLButtonElement;
-  choose.disabled=true;choose.textContent='Reading…';
-  set('pascalStatus','Checking the four strips against the recovery from October and December.');
+  status('Checking four strips against the recovery from October and December.',true);
   try{
    const raw=file.size===11648?new Uint8Array(await file.arrayBuffer()):await readPascalPage(file);
-   await start(raw);
-   if(!disposed&&file.size!==11648&&!document.querySelector('#printView .sourceImage img'))void onPhoto?.(file).catch(()=>{})
+   await start(raw,manual);
+   if(!disposed&&manual&&file instanceof File&&file.size!==11648&&!document.querySelector('#printView .sourceImage img'))void onPhoto(file).catch(()=>{})
   }catch{
-   if(disposed)return;
-   choose.disabled=false;choose.textContent='Choose another file';
-   set('pascalStatus','This copy did not match all four strips. Try the full-size October JPEG, saved without resizing, or the recovered .bin file.')
+   status('This copy did not match all four strips. Retry with the original scan or choose a full-size October JPEG.')
   }finally{reading=false}
  }
  function paste(ev:ClipboardEvent){
@@ -57,7 +58,7 @@ export function pascalPlayer(host:HTMLElement,r:any,onPhoto?:(file:File)=>Promis
   if(ev.target instanceof Element&&ev.target.closest('textarea,input,[contenteditable=true]'))return;
   const image=ev.clipboardData?.files[0];
   if(!image?.type.startsWith('image/'))return;
-  ev.preventDefault();void accept(image)
+  ev.preventDefault();void accept(image,true)
  }
  const file=saved??(local?.pascal?bytes(local.pascal):undefined);
  if(file){
@@ -65,10 +66,10 @@ export function pascalPlayer(host:HTMLElement,r:any,onPhoto?:(file:File)=>Promis
   void start(file).catch(()=>{if(!disposed)filePrompt()})
  }else filePrompt();
  document.addEventListener('paste',paste);
- return ()=>{
+ return {accept,status,dispose(){
   disposed=true;document.removeEventListener('paste',paste);
   removePlayer?.();host.replaceChildren()
- }
+ }}
 }
 
 type Session=ReturnType<Awaited<ReturnType<typeof openListings>>>;

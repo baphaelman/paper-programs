@@ -1,5 +1,5 @@
 import {$,show,set,data,local,entries,escape as e,repo,download,bytes} from '../settings';
-import {concert,pcDemo,runTitle,readBasic,savedTitle} from './play';
+import {playPascal,pcDemo,runTitle,readBasic,savedTitle} from './play';
 import {artwork} from '../art';
 import {previews,thumb,previewLabel,displayOutput} from './previews';
 import {supports,readable} from './capabilities';
@@ -45,7 +45,7 @@ function badge(r:any){
  if(r.player==='music')return ['open',r.id==='music-composer'?'Play music':'Listen'];
  if(readable(r))return ['open','Read &amp; run'];
  if(r.id==='red2blue')return ['open','Try utility'];
- if(r.status==='music')return ['open',local?'Play music':'Use a scan'];
+ if(r.status==='music')return ['open','Play music'];
  if(r.status==='archive')return ['open','View file'];
  if(r.status==='wait')return ['pending','In review'];
  if(supports(r))return ['','Use a file'];
@@ -219,8 +219,9 @@ function review(r:any){
 }
 function ownFile(r:any){
  const magazine=availableMagazine(r.id),lesson=isLesson(r.id);
- const source=magazine?'Magazine Strips':'Apple Sampler Library';
- const choose='Choose the original '+source+' PDF'+(lesson?' or the full page JPEG. Both parts of the lesson must match.':', or a matching program file.');
+ const source=magazine?'Magazine Strips':'Apple Sampler Library',basic=printInfo(r)?.source==='basic';
+ const choose=basic?'Choose a matching program file or the original JPEG from the Internet Archive image service.':
+  'Choose the original '+source+' PDF'+(lesson?' or the full page JPEG. Both parts of the lesson must match.':', or a matching program file.');
  return `<details class="ownFile" ${readable(r)?'':'open'}><summary>${readable(r)?'Use your own file instead':'Run your copy'}</summary>
  <p>${readable(r)?choose:'Internet Archive lets us display this scan, but the browser can’t read its pixels. Open the matching .bin file made with '+link(repo+'/tree/main/reader','the offline reader')+'.'}</p>
  <label class="load">Open a file on this device<input type="file" id="loadFile" accept="${magazine?'application/pdf,.bin':lesson?'application/pdf,.jpg,.jpeg':readable(r)?'application/pdf,.jpg,.jpeg,.bin':'.bin'}"></label>
@@ -249,8 +250,14 @@ export function record(r:any,direct=false,firstStrip=0,back='collection'){
  else if(r.status==='archive')panel.innerHTML=archive(r);
  else if(readable(r))panel.innerHTML=startPanel(r,direct);
  else panel.innerHTML=canPlay?ownFile(r):review(r);
- function progress(text:string){if(live()&&$('archiveStatus'))set('archiveStatus',text)}
+ const music=r.status==='music'?playPascal($('printedRecording'),r,file=>view.add(file,0),()=>void view.load(0)):undefined;
+ function progress(text:string){
+  if(!live())return;
+  if($('archiveStatus'))set('archiveStatus',text);
+  music?.status(text)
+ }
  async function startFile(file?:Blob){
+  if(music&&file&&live())return music.accept(file);
   if(!live()||!file||ready||!readable(r)||savedTitle(r.id))return;
   progress('Checking the program…');
   try{await readBasic(r,file);if(live())start(true)}
@@ -260,9 +267,11 @@ export function record(r:any,direct=false,firstStrip=0,back='collection'){
  const view=mountSource($('printView'),r,{
    direct,firstStrip,loaded:startFile,failed:progress,
    pageChanged:handleIssue,
-   started:host=>{if(!direct&&!printInfo(r)?.embedded)progress('Reading the page from '+host+'…')}
+   started:(host,index)=>{
+    if(music)music.status(index===0?'Reading the October page from '+host+'…':'Choose Read & play for the October page.',index===0);
+    else if(!music&&!direct&&!printInfo(r)?.embedded)progress('Reading the page from '+host+'…')
+   }
  });
- if(r.status==='music')concert($('printedRecording'),'magazine',r,file=>view.add(file,0));
  if(!direct&&!printInfo(r)?.embedded&&stored(r)?.file)void startFile(stored(r).file);
  function bindFile(){
   const file=$('loadFile') as HTMLInputElement;if(!file)return;

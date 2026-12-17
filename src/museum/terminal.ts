@@ -16,7 +16,8 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
  const auto=autoDraw.has(r.id);
  const pyramid=r.id==='pyramid',colors=r.id==='r-for-red';
  const hasSound=['r-for-red','hour-glass','bubble-sort'].includes(r.id);
- const returnKey=!!files;
+ const pollClock=r.id==='typing-trainer'?{line:220,ms:26.55}:r.id==='speed-drills'?{line:1110,ms:30.55}:null;
+ const returnKey=!!files||r.id==='speed-drills';
  const brush=r.id==='paint-brush',triangle=r.id==='triangle';
  const stopKey=r.id==='moire'?'\x1b':r.id==='i-ching'?'\x03':'';
  const reset=`<button id="runAgain" type="button" class="secondary" title="Restart program">${icon('reset')} Restart</button>`;
@@ -189,7 +190,7 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
   if(selector)selector.textContent=inIntro?'Go to lesson':'Original introduction';
   controls();
   session=runBasic(program,{
-   printer,pollKeys:!!files||r.id==='fastermind',delayScale:files ? .25 : 1,
+   printer,pollKeys:!!files||r.id==='fastermind'||!!pollClock,pollClock,delayScale:files ? .25 : 1,
    speaker:hasSound?speakerPort():undefined,onTone:sound?.play,
    onRun:files?(name:string)=>{
     if(!files.has(name)){fail('Unexpected companion program');return}

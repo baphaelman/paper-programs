@@ -28,10 +28,9 @@
 .printingStory>p.note{font-size:14px}
 .macImport{padding:clamp(16px,2.1vw,28px);border:1px solid var(--line);border-radius:8px;background:#fffdf6}
 .macImport h2{margin-top:10px}
-.macImport ol{padding-left:21px;margin:1em 0 1.3em;font-size:15px}
-.macImport li{padding-left:4px;margin:10px 0}
-.macImport li::marker{font-family:var(--mono);color:var(--blue)}
-.macImport small{display:block;color:var(--muted);margin-top:3px}
+.macImport details{border-top:1px solid var(--line);padding-top:10px}
+.macImport details p{margin:8px 0 12px}
+#readPascal{min-width:195px;margin-top:20px}
 .macImport a{font-weight:650}
 #pascalStatus{min-height:3.1em;font-size:14px;margin-top:12px}
 #openPascal{min-width:212px;min-height:46px;font-size:15px;padding:10px 16px}

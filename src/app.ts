@@ -67,7 +67,7 @@ function route(){
  }
  if(root==='game')showGame();
  if(root==='how')ink.open();else ink.leave();
- if(root==='extras')concert($('modernRecording'),'score');
+ if(root==='extras')concert($('modernRecording'));
  if(root==='help'){if(key==='about')about();else contribute(r)}
  prior=key||'home';
 }

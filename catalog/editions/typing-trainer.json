@@ -13,7 +13,7 @@
   ],
   "edition": "e199966106f3fb11b52d2e62a5d656a3cabde703f573e6c53be561704168e1b8",
   "permission": "catalog",
-  "status": "wait",
+  "status": "trial",
   "diskMatch": false,
   "description": "Type each letter to clear it from the screen before the line of letters grows.",
   "printings": [
@@ -31,6 +31,7 @@
   },
   "dateNote": "Credited to the October 1984 issue of Enter.",
   "stripHeader": "000000d902eb545950494e4701000000",
-  "review": "The letters advance while the program checks the keyboard. We need a reference for its timing at each level.",
-  "question": "What happens to the line when you miss a letter?"
+  "player": "text",
+  "hint": "Press 1, 2 or 3 for the difficulty, then type the letter on the left.",
+  "trial": "We timed all three levels against an Apple II emulator. A missed letter stayed in place. The line shortened after the correct key. Timing varies by device."
 }

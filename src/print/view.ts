@@ -85,7 +85,8 @@ function hintSource(r:any,n:number){
  const s=printInfo(r,n);
  return s?s.host+' · '+s.mb+' MB':'';
 }
-export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,firstStrip?:number,pageChanged?:(index:number,pending:number,original?:string,failure?:string)=>void,loaded?:(file?:Blob)=>void|Promise<void>,failed?:(msg:string)=>void,started?:(host:string)=>void}={}){
+export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,firstStrip?:number,pageChanged?:(index:number,pending:number,original?:string,failure?:string)=>void,loaded?:(file?:Blob)=>void|Promise<void>,failed?:(msg:string)=>void,started?:(host:string,index:number)=>void}={}){
+ const runnable=readable(r)||r.status==='music';
  // The private emulator still runs its own disk. For the three games its
  // old reduced display strips lack enough rows to point at one letter.
  const precise=printInfo(r)?.key===issueKey&&printInfo(r)?.embedded;
@@ -190,7 +191,7 @@ export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,firstSt
   for(const el of mounts){
    el.querySelector('.plateNote')!.textContent=caption();
    el.querySelector('.plateWindow')?.classList.toggle('pending',loading);
-   const load=el.querySelector<HTMLButtonElement>('.pullSheet');if(load){load.disabled=loading;load.textContent=loading?'Reading…':message?'Retry':readable(r)?'Read & run':'Show page'}
+   const load=el.querySelector<HTMLButtonElement>('.pullSheet');if(load){load.disabled=loading;load.textContent=loading?'Reading…':message?'Retry':runnable?'Read & run':'Show page'}
   }
  }
  async function load(n=0){
@@ -199,7 +200,7 @@ export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,firstSt
   if(loading)abort?.abort();
   if(initial){i=n;current=initial[n];aim(0);mode='page';sync();return}
   const info=printInfo(r,n);if(!info)return;
-  opts.started?.(info.host);pending=n;loading=true;message='';const id=++request;
+  opts.started?.(info.host,n);pending=n;loading=true;message='';const id=++request;
   const controller=new AbortController();abort=controller;
   const stop=setTimeout(()=>controller.abort(),30000);
   loadingNotice();
@@ -208,7 +209,7 @@ export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,firstSt
     if(dead||id!==request)return;
     if(controller.signal.aborted)throw Error('Cancelled');
     i=n;current=view;aim(n===0?opts.firstStrip||0:0);mode='page';sync();
-    if(n===0&&readable(r)){
+    if(n===0&&runnable){
      if(view.file)await opts.loaded?.(view.file);
      else opts.failed?.('These strips did not pass verification. You can still explore the page or use your own copy.')
     }
@@ -308,7 +309,7 @@ export function mountSource(root:HTMLElement,r:any,opts:{direct?:boolean,firstSt
     const data=printInfo(r);
     stage.innerHTML='<div class="paperPlaceholder">'+blankStrip(r)+'<span class="mono">'+(r.stripHeader?'Header · 16 bytes':'Source page')+'</span><p>'+esc(data?.name||'Scan unavailable')+'</p><small>'+esc(hintSource(r,0))+'</small></div>';
     if(data){
-      const act=button(loading?'Reading…':readable(r)?'Read &amp; run':'Show page',()=>load(0),'cta pullSheet');
+      const act=button(loading?'Reading…':runnable?'Read &amp; run':'Show page',()=>load(0),'cta pullSheet');
       if(!big)act.id='readArchive';act.disabled=loading;
       stage.firstElementChild!.append(act)
     }

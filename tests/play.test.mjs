@@ -20,8 +20,25 @@ test('An optical grid cannot enable an untested browser player',()=>{
   assert(r.hint&&r.trial&&r.programHashes.length);
   const key=read('catalog/locations.json').records[r.id][0].key;
   if(!readable(r))assert(!key.startsWith('sampler-'),r.id);
-  else assert.match(key,/^(sampler|magazine)-\d+$/);
+  else assert.match(key,/^(sampler|magazine|basic)-\d+$/);
  }
+});
+test('Internet Archive image calibrations point to the correct edition and full source',()=>{
+ const refs=read('catalog/locations.json').records;
+ for(const [id,g] of Object.entries(read('src/sampler/basic.json'))){
+  const record=records.find(r=>r.id===id);
+  assert(readable(record));
+  assert.equal(refs[id][0].key,'basic-'+g.page);
+  assert.equal(g.file,record.programHashes[0]);
+  assert.equal(new URL(g.url).origin,'https://iiif.archive.org');
+  assert(g.url.includes('_'+String(g.page-1).padStart(4,'0')+'.jp2/'));
+  assert.equal(g.points.length,Math.ceil((g.rows-1)/g.step)+1)
+ }
+ const oct=read('src/pascal/iiif.json'),saved=read('src/pascal/geometry.json');
+ assert.equal(new URL(oct.url).origin,'https://iiif.archive.org');
+ assert.equal(oct.fileHash,saved.fileHash);
+ assert.notEqual(oct.sha256,saved.sha256);
+ assert.deepEqual(oct.strips.map(g=>g.sha256),saved.strips.map(g=>g.sha256))
 });
 test('A lesson needs all strips and the fingerprints of both original files',async()=>{
  const locations=read('catalog/locations.json').records,pages=read('catalog/sampler-pages.json');

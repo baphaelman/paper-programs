@@ -1,9 +1,11 @@
 import {sha} from '../settings';
+import {fetchIIIF} from '../print/iiif';
 
 // Only a selected, previously measured archive range is accepted.
 const prefix='https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20';
 const pdf={sampler:prefix+'Apple%20Sampler%20Library.pdf',magazine:prefix+'-%20Magazine%20Strips.pdf'};
 export async function fetchVerified(info:any,signal:AbortSignal){
+ if(info.iiif)return fetchIIIF(info.iiif,info.length,info.sha256,signal);
  const url=pdf[info.source as 'magazine'|'sampler'];
  if(!url||info.length<1||info.length>12000000)throw Error('Unknown page');
  const end=info.offset+info.length-1;
