@@ -100,9 +100,51 @@ h1 em{color:var(--blue);font-style:italic;font-weight:540}
 .num{color:var(--blue);font-size:14px}
 .essay{max-width:740px;margin:40px 0 0;border-top:1px solid var(--line);padding-top:20px}
 .essay h2{font-size:31px;margin:25px 0 13px}.essay .actions{gap:10px}
-#ink,#inkbar{display:block;width:100%;accent-color:var(--blue);margin:0}
-#ink{aspect-ratio:2.75;image-rendering:pixelated;cursor:ew-resize;border:1px solid var(--line);touch-action:pan-y}#inkbar{margin:10px 0 2px}
-.ends{font-size:13px;color:var(--muted)}
+.howgrid .viewer{grid-area:1/1;min-width:0}
+.inkStory{min-width:0}
+.inkResults{margin:21px 0 12px;border-top:1px solid var(--line);padding-top:14px}
+.inkResults p{font-size:15px;margin-bottom:9px;color:var(--ink)}
+.inkResults>div{display:grid;align-items:center;grid-template-columns:83px 1fr 48px;gap:10px;margin-top:5px;font-size:14px}
+.inkChecks{display:flex;gap:5px}
+.inkChecks i{display:grid;place-items:center;flex:1;height:24px;background:#d3e6db;color:#115343;border-radius:3px;font-style:normal}
+.inkChecks i.miss{background:#e8e5d9;color:#64665e}
+.inkChecks .symbol{width:15px;height:15px;stroke-width:2.6}
+.inkResults b{font:500 14px var(--mono);text-align:right}
+.inkPages,.inkTools,.inkTools>div{display:flex;align-items:center;gap:6px}
+.inkPages{margin:6px 0 10px}
+.inkPages button,.inkTools button{border:1px solid var(--line);font-weight:600;font-size:14px;padding:6px 11px;border-radius:6px;min-height:37px}
+.inkPages button{flex:1;display:flex;align-items:center;justify-content:space-between;gap:4px}
+.inkPages span{font:500 12px var(--mono);white-space:nowrap}
+.inkPages [aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.inkTools{justify-content:space-between;margin:10px 0 6px}
+#inkDetail{width:6.4em;padding-inline:3px}
+.inkTools [aria-pressed=true]{border-color:var(--blue);background:#e9eefc;color:var(--dark)}
+.viewer button:enabled:hover{border-color:var(--blue)}
+.viewer button:active{transform:none}
+#ink{aspect-ratio:2.5;position:relative;isolation:isolate;border-radius:6px;background:#ece9dc;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+#inkRequest{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;font:500 13px var(--mono)}
+#inkLoad{font-size:15px;padding:10px 18px}
+#inkImages,.inkLayer,#inkbar{position:absolute;inset:0;overflow:hidden}
+.inkLayer img{display:block;position:absolute;width:var(--scan-width);max-width:none;left:var(--scan-x);top:var(--scan-y);height:auto}
+.magnified .inkLayer img{image-rendering:pixelated}
+#inkFiltered{filter:url(#redLight);clip-path:inset(0 0 0 var(--split))}
+#inkDivider{position:absolute;top:0;height:100%;width:3px;left:var(--split);transform:translateX(-50%);background:var(--sun);box-shadow:0 0 0 1px #161b2890}
+#inkDivider .symbol{position:absolute;top:80%;width:18px;height:18px;max-width:none;transform:translate(-50%,-50%);stroke-width:2.5}
+#inkDivider .icon-prev{left:calc(50% - 6px)}
+#inkDivider .icon-next{left:calc(50% + 6px)}
+#inkDivider:before{content:"";display:block;width:34px;height:34px;border-radius:50%;position:absolute;left:50%;top:80%;transform:translate(-50%,-50%);background:var(--sun);box-shadow:0 0 0 1px #161b2860,0 1px 4px #161b2850}
+#inkbar{width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#ink:has(#inkbar:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
+@media(max-width:760px){.howgrid .viewer{grid-area:auto}.howgrid .inkStory{display:contents}.howgrid .inkStory h2{margin:0}.howgrid .inkResults{grid-row:4;margin:0}.howgrid #inkTest{grid-row:5}}
+@media(max-width:440px),(min-width:761px) and (max-width:995px){
+ .inkTools,.inkTools>div,.inkPages{gap:4px}
+ .inkPages button,.inkTools button{font-size:13px;padding-inline:7px}
+ .inkPages span{font-size:11px}
+ .inkResults>div{grid-template-columns:70px 1fr 45px;gap:7px}
+ #inkRequest{font-size:12px;gap:8px}
+ #inkDetail{width:5.9em}
+}
+@media(max-width:350px){.inkPages button,.inkTools button{padding-inline:5px;font-size:12px}}
 .gameFrame{grid-template-columns:minmax(0,1.55fr) minmax(270px,1fr);align-items:start}
 .gameFrame h1{font-size:clamp(44px,5vw,67px);margin:12px 0 18px}.gameFrame .lede{font-size:18px}
 .display{padding:clamp(10px,1.6vw,19px);border-radius:9px;background:#151828;border:1px solid #161b28;position:relative}

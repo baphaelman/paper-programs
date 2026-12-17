@@ -344,6 +344,9 @@ dialog.paperDialog #zoomView{max-height:none;background:none;min-height:400px;ov
 .appleDisplay #console[hidden]{display:none}
 .appleDisplay #paperOutput{color:#252b35;background:#fffdf4;overflow:auto;overscroll-behavior:contain;padding:2cqw 3cqw;letter-spacing:var(--print-gap,0);font:500 var(--print-size,1.9cqw)/1.1 var(--mono);white-space:pre}
 .appleDisplay #paperOutput span{display:block;width:max-content;margin-inline:auto}
+/* 60 columns at 10 per inch and 36 rows at 6 per inch make a square. */
+.appleDisplay #paperOutput.lovePrint{font:700 1.92cqw/1 "Courier","Courier New",var(--mono);letter-spacing:0}
+.appleDisplay #paperOutput.lovePrint:not(.enlarged){padding-top:2.94cqw}
 .appleDisplay #paperOutput.enlarged{font-size:max(14px,3cqw);letter-spacing:0}
 .appleDisplay #paperOutput:focus-visible{outline:2px solid #92b1ff;outline-offset:4px}
 .drawActions,.printerTools,.afterScreen{display:flex;gap:9px;align-items:center;margin-top:12px;flex-wrap:wrap}
@@ -357,7 +360,7 @@ dialog.paperDialog #zoomView{max-height:none;background:none;min-height:400px;ov
 #panel .printerTools .tabs{display:flex;margin:0;width:auto}
 #panel .printerTools .tabs button{font-size:14px;padding:6px 13px}
 .printerTools .quiet{color:var(--blue);font-size:14px}
-.printerTools #paperZoom{margin-left:auto;min-width:56px}
+.printerTools #paperZoom{margin-left:auto;min-width:4.2em}
 @media(max-width:418px), (min-width:761px) and (max-width:860px){
  .printerTools{gap:5px}
  .printerTools .quiet{font-size:13px}

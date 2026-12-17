@@ -227,6 +227,9 @@
 .monitorText:has(.screenKeys[aria-invalid=true]){outline:2px solid #ae3321;outline-offset:3px}
 .typeHere{display:inline-flex;align-items:center;min-height:40px;gap:7px;font:550 14px var(--sans);color:var(--blue);cursor:text}
 .typeHere:before{content:"";flex:none;width:8px;height:12px;background:currentColor}
+#keyboard #pageText{justify-self:start;padding:3px 9px;line-height:1.1}
+#keyboard #pageText:disabled{opacity:.55;cursor:default}
+@media(max-width:400px){#keyboard #pageText{font-size:13px;padding-inline:3px}}
 #panel:has(.screenKeys[readonly]) .typeHere{color:var(--muted);cursor:default}
 #panel:has(.screenKeys[readonly]) .typeHere:before{background:none;border:1px solid}
 @media(max-width:400px){.typeHere{font-size:12px;gap:5px}.typeHere:before{width:6px;height:10px}}

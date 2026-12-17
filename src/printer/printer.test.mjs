@@ -1,6 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {routeOutput} from './index.js';
+import {drawGrid,loveMessage} from './grid.js';
+
+test('The Love example has 60 columns and 36 rows, with spaces as wide as ink',()=>{
+ assert.equal(loveMessage.length,60);
+ const marks=[];
+ const ctx={canvas:{width:1144,height:1144},fillRect(){},fillText(...args){marks.push(args)}};
+ const lines=Array(36).fill(' '.repeat(60));
+ lines[0]=loveMessage;
+ lines[1]='I W';
+ lines[35]=' '.repeat(59)+'*';
+ drawGrid(ctx,lines);
+ assert.equal(marks.length,63);
+ assert.deepEqual(marks[0],['*',41,47,18]);
+ assert.deepEqual(marks[59],['*',1103,47,18]);
+ assert.deepEqual(marks.slice(60),[['I',41,77,18],['W',77,77,18],['*',1103,1097,18]]);
+});
 
 function testScreen(options={}){
  let display='',paper='',next='';

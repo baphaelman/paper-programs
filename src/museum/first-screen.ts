@@ -5,9 +5,10 @@ import {speakerPort} from '../speaker/index';
 import {renderTrack} from '../speaker/track';
 import {isLesson} from '../lessons/index';
 import {sha} from '../settings';
+import {drawGrid,loveMessage} from '../printer/grid.js';
 
 type Frame={width:number,height:number,rgba:Uint8ClampedArray,mixed:boolean};
-export type Output={uri:string,kind:'screen'|'notes'};
+export type Output={uri:string,kind:'screen'|'notes'|'paper'};
 
 function monitor(text:string,mask:string,frame?:Frame):Output|undefined{
  const c=document.createElement('canvas');
@@ -61,6 +62,29 @@ export async function firstScreen(r:any,bytes:Uint8Array,signal:AbortSignal):Pro
     notes.forEach((n,i)=>g.fillRect(12+n.start*536/duration,338-(p[i]-min)*292/span,Math.max(2,n.tone.seconds*536/duration-1),6));
     stop({kind:'notes',uri:c.toDataURL('image/png')})
    },()=>stop())
+  }else if(r.id==='love'){
+   // Re-run the printed example on page 60. The preview has
+   // its own keyboard queue. An interactive run always starts blank.
+   let paper='';
+   const printer=runBasic(bytes,{
+    printer:true,delayScale:0,
+    onPrint:(text:string)=>{paper=text},
+    onScreen:(_:string,mode:string)=>{
+     if(mode!=='done')return;
+     // The interpreter flushes the printer after reporting the last frame.
+     queueMicrotask(()=>{
+      if(done)return;
+      const lines=paper.trim().split('\n');
+      if(lines.length!==36||lines.some(line=>line.length!==60)||lines[0]!==loveMessage)return stop();
+      const c=document.createElement('canvas');
+      c.width=c.height=1144;
+      drawGrid(c.getContext('2d')!,lines);
+      stop({kind:'paper',uri:c.toDataURL('image/png')})
+     })
+    },onError:()=>stop()
+   });
+   task=printer;
+   printer.send(loveMessage+'\r ')
   }else{
    task=runBasic(bytes,{
     delayScale:0,pollKeys:isLesson(r.id)||r.id==='fastermind',printer:r.player==='printer',

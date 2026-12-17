@@ -88,7 +88,7 @@ export async function ownPage(r:any,file:Blob,i:number,calibrated=false){
  const item={...photo,boxes:ref?.boxes||r.pageRefs?.[i]?.area||[],strips,rotations:ref?.rotations||[],index:i,source:'Your page image',url:r.printings?.[i]?.url||r.url,isOwner:true};
  remember(r,item);return item
 }
-async function archiveImage(info:any,signal:AbortSignal){
+export async function loadArchiveImage(info:{jpeg:string,width:number,height:number},signal:AbortSignal){
  const url=new URL(info.jpeg);
  if(url.origin!=='https://archive.org'||!url.pathname.startsWith('/download/'))throw Error('Unexpected archive location.');
  const img=new Image();img.referrerPolicy='no-referrer';
@@ -103,8 +103,12 @@ async function archiveImage(info:any,signal:AbortSignal){
   if(signal.aborted)throw Error('Cancelled');
   img.src=url.href;await Promise.race([img.decode(),stopped]);
   if(!img.naturalWidth||Math.abs(img.naturalWidth/img.naturalHeight-info.width/info.height)>.045)throw Error('Page layout changed.');
-  return {width:img.naturalWidth,height:img.naturalHeight,original:img.src,clean:img.src,remote:true}
+  return img
  }finally{signal.removeEventListener('abort',cancel)}
+}
+async function archiveImage(info:any,signal:AbortSignal){
+ const img=await loadArchiveImage(info,signal);
+ return {width:img.naturalWidth,height:img.naturalHeight,original:img.src,clean:img.src,remote:true}
 }
 // Only populated by an explicit request for previews. Retaining a few
 // verified ranges lets a visitor open an exhibit without a second download.

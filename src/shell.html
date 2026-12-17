@@ -139,13 +139,48 @@
 <section id="how" class="page inner" hidden>
   <div class="over">How it works</div><h1>From ink to instructions</h1>
   <p class="lede">In 1985, Cauzin sold a scanner that plugged into a home computer. You lined it up with a strip in a magazine. Each pair of little squares represented a zero or a one.</p>
-  <div class="howgrid">
-   <div class="viewer"><canvas id="ink" aria-label="A magnified section of the example strip with a red overprint on the left and isolated black ink on the right"></canvas>
-    <input type="range" min="0" max="100" value="55" id="inkbar" aria-label="Change the split between the original and cleaned examples">
-    <div class="ends"><span>With overprint</span><span>Black ink isolated</span></div>
+  <section class="howgrid" aria-labelledby="inkTitle">
+   <div class="inkStory">
+    <h2 id="inkTitle">What if the ink overlaps?</h2>
+    <p>In 1986, <em>Nibble Mac</em> printed red titles across the barcodes. We needed all five strips to recover each page’s software. A red filter makes the letters fade while the black dots stay dark.</p>
+    <div class="inkResults" aria-live="polite" aria-atomic="true">
+     <p><strong id="inkName"></strong> · Strips that passed the check</p>
+     <div id="inkGray"></div><div id="inkRed"></div>
+    </div>
+    <p class="note" id="inkTest"></p>
    </div>
-   <div><h2>What if the ink overlaps?</h2><p>In one <a href="https://archive.org/details/nibble-mac-may-june-1986/page/n26/mode/1up" target="_blank" rel="noreferrer">1986 issue</a> a red headline crossed five strips. Reading in gray picked up just one. Separating red from black recovered all five.</p><p>Move the divider to try it on a reconstruction of the Red to Blue barcode. We added the red lettering to demonstrate the effect.</p></div>
-  </div>
+   <div class="viewer">
+    <p id="inkSource" class="note"></p>
+    <div class="inkPages" role="group" aria-label="Choose a magazine page" aria-describedby="inkSource">
+     <button data-ink-page="0" aria-describedby="inkSource">MacSPRINT <span>p. 25</span></button>
+     <button data-ink-page="1" aria-describedby="inkSource">Cursor Editor <span>p. 38</span></button>
+    </div>
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+     <filter id="redLight" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feColorMatrix type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 1 0"/>
+     </filter>
+    </defs></svg>
+    <div id="ink">
+     <div id="inkImages" hidden>
+      <div class="inkLayer" id="inkOriginal"></div>
+      <div class="inkLayer" id="inkFiltered" aria-hidden="true"></div>
+      <div id="inkDivider" aria-hidden="true"></div>
+      <input type="range" min="0" max="100" value="50" id="inkbar" aria-label="Slide to reveal more of the original scan" aria-describedby="inkHint">
+     </div>
+     <div id="inkRequest">
+      <span id="inkNotice" role="status">Nibble Mac · May/June 1986</span>
+      <button id="inkLoad" class="cta" aria-describedby="inkSource">Load page 25</button>
+     </div>
+    </div>
+    <div class="inkTools">
+     <div role="group" aria-label="Compare printing">
+      <button data-ink-split="100">Original</button><button data-ink-split="50">Split</button><button data-ink-split="0">Red filter</button>
+     </div>
+     <button id="inkDetail" aria-pressed="false">Close-up</button>
+    </div>
+    <p class="note" id="inkHint">Drag the divider or use the arrow keys to compare the same dots.</p>
+   </div>
+  </section>
   <div class="essays">
    <article><b class="num">01</b><h3>Keep the original</h3><p>We record where the page came from and keep its margins and marks. A cleaned view can make the dots easier to see. It never replaces the source.</p></article>
    <article><b class="num">02</b><h3>Read one row at a time</h3><p>The reader follows each strip as the page bends. When a file spans several strips, their sequence numbers tell us how to join it.</p></article>

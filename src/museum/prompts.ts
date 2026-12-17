@@ -78,7 +78,7 @@ const notes:Record<string,Record<number,Guide>>={
  'tv-plot':{740:tap('YN','Press Y for another plot or N to finish.')},
  fastermind:{205:anyKey('Press any key to begin. This printing gives eight guesses.'),300:enter('Use four digits from 1 to 9. Repeats are allowed. Black means the right position.','Four digits')},
  'polar-hex-sign':{10:draw},'surface-plane':{10:draw},circle:{199:clear},snowflake:{360:clear},vortex:{250:clear},
- love:{60:enter('Use 1–60 characters without commas. Try a short word.','Your message'),80:anyKey('Press any key to make the printout. It will appear under Paper.')},
+ love:{60:enter('Type 1–60 characters without commas or use the text from page 60.','Your message'),80:anyKey('Press any key to make the printout. Look for LOVE in the gaps.')},
  sunrise:{
   120:tap('YN','Press Y for a paper copy or N for the screen. Times are in GMT.'),
   200:enter('Use month,day together, such as 7,4 for July 4.','7,4'),

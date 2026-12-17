@@ -12,8 +12,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-action]').forEach(b=>b.oncli
 document.querySelector<HTMLAnchorElement>('.skip')!.onclick=e=>{e.preventDefault();$('content').focus()};
 const labels:any={collection:'Collection',home:'The printed software archive',help:'Contribute',how:'How it works',about:'Credits',extras:'Modern examples',game:'Star Catch',pennants:'Paper Pennants'};
 library();
-document.fonts?.ready.then(()=>inkExample());
-if(!document.fonts)inkExample();
+const ink=inkExample();
 
 let prior='',collectionSlug='',oldY=0,explicit='',previousTitle='';
 document.addEventListener('click',e=>{
@@ -53,6 +52,7 @@ function route(){
   }
  }
  if(root==='game')showGame();
+ if(root==='how')ink.open();else ink.leave();
  if(root==='extras')concert($('modernRecording'),'score');
  if(root==='help'){if(key==='about')about();else contribute(r)}
  prior=key||'home';

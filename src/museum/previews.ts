@@ -11,7 +11,7 @@ const groups=new Map<string,Group>();
 const cached=new Map<string,string>();
 const firstFrames=new Map<string,Output>();
 const sample=(r:any)=>data.outputs[r.id]??local?.outputs?.[r.id]??firstFrames.get(r.id);
-const names:Record<string,string>={screen:'Screen',text:'Screen',paper:'Printout',notes:'Pitch chart',page:'Scan',art:'Illustration'};
+const names:Record<string,string>={screen:'Screen',text:'Screen',paper:'Sample print',notes:'Pitch chart',page:'Scan',art:'Illustration'};
 const picture=(kind:string,src:string,alt:string):Picture=>({
  kind,html:`<span class="previewPhoto ${kind==='page'?'scanPhoto':kind}"><img referrerpolicy="no-referrer" alt="${e(alt)}" src="${e(src)}"></span>`
 });
@@ -21,6 +21,7 @@ function drawing(r:any):Picture{
 function output(r:any):Picture|undefined{
  const image=sample(r);
  const kind=image?.kind==='screen'&&r.player!=='graphics'?'text':image?.kind;
+ if(r.id==='love'&&kind==='paper')return picture(kind,image.uri,'Love run with the message printed on page 60. The gaps in the text spell LOVE.');
  return image&&picture(kind,image.uri,names[kind]+' from a sample run of '+r.title)
 }
 function page(r:any,url:string):Picture{
@@ -123,7 +124,7 @@ export function previews(toolbar:string,region:string,records:any[]){
   }else if(remaining){
    note.textContent=consent()+(records.some(canRead)?' “Both” also runs silent previews.':'')
   }else{
-   note.textContent=allLocal?'Pages are stored locally. Pair them with program output or artwork.':
+   note.textContent=allLocal?'Pages are stored locally. Screens and printouts show sample runs.':
      records.some(canRead)?'Scans loaded. “Both” also runs silent previews.':'Scans loaded. Illustrations are labeled where output is unavailable.'
   }
  }
@@ -132,7 +133,7 @@ export function previews(toolbar:string,region:string,records:any[]){
    if(only&&key!==only)continue;
    const src=urls.get(key),wanted=needPages(group.mode);
    const views=selected(r,group.mode,src);
-   const tag=views.map(v=>names[v.kind]).join(' + ');
+   const tag=views.map(v=>v.kind==='paper'&&r.id==='love'?'Page example':names[v.kind]).join(' + ');
    if(box.dataset.showing!==tag){
     box.innerHTML=views.map(v=>v.html).join('');
     box.dataset.showing=tag;box.classList.toggle('paired',views.length===2)

@@ -5,6 +5,7 @@ import {soundSwitch} from '../speaker/browser';
 import {icon} from '../icons';
 import {promptGuide} from './prompts';
 import {inkCode,makePalette} from './ink';
+import {loveMessage} from '../printer/grid.js';
 
 type Picture={width:number,height:number,rgba:Uint8ClampedArray,mixed:boolean};
 const autoDraw=new Set(['albers','kaleidoscope','black-mask','slinky','rotating-fan','big-zeez','compuglory','moire']);
@@ -20,7 +21,8 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
  const stopKey=r.id==='moire'?'\x1b':r.id==='i-ching'?'\x03':'';
  const reset=`<button id="runAgain" type="button" class="secondary" title="Restart program">${icon('reset')} Restart</button>`;
  const field=auto||pyramid?'':'<input class="screenKeys" id="line" form="keyboard" aria-label="Type on the Apple II screen" type="text" maxlength="200" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="characters" enterkeyhint="enter">';
- const keyForm=`<form id="keyboard"><label for="line" class="typeHere">Type on screen</label>
+ const inputAction=r.id==='love'?'<button type="button" class="secondary" id="pageText">Use page text</button>':'<label for="line" class="typeHere">Type on screen</label>';
+ const keyForm=`<form id="keyboard">${inputAction}
  <button class="cta" id="submitLine" type="submit">Return</button><span id="directKey" hidden>One key</span><span id="choicesYN" hidden><button type="button" class="secondary">Y</button><button type="button" class="secondary">N</button></span>${reset}</form>`;
  player.innerHTML=`<div class="monitorText" role="group" aria-label="Program screen" tabindex="${field?-1:0}"><div class="appleDisplay">
  <canvas id="picture" aria-label="${esc(r.description)}" role="img" hidden></canvas>
@@ -49,6 +51,8 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
  const paper=$('paper') as HTMLButtonElement,save=$('savePaper') as HTMLButtonElement;
  const zoom=$('paperZoom') as HTMLButtonElement;
  const sheet=$('paperOutput');
+ const useExample=$('pageText') as HTMLButtonElement|null;
+ if(useExample)sheet.classList.add('lovePrint');
  let state='running',last='',mask='',paused=false,paperText='',printed=false,inIntro=false;
  let session:ReturnType<typeof runBasic>,ended=false,question=0;
  const inks:ReturnType<typeof makePalette>|null=(brush||triangle)?makePalette($('inkNumbers'),triangle,n=>{
@@ -79,8 +83,9 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
   if(!auto&&!pyramid){
    entry.readOnly=!ready||printed;submit.disabled=!ready||printed;
    entry.hidden=printed||state==='done';
-   const label=player.querySelector<HTMLElement>('.typeHere')!;
-   label.textContent=printed?'Viewing paper':state==='done'?'Finished':paused?'Paused':!ready?'Working…':'Type on screen';
+   const label=player.querySelector<HTMLElement>('.typeHere');
+   if(label)label.textContent=printed?'Viewing paper':state==='done'?'Finished':paused?'Paused':!ready?'Working…':'Type on screen';
+   if(useExample)useExample.disabled=entry.readOnly||question!==60||!!entry.value;
    const oneKey=state==='key'&&!!cue?.keys;
    show('choicesYN',oneKey&&cue?.keys==='YN');
    show('directKey',oneKey&&cue?.keys!=='YN');
@@ -117,7 +122,7 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
     r.id==='i-ching'||r.id==='r-for-red'||r.id==='robot-minefield'?first:'Press one key. Follow the prompt on the screen.';
   const done=files?'Your results stay on screen. Choose Restart to try again.':'Program finished. Choose Restart for another run.';
   const text=paused?'Paused. Choose Resume to continue.':printed?
-   'Paper preview. You can scroll or save the printout. Nothing goes to a real printer.':
+   (r.id==='love'?'Look at the empty spaces. They spell LOVE. You can enlarge or save the printout.':'Paper preview. You can scroll or save the printout. Nothing goes to a real printer.'):
    (ready&&cue?cue.text:({key,line,running:pyramid&&!picture.hidden?'Change the speed, or pause to inspect a single angle.':art?first:'Working…',done} as Record<string,string>)[state]);
   const hint=printer&&paperText&&!printed&&state==='done'?'Printout ready. Choose Paper to see it.':text;
   if($('keyMode').textContent!==hint)set('keyMode',hint)
@@ -253,10 +258,16 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
    }else if(state==='line'){
     const value=entry.value.toUpperCase().replace(/[^\x20-\x7e]/g,'');
     if(entry.value!==value)entry.value=value;
+    if(useExample)useExample.disabled=!!value;
     screen.setAttribute('aria-live',value?'off':'polite');
     session.editLine(value)
    }
   }
+  if(useExample)useExample.onclick=()=>{
+   if(entry.readOnly||question!==60||entry.value)return;
+   entry.value=loveMessage;echo();
+   entry.focus({preventScroll:true})
+  };
   entry.onclick=()=>entry.setSelectionRange(entry.value.length,entry.value.length);
   entry.oninput=ev=>{if(!(ev as InputEvent).isComposing)echo()};
   entry.oncompositionend=echo;

@@ -24,6 +24,8 @@ The [front page](https://baphaelman.github.io/paper-programs/) shows two screens
 
 On the [collection page](https://baphaelman.github.io/paper-programs/#collection), choose **Pages** to request the scans for just the displayed cards, **Both** to compare a page with program output, or **Page + art** to see it with an illustration. Images from the same issue page share a request. The controls name the sources and estimated transfer before anything loads. **Both** can also produce a silent first screen from a verified program. For titles without a working preview, the illustration is labeled. Search and paging alone never request scans.
 
+For [Love](https://baphaelman.github.io/paper-programs/#item/love), **Both** runs the recovered program with the 60 characters printed across the top of the example on page 60. The gaps between characters form the picture. Open the program to start with a blank prompt. Type your own message or choose **Use page text**, press Return, then press any key to print.
+
 Open any title in the [collection](https://baphaelman.github.io/paper-programs/#collection). Each link names the external archive that will supply its page. The selected printing and its barcode remain on screen beside the activity. Try the Original, Cleaned and Barcode controls. Use the slider or arrow keys to follow the printed squares. The expand button opens a larger view without restarting the program.
 
 A shared link waits for a click before contacting the archive. The [viewer notes](src/print/README.md) explain how the two archives supply images, the local fallback, and the distinction between a scan and a reconstructed strip.

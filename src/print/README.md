@@ -13,7 +13,24 @@ The catalog and the printed source stay together when a program starts. The date
 
 The page buttons use the first printing for each card. The gallery deduplicates page keys, renders the large document images one at a time and caps its recent range cache. Moving to another group cancels pending requests. A failed page can be retried. An incomplete read keeps the existing illustration or output visible. Only the separate exhibit shows additional issues or continuation pages.
 
-**Both** can ask the local interpreter for the first screen of a verified program. This silent run receives no keystrokes. It stops at the input prompt, a short graphics sample or a time limit. It never reads a personal file, saves user input, counts a visit or transfers its state to the exhibit. **Pages** and **Page + art** do not start programs.
+**Both** can ask the local interpreter for the first screen of a verified program. The silent run normally stops at an input prompt, a short graphics sample or a time limit. Love has a printed example. Its preview sends the 60 characters from the top row of [page 60](https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/Cauzin%20Softstrip%20Apple%20Sampler%20Library.pdf#page=30), followed by Return and Space, to the verified program. Its 60 columns and 36 rows form a square. We checked the positions of marks and blanks against the scan. This comparison does not establish the exact typeface or printer model.
+
+Previews never read a personal file, save visitor input, count a visit or transfer state to the exhibit. **Pages** and **Page + art** do not start programs.
+
+### Reading through red ink
+
+The [comparison](https://baphaelman.github.io/paper-programs/#how) uses two pages of the May/June 1986 issue of *Nibble Mac*. Choosing a title or its load button requests just that page from archive.org. The split view draws the same scan twice at the same scale and position. A color matrix copies the red intensity into all three channels of the filtered view. Black ink stays dark while red ink becomes lighter. Some of the title remains visible.
+
+The counts are measurements of the [magazine PDF](https://archive.org/download/nibble-mac-may-june-1986/1986-06_NibbleMac.pdf). We held the five strip positions fixed on each page. For both grayscale and red we tried the same nine settings, each with ordinary and row-adjusted readings. A position counts if at least one result passed the strip checks.
+
+| Printed page | PDF page | Passing strips in grayscale | Passing strips with red | Files assembled from the most frequent readings |
+| --- | --- | --- | --- | --- |
+| [25](https://archive.org/details/nibble-mac-may-june-1986/page/n26/mode/1up) | 27 | 3 | 1, 2, 3, 4, 5 | MacSPRINT |
+| [38](https://archive.org/details/nibble-mac-may-june-1986/page/n39/mode/1up) | 40 | 1, 2, 4 | 1, 2, 3, 4, 5 | Cursor Editor and Cursor Demo |
+
+One strip on page 38 gave conflicting readings. The most frequent red readings agreed with a second test using the brightest channel at each point. Both came from the same scans. We have no independent disk copy that confirms every byte.
+
+The public viewer shows archive.org’s compressed page images. These are good enough to see the overprint but lost detail in our test. With the same settings on those web images, red gave three passing strips on page 25 and none on page 38. The slider changes the displayed image only. It does not run the reader or recalculate the counts.
 
 ## What the panels mean
 

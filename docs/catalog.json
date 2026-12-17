@@ -2108,7 +2108,7 @@
     "permission": "catalog",
     "status": "trial",
     "diskMatch": false,
-    "description": "Print a tribute to Robert Indiana’s LOVE design using a message of your own.",
+    "description": "Your message repeats across the paper. The gaps spell out Robert Indiana’s LOVE.",
     "printings": [
       {
         "publication": "Apple Sampler Library",
@@ -2124,9 +2124,9 @@
     },
     "dateNote": "The Best of Creative Computing, volume 1 is the source credited in the sampler.",
     "stripHeader": "000000b405384c4f56452e5301000000",
-    "hint": "Type 1–60 characters without commas and press Return. A key sends the design to the paper preview.",
+    "hint": "Type a message or choose Use page text for the 1985 example. Press Return, then any key to print.",
     "player": "printer",
-    "trial": "A six-letter message filled all 36 rows of the design on the simulated printer."
+    "trial": "With the message from page 60, the program put ink and blanks in the same 2,160 positions as the printed example."
   },
   {
     "id": "lunatic",
