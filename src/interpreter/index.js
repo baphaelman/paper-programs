@@ -367,9 +367,15 @@ function createMachine(bytes, devices) {
     else if (match('SCRN(')) {
       const x = count();requireToken(',');v = graphics.scrn(x,count());requireToken(')');
     }
+    else if (match('PDL')) {
+      requireToken('(');const channel=count();requireToken(')');
+      check(devices.paddles&&(channel===0||channel===1),'Paddle unavailable');
+      v=devices.paddles.axis(channel);
+    }
     else if (match('PEEK')) {
       requireToken('(');const port = address();requireToken(')');
       if(port===37)v=tty.row();
+      else if(devices.paddles&&(port===0xc061||port===0xc062))v=devices.paddles.button(port-0xc061)?128:0;
       else{
         check(port === 0xc000 || devices.pollKeys && port === 0xc010, 'Unsupported PEEK');
         v = keyLatch;
@@ -463,6 +469,10 @@ function createMachine(bytes, devices) {
     if (index >= code.length) return;
     calls = 0;
     const line = code[index];
+    // Color Demosoft waits for either paddle button before drawing.
+    if(devices.paddles&&line.number===900&&!devices.paddles.pending()&&keyLatch<128){
+      waiting={key:true,poll:true,number:900};return
+    }
     if (!idlePoll && devices.pollKeys && (line.part.includes('PEEK') || line.part[0] === 'WAIT')) {
       if (keyLatch < 128 || polled.has(index)) {waiting = {key:true,poll:true,number:line.number};return;}
       polled.add(index);
@@ -479,7 +489,7 @@ function createMachine(bytes, devices) {
           // one-off test during animation keeps running without blocking.
           const checkingKey = poll && tokens[pos-3] === '<' && tokens[pos-2] === '128';
           const target = count();
-          if (checkingKey && target === line.number) waiting = {key:true,poll:true,number:line.number};
+          if ((checkingKey||devices.paddles&&poll) && target === line.number) waiting = {key:true,poll:true,number:line.number};
           go(target);return;
         }
       } else check(peek() === 'GOTO');
@@ -552,6 +562,9 @@ function createMachine(bytes, devices) {
         break;
       case 'POKE': {
         const at = address();requireToken(',');const value = count();
+        // Brian's Theme clears its error flag and touches two switches
+        // just before TEXT. These writes never reach any host memory.
+        if(devices.brian&&value===0&&[216,0xc056,0xbffc].includes(at))break;
         if (at === 0xc010 || (devices.pollKeys && at === 0xc000)) keyLatch &= 127;
         else if (at >= 32 && at <= 35) tty.margin(at,value);
         else if (!devices.speaker?.write(at,value)) graphics.control(at,value);
@@ -663,6 +676,7 @@ function createMachine(bytes, devices) {
     tone:()=>tone,takeTone(){const pulse = tone;tone = null;return pulse;},
     pace:()=>slow,
     escape(){keyLatch = 155;},
+    enter(){keyLatch = 141;},
     line:()=>waiting?.number??code[index-1]?.number,
     screen:()=>tty.render(!!waiting && !waiting.poll),
     mode:()=>tty.returning() ? 'done' : waiting ? (waiting.key ? 'key' : 'line') : index >= code.length ? 'done' : 'running'
@@ -674,7 +688,7 @@ function createMachine(bytes, devices) {
  * No ROM, HTML injection, generated code, worker, disk or network interface.
  * Frames contain 24 lines of exactly 40 text cells with line separators.
  */
-export function runBasic(bytes,{onScreen,onError,onGraphics,delayScale=1,printer=false,onPrint,onRun,pollKeys=false,pollClock=null,speaker,onTone,onDelay}) {
+export function runBasic(bytes,{onScreen,onError,onGraphics,delayScale=1,printer=false,onPrint,onRun,pollKeys=false,pollClock=null,speaker,onTone,onDelay,paddles,brian=false}) {
   let m, timer, ended=false, pumping=false, queue='', remaining=450000, display='';
   let paused=false, speed=1;
   function stop() { ended=true;clearTimeout(timer);queue=''; }
@@ -727,6 +741,7 @@ export function runBasic(bytes,{onScreen,onError,onGraphics,delayScale=1,printer
       if (waits && onDelay) onDelay(waits);
       const pulse=m.takeTone();
       if (pulse && onTone) onTone(pulse,speed);
+      if (pulse && paddles) remaining=450000;
       m.flush();
       if (ended || paused || status==='done') return;
       // A timed exercise must observe an empty keyboard too. Let the
@@ -757,10 +772,15 @@ export function runBasic(bytes,{onScreen,onError,onGraphics,delayScale=1,printer
     send(keys) {
       if (ended || !m || m.mode()==='done') return;
       if (keys === '\x1b' && m.mode()==='running') {m.escape();return;}
+      if (paddles&&keys==='\r'&&m.mode()==='running'){m.enter();return}
       queue=(queue+String(keys).slice(0,256).toUpperCase().replace(/\r\n?|\n/g,'\r')
         .replace(/[^\x20-\x7e\r\b\x03\x1b]/g,'')).slice(0,256);
       // Preserve the delay of runs already in progress.
       if (!paused && !pumping && m.mode()!=='running') {clearTimeout(timer);timer=setTimeout(pump,0);}
+    },
+    paddlePress(){
+      if(!paddles||ended||!m||paused||pumping||m.timerLine()!==900)return;
+      clearTimeout(timer);remaining=450000;m.idleTick();pump()
     },
     pause() {paused=true;clearTimeout(timer);},
     resume() {
@@ -773,6 +793,6 @@ export function runBasic(bytes,{onScreen,onError,onGraphics,delayScale=1,printer
     },
     stop, dispose:stop
   };
-  try {m=createMachine(bytes,{printer,onPrint,onRun,pollKeys,speaker});timer=setTimeout(pump,0);} catch(error){finishError(error);}
+  try {m=createMachine(bytes,{printer,onPrint,onRun,pollKeys,speaker,paddles,brian});timer=setTimeout(pump,0);} catch(error){finishError(error);}
   return task;
 }

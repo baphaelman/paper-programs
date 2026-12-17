@@ -14,7 +14,7 @@ const fields = new Set([
   'id', 'title', 'printings', 'dated', 'dateNote', 'review', 'question', 'stripHeader', 'platform', 'category', 'source', 'url', 'sources', 'description',
   'author', 'credit', 'creditNote', 'hint', 'trial', 'edition', 'diskMatch',
   'programHashes', 'permission', 'status', 'pageRefs', 'barcodeCount', 'notice',
-  'evidence', 'sourceCode', 'player'
+  'evidence', 'sourceCode', 'player', 'medium'
 ]);
 
 function publicLink(value) {
@@ -51,6 +51,7 @@ export function checkRecords(entries) {
     if (identifiers.has(r.id)) fail('Duplicate id with ' + identifiers.get(r.id));
     identifiers.set(r.id, file);
     if (!['Apple II', 'IBM PC', 'Macintosh'].includes(r.platform)) fail('Unknown platform.');
+    if ('medium' in r && (r.medium!=='cassette'||r.platform!=='Apple II'||!r.diskMatch||!r.dated))fail('A cassette needs the verified disk match and date.');
     if (!['Game','Sound','Art','Utility','Learning','Other'].includes(r.category)) fail('Unknown category.');
     if (!['wait','trial','tested','music','archive'].includes(r.status)) fail('Unknown status.');
     if (r.status === 'archive') {

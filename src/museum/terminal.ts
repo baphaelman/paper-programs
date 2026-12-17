@@ -15,11 +15,18 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
  const intro=files&&Array.from(files.keys()).find(k=>k.endsWith('.INTRO'));
  const auto=autoDraw.has(r.id);
  const pyramid=r.id==='pyramid',colors=r.id==='r-for-red';
- const hasSound=['r-for-red','hour-glass','bubble-sort'].includes(r.id);
+ const brian=r.id==='brians-theme',demo=r.id==='color-demosoft';
+ const hasSound=demo||['r-for-red','hour-glass','bubble-sort'].includes(r.id);
+ let penX=20,penY=20,pressed=-1,sketch=false;
+ const paddles=demo?{
+  axis:(n:number)=>6*(n?penY:penX)+2,
+  pending:()=>pressed!==-1,
+  button:(n:number)=>{if(pressed!==n)return false;pressed=-1;return true}
+ }:undefined;
  const pollClock=r.id==='typing-trainer'?{line:220,ms:26.55}:r.id==='speed-drills'?{line:1110,ms:30.55}:null;
- const returnKey=!!files||r.id==='speed-drills';
+ const returnKey=!!files||r.id==='speed-drills'||brian||demo;
  const brush=r.id==='paint-brush',triangle=r.id==='triangle';
- const stopKey=r.id==='moire'?'\x1b':r.id==='i-ching'?'\x03':'';
+ const stopKey=r.id==='moire'||brian?'\x1b':r.id==='i-ching'?'\x03':'';
  const reset=`<button id="runAgain" type="button" class="secondary" title="Restart program">${icon('reset')} Restart</button>`;
  const field=auto||pyramid?'':'<input class="screenKeys" id="line" form="keyboard" aria-label="Type on the Apple II screen" type="text" maxlength="200" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="characters" enterkeyhint="enter">';
  const inputAction=r.id==='love'?'<button type="button" class="secondary" id="pageText">Use page text</button>':'<label for="line" class="typeHere">Type on screen</label>';
@@ -35,11 +42,12 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
  ${brush||triangle?'<div id="inkNumbers" class="'+(brush?'lores':'hires')+'"></div>':''}
  ${auto||pyramid?'':keyForm}
  ${colors?'<div id="colorKeys" role="group" aria-label="Color sequence controls"></div>':''}
+ ${demo?'<div id="padKeys" role="group" aria-label="Apple II paddle buttons"><button class="secondary">Clear (X)</button><button class="secondary">Change color (C)</button></div>':''}
  ${art?`<div class="drawActions">
  <button class="${auto||pyramid?'cta':'secondary'}" id="freeze">Pause</button>
  <label><span>Speed</span><select aria-label="Drawing speed" id="pace">${[.25,.5,1,2,4,8,16].map(v=>`<option value="${v}" ${v===1?'selected':''}>${v}×</option>`).join('')}</select></label>
  ${hasSound?'<button id="toneSwitch" class="secondary">Sound off</button>':''}
- ${stopKey?`<button id="endArt" class="secondary">${r.id==='moire'?'Esc':'Ctrl+C'}</button>`:''}
+ ${stopKey?`<button id="endArt" class="secondary">${stopKey==='\x1b'?'Esc':'Ctrl+C'}</button>`:''}
  ${auto||pyramid?reset:''}</div>`:''}
  <div class="afterScreen">${intro?'<button id="switchPart" class="secondary">Original introduction</button>':''}<button class="quiet" id="listing">Save readable listing ${icon('down')}</button></div>`;
  const screen=$('console'),picture=$('picture') as HTMLCanvasElement;
@@ -70,6 +78,25 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
   for(const b of $('choicesYN').querySelectorAll('button'))b.onclick=()=>{send(b.textContent!);takeFocus()}
  }
  const takeFocus=()=>{if(matchMedia('(pointer:fine)').matches)(entry||group).focus({preventScroll:true})};
+ function pressPaddle(n:number){
+  if(!sketch||paused||ended)return;
+  pressed=n;session.paddlePress();group.focus({preventScroll:true})
+ }
+ if(demo){
+  $('padKeys').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>pressPaddle(i));
+  const move=(ev:PointerEvent)=>{
+   const box=picture.parentElement!.getBoundingClientRect();
+   penX=Math.max(0,Math.min(39,Math.floor(40*(ev.clientX-box.left)/box.width)));
+   penY=Math.max(0,Math.min(39,Math.floor(48*(ev.clientY-box.top)/box.height)))
+  };
+  group.onpointerdown=ev=>{
+   if(!sketch||paused)return;
+   ev.preventDefault();group.setPointerCapture(ev.pointerId);move(ev);
+   if(question===900)pressPaddle(0);
+   group.focus({preventScroll:true})
+  };
+  group.onpointermove=ev=>{if(group.hasPointerCapture(ev.pointerId))move(ev)}
+ }
  function setPaper(value:boolean){
   printed=value;zoom.disabled=!value;
   show('paperOutput',value);show('console',!value);
@@ -83,9 +110,18 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
   inks?.enabled(ready&&(colorQuestion()||brush&&question===550));
   if(!auto&&!pyramid){
    entry.readOnly=!ready||printed;submit.disabled=!ready||printed;
+   if(demo){
+    if(question===900)sketch=true;
+    if(state==='line'||state==='done')sketch=false;
+    group.classList.toggle('sketching',sketch);
+    if(sketch)entry.readOnly=true;
+    if(state==='running'&&!paused)submit.disabled=false;
+    for(const b of $('padKeys').querySelectorAll('button'))b.disabled=!sketch||paused;
+   }
    entry.hidden=printed||state==='done';
    const label=player.querySelector<HTMLElement>('.typeHere');
    if(label)label.textContent=printed?'Viewing paper':state==='done'?'Finished':paused?'Paused':!ready?'Working…':'Type on screen';
+   if(label&&demo&&!paused&&(sketch||state==='running'||question===450))label.textContent='Back to menu';
    if(useExample)useExample.disabled=entry.readOnly||question!==60||!!entry.value;
    const oneKey=state==='key'&&!!cue?.keys;
    show('choicesYN',oneKey&&cue?.keys==='YN');
@@ -125,7 +161,9 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
   const text=paused?'Paused. Choose Resume to continue.':printed?
    (r.id==='love'?'Look at the empty spaces. They spell LOVE. You can enlarge or save the printout.':'Paper preview. You can scroll or save the printout. Nothing goes to a real printer.'):
    (ready&&cue?cue.text:({key,line,running:pyramid&&!picture.hidden?'Change the speed, or pause to inspect a single angle.':art?first:'Working…',done} as Record<string,string>)[state]);
-  const hint=printer&&paperText&&!printed&&state==='done'?'Printout ready. Choose Paper to see it.':text;
+  const hint=demo&&!paused&&sketch?'Drag on the screen or use the arrow keys. C changes color. X clears. Return goes back to the menu.':
+   demo&&state==='running'&&!paused?'Press Return to stop this demonstration and go back to the menu.':
+   printer&&paperText&&!printed&&state==='done'?'Printout ready. Choose Paper to see it.':text;
   if($('keyMode').textContent!==hint)set('keyMode',hint)
  }
  function renderText(){
@@ -179,6 +217,7 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
   if(!program){fail('This printing is missing its companion');return}
   inIntro=!!part&&part===intro;
   last=mask=paperText='';paused=false;state='running';question=0;
+  pressed=-1;sketch=false;penX=penY=20;
   inks?.show(-1);entry?.removeAttribute('aria-invalid');
   freezeFirst=art&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(entry)entry.value='';
@@ -191,7 +230,7 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
   controls();
   session=runBasic(program,{
    printer,pollKeys:!!files||r.id==='fastermind'||!!pollClock,pollClock,delayScale:files ? .25 : 1,
-   speaker:hasSound?speakerPort():undefined,onTone:sound?.play,
+   speaker:hasSound?speakerPort(demo?'paddles':770):undefined,onTone:sound?.play,paddles,brian,
    onRun:files?(name:string)=>{
     if(!files.has(name)){fail('Unexpected companion program');return}
     // The original Algebra program clears its score immediately. Hold the
@@ -281,6 +320,7 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
   };
   $('keyboard').onsubmit=evt=>{
    evt.preventDefault();
+   if(demo&&state==='running'&&!paused){send('\r');takeFocus();return}
    if(!['line','key'].includes(state)||printed||paused)return;
    function retry(message:string){
     set('keyMode',message);entry.setAttribute('aria-invalid','true');
@@ -315,6 +355,16 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
    evt.preventDefault();send(stopKey);return
   }
   if(evt.ctrlKey)return;
+  if(demo&&state==='running'&&evt.key==='Enter'){evt.preventDefault();send('\r');return}
+  if(sketch){
+   const shift=({ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]} as Record<string,number[]>)[evt.key];
+   if(shift){
+    evt.preventDefault();penX=Math.max(0,Math.min(39,penX+shift[0]));penY=Math.max(0,Math.min(39,penY+shift[1]));
+    if(question===900)pressPaddle(0);
+    return
+   }
+   if(/^[cx]$/i.test(evt.key)){evt.preventDefault();pressPaddle(evt.key.toLowerCase()==='x'?0:1);return}
+  }
   if(pyramid){
    if(state==='line'&&evt.key==='Enter'){evt.preventDefault();send('\r')}
    return
@@ -331,7 +381,7 @@ export function startTerminal(r:any,main:Uint8Array,files?:Map<string,Uint8Array
    }
   }
  }
- group.onclick=()=>{if(!printed&&entry&&!entry.hidden)entry.focus({preventScroll:true})};
+ group.onclick=()=>{if(!printed&&!sketch&&entry&&!entry.hidden)entry.focus({preventScroll:true})};
  window.addEventListener('keydown',keys);
  $('runAgain').onclick=()=>{start();takeFocus()};
  start();

@@ -155,5 +155,25 @@
     "image": "060833a5df307e6e387c99f470b4b0529174af5f0f50e62c8963b4eb7b8093c0",
     "input": "111NHELLO\rY N",
     "text": "325a6c3f0dfec281a84a4ede5cbfd5274c4f6bbf5bd211df6a352f287c2f43a7"
+  },
+  "brians-theme": {
+    "kind": "screen",
+    "edition": "20de7ab2a1e03d5eb894f62d08b7e143ee997096557370c8e10a1cd412650bbd",
+    "image": "d4ab61a7c885ff2916279fc3f76da947e233b6829c16003bbd774f87eab44166",
+    "input": "\r",
+    "pixels": "688909dfa2b58a7dce81d0c33f656e0dcec2c601b8be592591773d3d3c0d52a7",
+    "seed": 493921238,
+    "instruction": 2015,
+    "mixed": true
+  },
+  "color-demosoft": {
+    "kind": "screen",
+    "edition": "62b0b6cebfc4db728593e5ed600a1277896f0e488bf34eb49be5a55e4abdd9f3",
+    "image": "221c1c3cc4d08f5830780813bfe9477834ba55554dd04542e15b9516fec31691",
+    "input": "3\r",
+    "pixels": "4b8fe37f6ad1ad4a418aaeff7f8afaaebfb7a117cba39c85e8b95eda0eba956d",
+    "seed": 493921238,
+    "instruction": 20004,
+    "mixed": true
   }
 }

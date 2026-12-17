@@ -18,6 +18,10 @@ test('An optical grid cannot enable an untested browser player',()=>{
  for(const r of records){
   if(!supports(r))continue;
   assert(r.hint&&r.trial&&r.programHashes.length);
+  if(r.medium==='cassette'){
+   assert(!readable(r));assert(read('catalog/tapes.json')[r.id]&&r.diskMatch);
+   continue
+  }
   const key=read('catalog/locations.json').records[r.id][0].key;
   if(!readable(r))assert(!key.startsWith('sampler-'),r.id);
   else assert.match(key,/^(sampler|magazine|basic)-\d+$/);

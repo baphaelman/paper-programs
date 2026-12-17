@@ -5,11 +5,11 @@ import {CPU6502} from '../../vendor/cpu6502/cpu6502';
 // A read of $C030 toggles one speaker bit. No memory or firmware is shared.
 export type Tone={edges:number[],seconds:number};
 const clock=1020484;
-export function speakerPort(entry:768|770=770){
- const song=entry===768;
+export function speakerPort(profile:768|770|'paddles'=770){
+ const song=profile===768,entry=profile==='paddles'?768:profile;
  const memory=new Uint8Array(797),cpu=new CPU6502({flavor:'6502'});
  const parameter=(n:number)=>song?[6,7,8,10].includes(n):n===6||n===7||n===768||n===769;
- const routine=(n:number)=>n>=entry&&n<=(song?796:790);
+ const routine=(n:number)=>n>=entry&&n<=(song?796:profile==='paddles'?786:790);
  const opcodes=new Set(song?[0xa5,0x4a,0x85,0xa4,0xad,0x88,0xea,0xd0,0x38,0xe5,0xb0,0xc6]:[0xad,0x88,0xd0,0xce,0xc6,0xf0,0xca,0xae,0xa6,0x4c]);
  const cache=new Map<number,Tone>();
  let edges:number[]=[];

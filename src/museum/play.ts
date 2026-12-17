@@ -1,5 +1,6 @@
 import {noteGraph} from './notes';
 import {pascalPlayer} from '../pascal/player';
+import {mountTape} from '../tape/exhibit';
 import {$,data,local,set,show,sha} from '../settings';
 import {isLesson,recoverLesson} from '../lessons/index';
 import {startPoster} from '../printer/poster';
@@ -10,6 +11,7 @@ import {pennantExample} from '../interpreter/example.js';
 import {available,recover} from '../sampler/index';
 import {inspectConversion} from '../red2blue/index.js';
 let basic:any,clearConcert:(()=>void)|undefined;
+let eject:(()=>void)|undefined;
 let frame:HTMLIFrameElement|undefined,playing='',frameReady=false;
 const opened=new Map<string,Uint8Array>();
 const lessons=new Map<string,Map<string,Uint8Array>>();
@@ -24,8 +26,16 @@ window.addEventListener('message',e=>{
  if(e.data?.type==='paper-size'&&Number.isFinite(e.data.height))frame.style.height=Math.min(2400,Math.max(240,e.data.height+6))+'px'
 });
 export function dispose(){
+ eject?.();eject=undefined;
  basic?.dispose();basic=null;clearConcert?.();clearConcert=undefined;
  if(frame){playing='';framePost();frame.hidden=true}
+}
+export function playTape(r:any,direct:boolean){
+ eject=mountTape(r,direct,async file=>{
+  await readBasic(r,new Blob([file]));
+  if($('record').hidden||location.hash.split('/')[1]!==r.id)return;
+  show('work',false);runTitle(r,false,true)
+ })
 }
 // A sandboxed frame cannot steal focus. Pass only the active player's
 // printable keys until the user moves keyboard focus into the machine.

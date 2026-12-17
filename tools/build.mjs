@@ -3,6 +3,7 @@ import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { diskURL } from '../src/tape/read.js';
 process.chdir(resolve(dirname(fileURLToPath(import.meta.url)),'..'));
 const file=p=>readFileSync(p,'utf8'),object=p=>JSON.parse(file(p)),b64=p=>readFileSync(p).toString('base64');
 const safeJSON=d=>JSON.stringify(d).replace(/</g,'\\u003c');
@@ -51,12 +52,12 @@ if(custom){
 const js=(await build({entryPoints:['src/app.ts'],write:false,minify:true,format:'iife',bundle:true,platform:'browser',target:'es2020',legalComments:'none'})).outputFiles[0].text.replace(/<\/script/gi,'<\\/script');
 const hash=createHash('sha256').update(js).digest('base64');
 const grain='<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".79" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)" opacity=".96"/></svg>';
-const policy="default-src 'none'; img-src data: blob: https://archive.org https://*.archive.org; font-src data:; media-src data: blob:; connect-src https://iiif.archive.org/image/iiif/3/ https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'; "+(custom?"script-src 'unsafe-inline'; frame-src 'self' data: blob:":"script-src 'sha256-"+hash+"'; frame-src 'none'");
+const policy="default-src 'none'; img-src data: blob: https://archive.org https://*.archive.org https://www.brutaldeluxe.fr/projects/cassettes/apple/; font-src data:; media-src data: blob:; connect-src https://mirrors.apple2.org.za/ftp.apple.asimov.net/images/masters/Apple%20DOS%203.3%20August%201980.dsk https://iiif.archive.org/image/iiif/3/ https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/io/cauzin_softstrip/; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'; "+(custom?"script-src 'unsafe-inline'; frame-src 'self' data: blob:":"script-src 'sha256-"+hash+"'; frame-src 'none'");
 let html=file('src/shell.html');
-const subs={CSS:file('src/style.css')+'\n'+file('src/print/exhibit.css')+'\n'+file('src/museum/gallery.css')+'\n'+file('src/museum/entrance.css')+'\n'+file('src/pascal/style.css'),FONTS:fontCSS,GRAIN:'data:image/svg+xml;base64,'+Buffer.from(grain).toString('base64'),STRIP:'data:image/png;base64,'+b64('assets/star-catch.png'),MARK:'data:image/svg+xml;base64,'+b64('assets/mark.svg'),ART:file('assets/rocket.svg').replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" '),POLICY:'<meta http-equiv="Content-Security-Policy" content="'+policy+'">',APP:js,DATA:safeJSON(siteData)};
+const subs={CSS:file('src/style.css')+'\n'+file('src/print/exhibit.css')+'\n'+file('src/museum/gallery.css')+'\n'+file('src/museum/entrance.css')+'\n'+file('src/pascal/style.css')+'\n'+file('src/tape/style.css'),FONTS:fontCSS,GRAIN:'data:image/svg+xml;base64,'+Buffer.from(grain).toString('base64'),STRIP:'data:image/png;base64,'+b64('assets/star-catch.png'),MARK:'data:image/svg+xml;base64,'+b64('assets/mark.svg'),ART:file('assets/rocket.svg').replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" '),POLICY:'<meta http-equiv="Content-Security-Policy" content="'+policy+'">',APP:js,DATA:safeJSON(siteData)};
 for(const [key,value] of Object.entries(subs))html=html.replaceAll('@@'+key+'@@',()=>value);
 if(/@@[A-Z]+@@/.test(html))throw Error('Unexpected placeholder');
-if(!custom&&(/\/Users\/|\.dsk"|localhost:|file:\/\//.test(html)||siteData.local))throw Error('Private path in page');
+if(!custom&&(/\/Users\/|\.dsk"|localhost:|file:\/\//.test(html.replaceAll(diskURL,''))||siteData.local))throw Error('Private path in page');
 mkdirSync(dirname(target),{recursive:true});
 writeFileSync(target,html);
 if(!custom){writeFileSync('docs/.nojekyll','');writeFileSync('docs/catalog.json',JSON.stringify(siteData.entries,null,2)+'\n')}

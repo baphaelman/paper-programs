@@ -19,6 +19,11 @@ const side=(part:string)=>enter('Type only the '+part+' side. Use X for the vari
 const term=(op:string)=>enter('Enter only the term to '+op+'. Use - for a negative or / for a fraction.','One term');
 const cost=enter('Enter the yearly cost in dollars, without a $ or comma.','60');
 const notes:Record<string,Record<number,Guide>>={
+ 'brians-theme':{40:{text:'Press Return to draw. Each picture has a new center. Esc stops the program.'}},
+ 'color-demosoft':{
+  380:enter('1 shows color names, 2 numbers, 3 a kaleidoscope and 4 the sketching screen.','1–4'),
+  450:{text:'Press Return to go back to the menu.'}
+ },
  'typing-trainer':{
   60:tap('123','Choose 1 for beginner, 2 for intermediate or 3 for expert.'),
   220:tap('ABCDEFGHIJKLMNOPQRSTUVWXYZ','Type the leftmost letter to clear it. A miss leaves it in place.'),

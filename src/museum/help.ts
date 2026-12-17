@@ -6,7 +6,7 @@ export function contribute(r?:any){
  const title=r?.title||'';
  $('help').innerHTML=`<div class="over">Contribute</div><h1>One page is enough.</h1><p class="lede">You don’t need to write software. Correct a credit, tell us what you played or recommend a program for Curator’s Picks.</p>
  <div class="essays">
- <article><span class="num">01</span><h3>Find a strip</h3><p>Look for a tall strip of tiny squares, often with a dot above it. Note the magazine, month and printed page. Keep the margins if you scan it.</p></article>
+ <article><span class="num">01</span><h3>Identify a program</h3><p>For a barcode, note the magazine, month and printed page. For a cassette, look for a serial number and note which side holds the program.</p></article>
  <article><span class="num">02</span><h3>Check a detail</h3><p>Look for a byline, compare a second printing or test a program. Include the keys you pressed and what you expected to see.</p></article>
  <article><span class="num">03</span><h3>Share a lead</h3><p>Send a public archive link or a description. We check the source, software and permissions before adding files. Your report will have a public record on GitHub.</p></article>
  </div>
@@ -14,11 +14,11 @@ export function contribute(r?:any){
  <div><h2>Draft a contribution</h2>
  ${r?.question?'<p class="callout"><strong>'+e(title)+'</strong><br>'+e(r.question)+'</p>':''}
  <form id="reportForm">
- <label>What did you find?<select id="kind"><option>A printed program</option><option>A correction</option><option>An answer to a catalog question</option><option>A play test</option><option>A recommendation</option><option>A matching file or reprint</option></select></label>
+ <label>What did you find?<select id="kind"><option>A printed program</option><option>A cassette program</option><option>A correction</option><option>An answer to a catalog question</option><option>A play test</option><option>A recommendation</option><option>A matching file or reprint</option></select></label>
  <label>Title or publication<input type="text" id="subject" required maxlength="100" placeholder="For example, MacUser, October 1986"></label>
- <label>Public link or issue and page<input id="source" type="text" maxlength="320" placeholder="Printed page 163, PDF page 171"></label>
+ <label>Public link, page or tape number<input id="source" type="text" maxlength="320" placeholder="Printed page 163, PDF page 171"></label>
  <label>What should we check?<textarea id="observation" required rows="4" maxlength="750" placeholder="Tell us what you noticed and where we can verify it."></textarea></label>
- <p class="note">GitHub reports are public. Leave out private information. Link to the source instead of attaching someone else’s software or scans.</p>
+ <p class="note">GitHub reports are public. Leave out private information and share a link. Do not attach someone else’s software, recordings or scans.</p>
  <div class="actions"><button class="cta" type="submit">Review on GitHub ${icon('external')}</button><button class="secondary" type="button" id="copy">Copy draft</button><button class="secondary" type="button" id="saveDraft">Save draft</button></div>
  <p id="contributionStatus" role="status">Nothing is sent while you type. Sign in to GitHub and choose Create to post.</p>
  <textarea readonly hidden id="plainDraft" rows="6" aria-label="Draft text"></textarea>
@@ -63,6 +63,7 @@ export function about(){
  <h2>What you can try</h2>
  <p>Play the keys of <a href="#item/music-composer">Music Composer</a>, try <a href="#item/poster-printer">Poster Printer</a> or bring the October page of <a href="#item/sound-of-pascal">The Sound of Pascal</a> to life. Its four strips hold the music listings. Choose Read &amp; play to open the program in this tab.</p>
  <p>Choose <a href="#collection/play">Run here</a> for the working collection. This site can recover ${entries.filter(readable).length} Apple II programs from their printed pages. Red to Blue runs separately as a PC utility.</p>
+ <p>The two <a href="#collection/tapes">1979 cassettes</a> each contain two copies of a program. The browser reads matching bytes from a floppy on mirrors.apple2.org.za and shows the tape photo from brutaldeluxe.fr. Both hosts receive normal requests when you open the program. The public player recreates the data tones. Open a matching tape recording to hear its actual signal. It stays in the browser.</p>
  <p>Our Apple II interpreter runs the recovered instructions. Timing, colors and random numbers can differ from the old machine. Graphics use a simulated display, and printer output stays in the browser. In the two CBS lessons you can skip the publisher’s introduction. We hold the algebra results on screen so you can read them.</p>
  <p>A visible page is only the first step. Some programs also need a disk, a second file or a hardware feature. Others still need someone to check how they behave. Each entry lists what we tried and what would help.</p>
  <h2>Source and permissions</h2><p>Our project code is available on <a href="${repo}">GitHub</a> under the MIT license. Historical files carry their own terms. The <a href="${repo}/tree/main/archive">archive notes</a> distinguish recovered binaries from author-posted source. Original scans, Apple firmware and system disks are excluded from the public release.</p>

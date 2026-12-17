@@ -5,10 +5,12 @@ import {artwork} from '../art';
 import {printInfo,localPages} from '../print/sources';
 import {external} from '../print/view';
 import {readable} from './capabilities';
+import {hasTape,tapeHost} from '../tape/exhibit';
 
 export const inPlayer=(r:any)=>r.platform==='Apple II'&&!!localPages(r);
-export const playable=(r:any)=>inPlayer(r)||readable(r)||r.id==='red2blue'||r.status==='music';
+export const playable=(r:any)=>inPlayer(r)||readable(r)||r.id==='red2blue'||r.status==='music'||hasTape(r);
 export function origin(r:any){
+ if(hasTape(r))return tapeHost();
  const src=printInfo(r);
  return src&&external(r)?'Scan from '+src.host+' · '+src.mb+' MB':'Scan stored locally'
 }

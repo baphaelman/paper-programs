@@ -530,6 +530,32 @@
     "question": "Which keys move Bongo, and what happens at the edge of the maze?"
   },
   {
+    "id": "brians-theme",
+    "title": "Brian’s Theme",
+    "platform": "Apple II",
+    "category": "Art",
+    "medium": "cassette",
+    "source": "The Apple Tapes · Apple II Plus",
+    "url": "https://www.brutaldeluxe.fr/projects/cassettes/apple/apple_theappletapes_appleiiplus_manual.pdf#page=6",
+    "author": "Brian Howard",
+    "dated": {
+      "label": "Cassette",
+      "year": 1979
+    },
+    "dateNote": "The label carries a 1979 copyright. The Apple II Plus manual credits Brian Howard.",
+    "programHashes": [
+      "20de7ab2a1e03d5eb894f62d08b7e143ee997096557370c8e10a1cd412650bbd"
+    ],
+    "edition": "701c4eb873f199f2fc0a23e0fb46cfbf67a1dc2514b50b0a7984b0d346168eab",
+    "diskMatch": true,
+    "permission": "catalog",
+    "status": "trial",
+    "player": "graphics",
+    "description": "Watch fine lines cross and form patterns of color. The Apple II picks a new center for each drawing.",
+    "hint": "Press Return to draw. Esc stops the demonstration.",
+    "trial": "Both copies on the cassette passed their checksums. All 1,161 program bytes and the length matched the August 1980 DOS 3.3 System Master."
+  },
+  {
     "id": "bubble-sort",
     "title": "Bubble Sort",
     "platform": "Apple II",
@@ -950,6 +976,32 @@
     },
     "dateNote": "Credited to the June 1984 issue of Enter.",
     "stripHeader": "000000b00352434f4445532e01000000"
+  },
+  {
+    "id": "color-demosoft",
+    "title": "Color Demosoft",
+    "platform": "Apple II",
+    "category": "Art",
+    "medium": "cassette",
+    "source": "The Apple Tapes · Apple II Plus",
+    "url": "https://www.brutaldeluxe.fr/projects/cassettes/apple/apple_theappletapes_appleiiplus_manual.pdf#page=4",
+    "author": "Jef Raskin and Rod Holt",
+    "dated": {
+      "label": "Cassette",
+      "year": 1979
+    },
+    "dateNote": "The label carries a 1979 copyright. The Apple II Plus manual credits Jef Raskin and Rod Holt.",
+    "programHashes": [
+      "62b0b6cebfc4db728593e5ed600a1277896f0e488bf34eb49be5a55e4abdd9f3"
+    ],
+    "edition": "905a413e13aa3162b6cbb9781277e7fd7dbcdb802863603e076f345c424c9e2f",
+    "diskMatch": true,
+    "permission": "catalog",
+    "status": "trial",
+    "player": "graphics",
+    "description": "Try Apple’s original color bars, a kaleidoscope and a drawing pad controlled by two paddles.",
+    "hint": "Enter 1–4 and press Return. Press Return again to go back to the menu.",
+    "trial": "Both copies on the cassette passed their checksums. All 1,821 program bytes and the length matched the August 1980 DOS 3.3 System Master."
   },
   {
     "id": "comet-halley",

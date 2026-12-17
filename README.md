@@ -16,6 +16,7 @@ In the 1980s you could buy a magazine, run a scanner down a line of ink and load
 - **[Try Algebra](https://baphaelman.github.io/paper-programs/#item/algebra)** with your own choices, mistakes and retries. The two CBS lessons open at practice, with the original introductions available separately.
 - **[Convert text](https://baphaelman.github.io/paper-programs/#item/red2blue)** with the original 1986 Red to Blue program. It runs against simulated files in your browser.
 - **[Play The Sound of Pascal](https://baphaelman.github.io/paper-programs/#item/sound-of-pascal)** directly from the October page. Compare both printings and hear the two pieces selected by Steven Martin’s File menu.
+- **[Listen to software on cassette](https://baphaelman.github.io/paper-programs/#collection/tapes)**. Run Brian’s Theme or try all four choices in Color Demosoft. Both programs were recorded twice. We recovered the data from the sound and checked it against a separate floppy.
 - **[Trace Switch](https://baphaelman.github.io/paper-programs/#item/switch)** back to a [1985 author posting](https://usenet.trashworldnews.com/?thread=239484) and a separate magazine printing.
 
 ## See the paper while you play
@@ -38,9 +39,9 @@ A public source link, a printed page number, a more accurate credit or a play te
 
 ## Scope and limits
 
-The 97 entries comprise 93 provisional Apple II editions, three Macintosh records and one PC utility. Related files count together. Identical reprints share a record. This working count covers the selected material.
+The 99 entries comprise 93 Apple II print editions, two Apple II cassettes, three Macintosh records and one PC utility. Related files count together. Identical reprints share a record. This working count covers the selected material.
 
-[Run here](https://baphaelman.github.io/paper-programs/#collection/play) currently offers 53 Apple II programs read from paper, Red to Blue and [The Sound of Pascal](src/pascal/README.md). Each of the 40 Apple II entries under review has a specific open question. The modern examples are separate.
+[Run here](https://baphaelman.github.io/paper-programs/#collection/play) offers 57 working entries. They include 53 Apple II programs read from paper, two [cassette programs](src/tape/README.md), Red to Blue and [The Sound of Pascal](src/pascal/README.md). Each of the 40 Apple II entries under review has a specific open question. The modern examples are separate.
 
 Timing, random sequences, sound and analog colors can differ from a physical machine. The original Apple II instructions decide what to draw, play, print or ask. The browser provides the controls, screen and simulated peripherals. [How the player works](src/interpreter/README.md).
 

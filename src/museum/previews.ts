@@ -56,6 +56,10 @@ export function stopPreviews(){cancel?.();cancel=undefined}
 export function previews(toolbar:string,region:string,records:any[]){
  const bar=$(toolbar),root=$(region);
  stopPreviews();
+ // Tape records have their own output and no print scan. Fetching a
+ // group of paper pages never requests tape images or disk sectors.
+ for(const item of records)if(item.medium==='cassette')displayOutput(root,item);
+ records=records.filter(item=>item.medium!=='cassette');
  bar.hidden=!records.length;
  if(!records.length)return;
  const unique=new Map<string,any>(),urls=new Map<string,string>();

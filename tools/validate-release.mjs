@@ -30,7 +30,11 @@ for(const [k,v] of Object.entries(embedded.files)){
 }
 assert.equal(hash(Buffer.from(embedded.audio,'base64')),hash(readFileSync('music/track.mp3')))
 assert.equal(hash(readFileSync('archive/Switch.ras')),'3bcda6182cdf5cd8acda3e0372e25ca8f25840faadaaa7fb53d45a7afb09cef4')
-assert(!/data:image\/(?:jpeg|webp)|\.dsk["']|\/Users\/|\.codex\/|session-0[1-9]|@@[A-Z]+@@/.test(source))
+// The cassette reader refers to exactly one external disk by URL. No
+// disk image or cassette recording may enter the public bundle.
+const disk='https://mirrors.apple2.org.za/ftp.apple.asimov.net/images/masters/Apple%20DOS%203.3%20August%201980.dsk'
+assert(!/data:image\/(?:jpeg|webp)|\.dsk["']|\/Users\/|\.codex\/|session-0[1-9]|@@[A-Z]+@@/.test(source.replaceAll(disk,'')))
+assert(!('tapes' in embedded))
 const js=source.split('<script>')[1].split('</script>')[0]
 const cspHash=createHash('sha256').update(js).digest('base64')
 assert(source.includes("script-src 'sha256-"+cspHash+"'"))

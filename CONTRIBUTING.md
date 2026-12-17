@@ -7,6 +7,7 @@ A page number can be enough. You can contribute without installing the reader or
 | What you found | What helps | Where to start |
 |---|---|---|
 | A barcode in a magazine, a reprint or a disk copy | Publication, date, page and a public link if available | [Share a find](https://github.com/baphaelman/paper-programs/issues/new?template=new-find.yml) |
+| A cassette program | Label, year, machine, side, tape number and a public archive link | [Draft a cassette lead](https://baphaelman.github.io/paper-programs/#help) |
 | A missing credit, wrong page or different edition | Current entry, proposed correction and where to check it | [Correct an entry](https://github.com/baphaelman/paper-programs/issues/new?template=correction.yml) |
 | A program that works, a broken control or a reading problem | The keys or actions you tried and what happened | [Report a test](https://github.com/baphaelman/paper-programs/issues/new?template=play-test.yml) |
 | A question about permission, credit or removal | The affected item and the change you want reviewed | [Request a review](https://github.com/baphaelman/paper-programs/issues/new?template=rights.yml) |

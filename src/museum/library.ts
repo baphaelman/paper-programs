@@ -1,5 +1,6 @@
 import {$,show,set,data,local,entries,escape as e,repo,download,bytes} from '../settings';
-import {playPascal,pcDemo,runTitle,readBasic,savedTitle} from './play';
+import {playPascal,pcDemo,runTitle,readBasic,savedTitle,playTape} from './play';
+import {hasTape,tapeSources,tapeHome} from '../tape/exhibit';
 import {artwork} from '../art';
 import {previews,thumb,previewLabel,displayOutput} from './previews';
 import {supports,readable} from './capabilities';
@@ -24,6 +25,7 @@ function matches(r:any,key:string){
   case 'printer':return r.player==='printer';
   case 'graphics':return r.player==='graphics';
   case 'sound':return r.player==='music'||r.status==='music';
+  case 'tapes':return hasTape(r);
   default:return false
  }
 }
@@ -31,15 +33,16 @@ const categories=[...new Set(entries.map(r=>r.category))].sort();
 const jump=(r:any)=>'#item/'+r.id;
 const link=(url:string,name:string)=>'<a href="'+e(url)+'" target="_blank" rel="noreferrer">'+e(name)+' '+icon('external')+'</a>';
 const first=(r:any)=>r.printings?.[0]||{publication:r.source,printed:'',page:'',url:r.url};
-const year=(r:any)=>first(r).printed.match(/[12]\d{3}/)?.[0]||'';
+const year=(r:any)=>hasTape(r)?r.dated.year:first(r).printed.match(/[12]\d{3}/)?.[0]||'';
 const selected=()=>entries.filter(r=>{
- const haystack=[r.title,r.platform,r.author,r.id,r.credit,r.description,r.dated?.year,
+ const haystack=[r.title,r.platform,r.author,r.id,r.credit,r.medium,r.description,r.dated?.year,
    ...(r.printings||[]).map((p:any)=>p.printed+' '+p.publication+' '+p.page),
-   ...(r.sources||[]),r.source,r.player,r.question].join(' ').toLowerCase();
- return matches(r,filter)&&(!computer.value||r.platform===computer.value)&&(!genre.value||r.category===genre.value)&&query.value.trim().toLowerCase().split(/\s+/).every(w=>haystack.includes(w))
+   ...(r.sources||[]),r.source,r.player,r.question].join(' ').replaceAll('’',"'").toLowerCase();
+ return matches(r,filter)&&(!computer.value||r.platform===computer.value)&&(!genre.value||r.category===genre.value)&&query.value.trim().replaceAll('’',"'").toLowerCase().split(/\s+/).every(w=>haystack.includes(w))
 });
 export const find=(id:string)=>entries.find(r=>r.id===id);
 function badge(r:any){
+ if(hasTape(r))return ['open','Load &amp; run'];
  if(inPlayer(r))return ['open','Run program'];
  if(r.id==='poster-printer')return ['open','Make poster'];
  if(r.player==='music')return ['open',r.id==='music-composer'?'Play music':'Listen'];
@@ -74,6 +77,7 @@ function frontGallery(){
    <span class="featureHost"><b>${action}</b>${e(origin(r))}</span></a>${star(r)}${heart(r)}</article>`
  }).join('');
  for(const r of firstLook)displayOutput($('highlights'),r);
+ $('tapeFeature').innerHTML=tapeHome();
  if(local)$('returnVisit').insertAdjacentHTML('afterend','<div class="callout localBar"><b>Personal collection</b> · '+entries.filter(r=>r.platform==='Apple II'&&playable(r)).length+' Apple II programs and both magazine performances stored offline. <a href="#collection">Open your collection '+icon('right')+'</a></div>');
 }
 export function library(){
@@ -82,9 +86,9 @@ export function library(){
   if(reset){filter='all';query.value=genre.value=computer.value=''}
   start=0;list()
  });
- set('collectionIntro',local?'Locally stored programs open offline. Other titles load the scan from the archive named on the card.':'Open a program to see its printed barcode. The archive named on each card supplies the scan.');
+ set('collectionIntro',local?'Locally stored programs open offline. Other titles load the scan from the archive named on the card.':'Open a program to explore its printed page or cassette. Each card names the archive that supplies it.');
  for(const name of categories)genre.add(new Option(name,name));
- const options=[['all','All'],['play','Run here'],['graphics','Graphics'],['printer','Print'],['text','Text'],['sound','Listen'],['files','Files'],['verify','In review']];
+ const options=[['all','All'],['play','Run here'],['graphics','Graphics'],['printer','Print'],['text','Text'],['sound','Listen'],['tapes','Cassettes'],['files','Files'],['verify','In review']];
  for(const [id,label] of options){
   const b=document.createElement('button');b.dataset.filter=id;b.innerHTML=e(label)+' <span>'+entries.filter(x=>matches(x,id)).length+'</span>';
   b.onclick=()=>{filter=id;start=0;list()};$('filters').append(b)
@@ -111,7 +115,7 @@ export function library(){
 export function list(subset?:string){
  if(subset&&['seen','unseen','favorites','new','notes','picks'].includes(subset)){
   filter='all';visitMode(subset);start=0;query.value=genre.value=computer.value=''
- }else if(subset&&['all','play','sound','files','text','graphics','printer','verify'].includes(subset)){
+ }else if(subset&&['all','play','sound','tapes','files','text','graphics','printer','verify'].includes(subset)){
   filter=subset;visitMode('all');start=0;query.value=genre.value=computer.value=''
  }
  const results=visitorResults(selected()),n=results.length;
@@ -125,7 +129,7 @@ export function list(subset?:string){
  $('shelf').innerHTML=results.slice(start,start+count).map(r=>{
   const [cls,s]=badge(r),p=first(r);
   return `<article class="galleryItem"><a class="entryRow" href="${jump(r)}" data-open="${r.id}">
-   <div class="editionThumb">${thumb(r)}<span class="cardCaption"><span class="printYear"><span>Printed</span> <b>${e(year(r))||'—'}</b></span>${previewLabel}${visitMark(r.id)}</span></div>
+   <div class="editionThumb">${thumb(r)}<span class="cardCaption"><span class="printYear"><span>${hasTape(r)?'Cassette':'Printed'}</span> <b>${e(year(r))||'—'}</b></span>${previewLabel}${visitMark(r.id)}</span></div>
    <div class="rowTitle"><h3>${e(r.title)}</h3><p>${e(r.description)}</p><small>${e(origin(r))}</small></div>
    <div class="origin"><b>${e(r.platform)}</b>${e(p.publication)}</div>
    <span class="pill ${cls}">${s}${icon('right')}</span></a>${star(r)}${heart(r)}</article>`
@@ -167,10 +171,11 @@ function credits(r:any){
  return `<div class="footnotes">
  <section><h2>About this edition</h2><dl class="meta">
  ${r.author?'<div><dt>Credited to</dt><dd>'+e(r.author)+'</dd></div>':''}
- ${mention}<div><dt>Printed in</dt><dd>${printings}</dd></div>
+ ${mention}<div><dt>${hasTape(r)?'Tape manual':'Printed in'}</dt><dd>${printings}</dd></div>
  ${r.credit?'<div><dt>Source credit</dt><dd>'+e(r.credit)+'</dd></div>':''}
  <div><dt>Computer</dt><dd>${e(r.platform)}</dd></div></dl>
  ${notes?'<p class="note">'+e(notes)+'</p>':''}
+ ${hasTape(r)?tapeSources(r):''}
  ${r.id==='mugwump'?'<p class="note">The <a href="https://mirrors.apple2.org.za/ftp.apple.asimov.net/unsorted/Basic_Computer_Games_Microcomputer_Edition_1978_Creative_Computing.pdf#page=129">1978 book</a> credits Project SOLO students and modifications by Bob Albrecht. The Apple II port has no separate credit.</p>':''}
  ${r.status==='music'?'<p>'+link('https://vintageapple.org/macuser/pdf/MacUser_8610_October_1986.pdf#page=112','Assembly instructions')+' · '+link('https://vintageapple.org/macuser/pdf/MacUser_8610_October_1986.pdf#page=113','Original menu')+' · '+link('https://vintageapple.org/macuser/pdf/MacUser_8612_December_1986.pdf#page=206','Reprint notice')+'</p>':''}
  </section>
@@ -242,6 +247,9 @@ export function record(r:any,direct=false,firstStrip=0,back='collection'){
  const panel=$('work');
  $('issueLinks').innerHTML=r.status==='music'?issues(r):'';
  panel.replaceChildren();
+ const source=$('printView');
+ source.className='plate';source.setAttribute('aria-label','Printed source and barcode');
+ if(hasTape(r)){playTape(r,direct);return}
  if(ready)start();
  else if(r.id==='red2blue'){panel.innerHTML=pc();pcDemo()}
  else if(r.status==='music'){
