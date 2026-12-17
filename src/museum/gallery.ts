@@ -8,8 +8,9 @@ import {readable} from './capabilities';
 import {hasTape,tapeHost} from '../tape/exhibit';
 
 export const inPlayer=(r:any)=>r.platform==='Apple II'&&!!localPages(r);
-export const playable=(r:any)=>inPlayer(r)||readable(r)||r.engine==='mac68k'||r.id==='red2blue'||r.status==='music'||hasTape(r);
+export const playable=(r:any)=>r.medium==='flexi'||inPlayer(r)||readable(r)||r.engine==='mac68k'||r.id==='red2blue'||r.status==='music'||hasTape(r);
 export function origin(r:any){
+ if(r.medium==='flexi')return r.engine==='dress'?'Your ZIP + Apple II mirror · 12 KB on request':'Internet Archive · 3.1 MB page or your own ZIP';
  if(hasTape(r))return tapeHost();
  const src=printInfo(r);
  if(!src||!external(r))return 'Scan stored locally';

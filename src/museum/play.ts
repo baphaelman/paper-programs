@@ -1,5 +1,6 @@
 import {noteGraph} from './notes';
 import {pascalPlayer} from '../pascal/player';
+import {mountRecord} from '../records/exhibit';
 import {mountTape} from '../tape/exhibit';
 import {$,data,local,set,show,sha,bytes} from '../settings';
 import {isLesson,recoverLesson} from '../lessons/index';
@@ -49,6 +50,9 @@ export function playMac(host:HTMLElement,r:any){
  void runSwitch(host,original).catch(()=>{
   host.textContent='The original accessory could not open. Its preserved file and source notes are below.'
  })
+}
+export function playRecord(r:any,direct:boolean){
+ eject=mountRecord(r,direct)
 }
 export function playTape(r:any,direct:boolean){
  eject=mountTape(r,direct,async file=>{

@@ -1,0 +1,29 @@
+{
+  "id": "floppy-dress",
+  "title": "The Automated Dress Pattern",
+  "author": "Wm. Smith, Wm. DePew and P. Essick",
+  "platform": "Apple II",
+  "category": "Utility",
+  "medium": "flexi",
+  "engine": "dress",
+  "source": "Interface Age · Floppy ROM No. 5, side 1",
+  "url": "https://archive.org/details/197809InterfaceAgeV03I09/page/n79/mode/1up",
+  "printings": [
+    {
+      "publication": "Interface Age",
+      "printed": "September 1978",
+      "page": "76–81",
+      "url": "https://archive.org/details/197809InterfaceAgeV03I09/page/n79/mode/1up"
+    }
+  ],
+  "dateNote": "The issue credits McCall’s for the dress pattern. This player reads it from the visitor’s copy of the record archive.",
+  "programHashes": [
+    "7afbd0de903b7a3606e9f3356810ee32e2e1e464136da662f332bc0a440adb41"
+  ],
+  "edition": "03162cea929d0f57403c40d9055011888ca72590f4d44cea4350581079831c6c",
+  "permission": "catalog",
+  "status": "tested",
+  "description": "The first side of a magazine record taught an Apple II to draw a dress pattern on a printer. Each edge is made of letters and punctuation.",
+  "hint": "Choose the archive ZIP, then load Apple Integer BASIC from the Apple II mirror. Use Load & print to make a sheet.",
+  "trial": "The title, program and one front yoke came from the first three recordings. The four text listings in the archive match the data on page 81. The recorded yoke and Listing 4 printed the same 3,106 characters."
+}

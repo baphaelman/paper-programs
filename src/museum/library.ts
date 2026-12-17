@@ -1,5 +1,5 @@
 import {$,show,set,data,local,entries,escape as e,repo,download,bytes} from '../settings';
-import {playMac,playPascal,pcDemo,runTitle,readBasic,savedTitle,playTape} from './play';
+import {playRecord,playMac,playPascal,pcDemo,runTitle,readBasic,savedTitle,playTape} from './play';
 import {hasTape,tapeSources,tapeHome} from '../tape/exhibit';
 import {previews,thumb,previewLabel,displayOutput} from './previews';
 import {supports,readable} from './capabilities';
@@ -24,7 +24,8 @@ function matches(r:any,key:string){
   case 'files':return !!data.files[r.id];
   case 'verify':return r.status==='wait';
   case 'text':return r.player==='text';
-  case 'printer':return r.player==='printer';
+  case 'printer':return r.player==='printer'||r.medium==='flexi';
+  case 'records':return r.medium==='flexi';
   case 'graphics':return r.player==='graphics';
   case 'sound':return r.player==='music'||r.status==='music';
   case 'tapes':return hasTape(r);
@@ -44,6 +45,7 @@ const selected=()=>entries.filter(r=>{
 });
 export const find=(id:string)=>entries.find(r=>r.id===id);
 function badge(r:any){
+ if(r.medium==='flexi')return ['open',r.engine==='dress'?'Use record ZIP':'Read &amp; run'];
  if(hasTape(r))return ['open','Load &amp; run'];
  if(inPlayer(r))return ['open','Run program'];
  if(r.id==='poster-printer')return ['open','Make poster'];
@@ -82,6 +84,12 @@ function frontGallery(){
  }).join('');
  for(const r of firstLook)displayOutput($('highlights'),r);
  $('tapeFeature').innerHTML=tapeHome();
+ if(!local)$('recordFeature').innerHTML=`<section class="flexiLead" aria-labelledby="floppyTitle">
+  <div><span class="over">Interface Age · September 1978</span>
+  <h2 id="floppyTitle">What’s a record doing in a computer magazine?</h2>
+  <p>Readers put it on the turntable and copied the sound to tape. One side printed a dress pattern. Turn it over and the other side wrote letters.</p></div>
+  <div><a href="#item/floppy-letters" data-open="floppy-letters"><b>Try the letter writer ${icon('right')}</b><span>Side 2 · Internet Archive · 3.1 MB page</span></a>
+  <a href="#item/floppy-dress" data-open="floppy-dress"><b>Print the dress pattern ${icon('right')}</b><span>Side 1 · Your ZIP + Apple II mirror · 12 KB on request</span></a></div></section>`;
  if(local)$('returnVisit').insertAdjacentHTML('afterend','<div class="callout localBar"><b>Personal collection</b> · '+entries.filter(r=>r.platform==='Apple II'&&playable(r)).length+' Apple II programs and both magazine performances stored offline. <a href="#collection">Open your collection '+icon('right')+'</a></div>');
 }
 export function library(){
@@ -90,11 +98,11 @@ export function library(){
   if(reset){filter='all';query.value=genre.value=computer.value=''}
   start=0;list()
  });
- set('collectionIntro',local?'This collection opens offline. The printed pages and cassette recordings are stored in this copy.':'Open a program to explore its printed page or cassette. Each card names the archive that supplies it.');
+ set('collectionIntro',local?'This collection opens offline. The printed pages and cassette recordings are stored in this copy.':'Open a program to explore its printed page, cassette or record. Each card names the archive that supplies it.');
  for(const name of categories)genre.add(new Option(name,name));
- const options=[['all','All'],['play','Run here'],['latest','Latest release'],['graphics','Graphics'],['printer','Print'],['text','Text'],['sound','Listen'],['tapes','Cassettes'],['files','Files'],['verify','In review']];
+ const options=[['all','All'],['play','Run here'],['latest','Apple II expansion'],['graphics','Graphics'],['printer','Print'],['text','Text'],['sound','Listen'],['tapes','Cassettes'],['records','Records'],['files','Files'],['verify','In review']];
  for(const [id,label] of options){
-  if((id==='verify'||id==='latest')&&!entries.some(r=>matches(r,id)))continue;
+  if((id==='verify'||id==='latest'||id==='records')&&!entries.some(r=>matches(r,id)))continue;
   if(id==='play'&&allPlayable)continue;
   const b=document.createElement('button');b.dataset.filter=id;b.innerHTML=e(label)+' <span>'+entries.filter(x=>matches(x,id)).length+'</span>';
   b.onclick=()=>{filter=id;start=0;list()};$('filters').append(b)
@@ -113,7 +121,7 @@ export function library(){
  });
  query.oninput=computer.onchange=genre.onchange=()=>{start=0;list()};
  $('clear').onclick=()=>{computer.value='';genre.value='';query.value='';filter='all';visitMode('all');start=0;list();query.focus({preventScroll:true})};
- const priorities=['mugwump','music-composer','poster-printer','pyramid','algebra','kaleidoscope','sound-of-pascal','red2blue','grand-prix','love','home-on-range','bubble-sort','hour-glass','paint-brush','switch','masterguess'];
+ const priorities=['mugwump','floppy-letters','music-composer','poster-printer','pyramid','algebra','kaleidoscope','sound-of-pascal','red2blue','grand-prix','love','home-on-range','bubble-sort','hour-glass','paint-brush','switch','masterguess'];
  const rank=(r:any)=>priorities.includes(r.id)?priorities.indexOf(r.id):r.status==='wait'?200:100;
  entries.sort((a,b)=>rank(a)-rank(b)||a.title.localeCompare(b.title,'en'));
  list()
@@ -121,7 +129,7 @@ export function library(){
 export function list(subset?:string){
  if(subset&&['seen','unseen','favorites','new','notes','picks'].includes(subset)){
   filter='all';visitMode(subset);start=0;query.value=genre.value=computer.value=''
- }else if(subset&&['all','play','latest','sound','tapes','files','text','graphics','printer','verify'].includes(subset)){
+ }else if(subset&&['all','play','latest','sound','tapes','records','files','text','graphics','printer','verify'].includes(subset)){
   filter=(subset==='verify'&&!entries.some(r=>matches(r,'verify'))||subset==='play'&&allPlayable)?'all':subset;visitMode('all');start=0;query.value=genre.value=computer.value=''
  }
  const rows=selected();
@@ -137,7 +145,7 @@ export function list(subset?:string){
  $('shelf').innerHTML=results.slice(start,start+count).map(r=>{
   const [cls,s]=badge(r),p=first(r);
   return `<article class="galleryItem"><a class="entryRow" href="${jump(r)}" data-open="${r.id}">
-   <div class="editionThumb">${thumb(r)}<span class="cardCaption"><span class="printYear"><span>${hasTape(r)?'Cassette':'Printed'}</span> <b>${e(year(r))||'—'}</b></span>${previewLabel}${visitMark(r.id)}</span></div>
+   <div class="editionThumb">${thumb(r)}<span class="cardCaption"><span class="printYear"><span>${hasTape(r)?'Cassette':r.medium==='flexi'?'Flexi disc':'Printed'}</span> <b>${e(year(r))||'—'}</b></span>${previewLabel}${visitMark(r.id)}</span></div>
    <div class="rowTitle"><h3>${e(r.title)}</h3><p>${e(r.description)}</p><small>${e(origin(r))}</small></div>
    <div class="origin"><b>${e(r.platform)}</b>${e(p.publication)}</div>
    <span class="pill ${cls}">${s}${icon('right')}</span></a>${star(r)}${heart(r)}</article>`
@@ -265,6 +273,7 @@ export function record(r:any,direct=false,firstStrip=0,back='collection'){
  panel.replaceChildren();
  const source=$('printView');
  source.className='plate';source.setAttribute('aria-label','Printed source and barcode');
+ if(r.medium==='flexi'){playRecord(r,direct);return}
  if(hasTape(r)){playTape(r,direct);return}
  if(ready)start(direct);
  else if(r.id==='red2blue'){panel.innerHTML=pc();pcDemo()}

@@ -58,8 +58,8 @@ export function previews(toolbar:string,region:string,records:any[]){
  stopPreviews();
  // Tape records have their own output and no print scan. Fetching a
  // group of paper pages never requests tape images or disk sectors.
- for(const item of records)if(item.medium==='cassette')displayOutput(root,item);
- records=records.filter(item=>item.medium!=='cassette');
+ for(const item of records)if(item.medium==='cassette'||item.medium==='flexi')displayOutput(root,item);
+ records=records.filter(item=>item.medium!=='cassette'&&item.medium!=='flexi');
  bar.hidden=!records.length;
  if(!records.length)return;
  const unique=new Map<string,any>(),urls=new Map<string,string>();

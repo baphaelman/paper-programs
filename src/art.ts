@@ -12,6 +12,16 @@ const computer=(x:number,y:number,fg:string,sign:string,tilt:number)=>`<g transf
 <path d="${sign}" stroke="#fff9d6" fill="none" stroke-width="3.8"/></g>`;
 const bars=(x:number,y:number,w:number,h:number)=>Array.from({length:17},(_,i)=>`<rect x="${x+(i%9)*w/9}" y="${y+Math.floor(i/9)*h/2}" width="${w/12}" height="${h/2-1}" fill="${['#162042','#ee512e','#ffbd3b','#166957'][i%4]}"/>`).join('');
 export function artwork(id:string,kind=''){
+ if(id==='floppy-dress'||id==='floppy-letters'){
+  const dress=id==='floppy-dress';
+  return base(dress?'#f9bc42':'#9bd5ca',`<g transform="translate(20,-8) rotate(-9 100 90)">
+   <rect x="29" y="19" width="165" height="196" fill="#fff4d9" stroke="#191e35" stroke-width="3"/>
+   <path fill="#c33323" d="M39 31h145v14H39z"/><path stroke="#191e35" stroke-width="4" d="M40 56h100m-100 9h124m-124 9h50m-50 9h88"/>
+  </g><circle cx="218" cy="98" r="84" fill="#191b2d"/>
+  ${[58,63,67,72,78].map(r=>'<circle cx="218" cy="98" r="'+r+'" stroke="#454861" fill="none"/>').join('')}
+  <circle cx="218" cy="98" r="35" fill="${dress?'#e95034':'#ffb727'}"/><circle cx="218" cy="98" r="6" fill="#fff8df"/>
+  <g transform="rotate(-8 100 122)" stroke="#171b30" stroke-width="3" fill="#fffbee">${dress?'<path d="M83 58L63 72 80 105 48 172H160L128 105 145 72 125 58Q104 90 83 58ZM81 105H127"/>':'<rect x="33" y="98" width="134" height="79"/><path d="M33 98L100 146 167 98M34 176L84 135M166 176L116 135" fill="none"/>'}</g>`)
+ }
  const art=galleryArt(id);
  if(art)return base(...art);
  if(id==='red2blue')return base('#a9d6eb',`<circle cx="170" cy="102" r="77" fill="#bce4ee"/> ${stripe(0,76,'#689fd0',9)}
